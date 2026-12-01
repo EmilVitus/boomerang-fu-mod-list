@@ -29,6 +29,7 @@ export type Messages = {
   versionThumbNewest: string;
   tableNoMatch: string;
   dialogSource: string;
+  selectOthersHint: string;
   filterView: string;
   filterSort: string;
   viewTree: string;
@@ -124,6 +125,7 @@ export const ui: Record<Locale, Messages> = {
     versionThumbNewest: "Nyeste spilversion",
     tableNoMatch: "Ingen rækker matcher de valgte filtre.",
     dialogSource: "Kildekode",
+    selectOthersHint: "Højreklik for at vælge alle andre",
     filterView: "Visning",
     filterSort: "Sortering",
     viewTree: "Stamtræ",
@@ -242,6 +244,7 @@ export const ui: Record<Locale, Messages> = {
     versionThumbNewest: "Newest game version",
     tableNoMatch: "No rows match the selected filters.",
     dialogSource: "Source code",
+    selectOthersHint: "Right-click to select all others",
     filterView: "View",
     filterSort: "Sort",
     viewTree: "Family tree",

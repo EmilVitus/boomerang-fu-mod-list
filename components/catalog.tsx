@@ -287,6 +287,11 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
                   key={category.id}
                   pressed={selectedCategories.includes(category.id)}
                   onClick={() => toggleCategory(category.id)}
+                  onSelectOthers={() =>
+                    setSelectedCategories(
+                      copy.categories.map((item) => item.id).filter((id) => id !== category.id),
+                    )
+                  }
                 >
                   {category.label}
                 </FilterChip>
@@ -298,6 +303,11 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
                   key={status.id}
                   pressed={selectedStatuses.includes(status.id)}
                   onClick={() => toggleStatus(status.id)}
+                  onSelectOthers={() =>
+                    setSelectedStatuses(
+                      copy.statuses.map((item) => item.id).filter((id) => id !== status.id),
+                    )
+                  }
                 >
                   {status.label}
                 </FilterChip>
@@ -309,6 +319,7 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
                   key={id}
                   pressed={selectedSources.includes(id)}
                   onClick={() => toggleSource(id)}
+                  onSelectOthers={() => setSelectedSources(SOURCE_IDS.filter((item) => item !== id))}
                 >
                   {sourceNames[id]}
                 </FilterChip>
@@ -547,12 +558,15 @@ function FilterRow({ label, children }: { label: string; children: ReactNode }) 
 function FilterChip({
   pressed,
   onClick,
+  onSelectOthers,
   children,
 }: {
   pressed: boolean;
   onClick: () => void;
+  onSelectOthers?: () => void;
   children: ReactNode;
 }) {
+  const m = useUi();
   return (
     <Button
       type="button"
@@ -560,6 +574,15 @@ function FilterChip({
       variant={pressed ? "default" : "outline"}
       aria-pressed={pressed}
       onClick={onClick}
+      title={onSelectOthers ? m.selectOthersHint : undefined}
+      onContextMenu={
+        onSelectOthers
+          ? (event) => {
+              event.preventDefault();
+              onSelectOthers();
+            }
+          : undefined
+      }
     >
       {children}
     </Button>
