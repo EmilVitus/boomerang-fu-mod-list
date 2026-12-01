@@ -22,6 +22,17 @@ export type Messages = {
   searchLabel: string;
   filterType: string;
   filterStatus: string;
+  filterSource: string;
+  sourceAll: string;
+  sourceOpen: string;
+  sourceAvailable: string;
+  sourceClosed: string;
+  filterVersion: string;
+  versionRangeLabel: (from: string, to: string) => string;
+  versionThumbOldest: string;
+  versionThumbNewest: string;
+  tableNoMatch: string;
+  dialogSource: string;
   filterView: string;
   filterSort: string;
   viewTree: string;
@@ -110,6 +121,17 @@ export const ui: Record<Locale, Messages> = {
     searchLabel: "Søg i mods",
     filterType: "Type",
     filterStatus: "Status",
+    filterSource: "Kildekode",
+    sourceAll: "Alle",
+    sourceOpen: "Åben kildekode",
+    sourceAvailable: "Source available",
+    sourceClosed: "Lukket kildekode",
+    filterVersion: "Spilversion",
+    versionRangeLabel: (from, to) => `Fra ${from} til ${to}`,
+    versionThumbOldest: "Ældste spilversion",
+    versionThumbNewest: "Nyeste spilversion",
+    tableNoMatch: "Ingen rækker matcher de valgte filtre.",
+    dialogSource: "Kildekode",
     filterView: "Visning",
     filterSort: "Sortering",
     viewTree: "Stamtræ",
@@ -221,6 +243,17 @@ export const ui: Record<Locale, Messages> = {
     searchLabel: "Search mods",
     filterType: "Type",
     filterStatus: "Status",
+    filterSource: "Source code",
+    sourceAll: "All",
+    sourceOpen: "Open source",
+    sourceAvailable: "Source available",
+    sourceClosed: "Closed source",
+    filterVersion: "Game version",
+    versionRangeLabel: (from, to) => `From ${from} to ${to}`,
+    versionThumbOldest: "Oldest game version",
+    versionThumbNewest: "Newest game version",
+    tableNoMatch: "No rows match the selected filters.",
+    dialogSource: "Source code",
     filterView: "View",
     filterSort: "Sort",
     viewTree: "Family tree",

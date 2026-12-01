@@ -28,6 +28,11 @@ const raisedClass = "bg-primary/15 font-medium text-primary";
 
 type VersionSort = "standard" | "oldest" | "newest";
 
+export type ModFilter = {
+  matchIds: ReadonlySet<string>;
+  filtersActive: boolean;
+};
+
 function formatDay(iso: string, locale: "da" | "en") {
   return new Intl.DateTimeFormat(locale === "da" ? "da-DK" : "en-GB", {
     timeZone: "Europe/Copenhagen",
@@ -37,17 +42,27 @@ function formatDay(iso: string, locale: "da" | "en") {
   }).format(new Date(iso));
 }
 
-function wasOnLabel(version: string, unnamedAfter: string | null, locale: "da" | "en") {
+export function wasOnLabel(version: string, unnamedAfter: string | null, locale: "da" | "en") {
   if (!unnamedAfter) return version;
   return locale === "da" ? `Nyere end ${unnamedAfter}` : `Newer than ${unnamedAfter}`;
 }
 
-export function FeatureTable({ onOpen }: { onOpen: (id: string) => void }) {
+export function FeatureTable({
+  onOpen,
+  matchIds,
+  filtersActive,
+}: { onOpen: (id: string) => void } & ModFilter) {
   const { locale } = useLocale();
   const m = useUi();
   const copy = useMemo(
     () => localize(locale, { chaosColumns, chaosFeatureGroups, featureCellLabel, playerRows }),
     [locale],
+  );
+  const columns = copy.chaosColumns.filter((column) => !filtersActive || matchIds.has(column.id));
+  const hasChaosMatch = columns.length > 0;
+  const hasPlayerMatch = copy.playerRows.some((row) => row.id !== null && matchIds.has(row.id));
+  const playerRowsShown = copy.playerRows.filter(
+    (row) => row.id === null || !filtersActive || matchIds.has(row.id),
   );
 
   return (
@@ -55,6 +70,7 @@ export function FeatureTable({ onOpen }: { onOpen: (id: string) => void }) {
     <section id="chaos-funktioner" className="mt-12 rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
       <h2 className="font-heading text-2xl font-medium">{m.chaosTitle}</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{m.chaosIntro}</p>
+      {hasChaosMatch ? (
       <div className="mt-4 max-h-[70vh] overflow-auto rounded-xl border">
         <table className="w-full min-w-[44rem] border-separate border-spacing-0 text-sm">
           <caption className="sr-only">{m.chaosCaption}</caption>
@@ -66,7 +82,7 @@ export function FeatureTable({ onOpen }: { onOpen: (id: string) => void }) {
               >
                 {m.featureColumn}
               </th>
-              {copy.chaosColumns.map((column) => (
+              {columns.map((column) => (
                 <th
                   key={column.id}
                   scope="col"
@@ -91,7 +107,7 @@ export function FeatureTable({ onOpen }: { onOpen: (id: string) => void }) {
               <Fragment key={group.title}>
                 <tr>
                   <th
-                    colSpan={copy.chaosColumns.length + 1}
+                    colSpan={columns.length + 1}
                     scope="colgroup"
                     className="bg-muted/70 px-3 py-2 text-left font-heading text-base font-medium"
                   >
@@ -106,7 +122,7 @@ export function FeatureTable({ onOpen }: { onOpen: (id: string) => void }) {
                     >
                       {feature.name}
                     </th>
-                    {copy.chaosColumns.map((column) => {
+                    {columns.map((column) => {
                       const cell = feature.cells[column.id];
                       return (
                         <td
@@ -124,11 +140,17 @@ export function FeatureTable({ onOpen }: { onOpen: (id: string) => void }) {
           </tbody>
         </table>
       </div>
+      ) : (
+        <p className="mt-4 rounded-xl border border-dashed px-4 py-6 text-center text-sm text-muted-foreground">
+          {m.tableNoMatch}
+        </p>
+      )}
     </section>
 
     <section id="ekstra-spillere" className="mt-6 rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
       <h2 className="font-heading text-2xl font-medium">{m.playersTitle}</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{m.playersIntro}</p>
+      {hasPlayerMatch || !filtersActive ? (
       <div className="mt-4 overflow-auto rounded-xl border">
         <table className="w-full min-w-[44rem] border-separate border-spacing-0 text-sm">
           <caption className="sr-only">{m.playersCaption}</caption>
@@ -151,7 +173,7 @@ export function FeatureTable({ onOpen }: { onOpen: (id: string) => void }) {
             </tr>
           </thead>
           <tbody>
-            {copy.playerRows.map((row) => (
+            {playerRowsShown.map((row) => (
               <tr key={row.name}>
                 <th
                   scope="row"
@@ -188,6 +210,11 @@ export function FeatureTable({ onOpen }: { onOpen: (id: string) => void }) {
           </tbody>
         </table>
       </div>
+      ) : (
+        <p className="mt-4 rounded-xl border border-dashed px-4 py-6 text-center text-sm text-muted-foreground">
+          {m.tableNoMatch}
+        </p>
+      )}
     </section>
     </>
   );
@@ -196,16 +223,20 @@ export function FeatureTable({ onOpen }: { onOpen: (id: string) => void }) {
 export function GameVersionTable({
   onOpen,
   live,
+  matchIds,
+  filtersActive,
 }: {
   onOpen: (id: string) => void;
   live: LiveVersions;
-}) {
+} & ModFilter) {
   const { locale } = useLocale();
   const m = useUi();
   const [versionSort, setVersionSort] = useState<VersionSort>("newest");
   const copy = useMemo(() => localize(locale, { versionRows }), [locale]);
   const rows = useMemo(() => {
-    const withLive = copy.versionRows.map((row) => {
+    const withLive = copy.versionRows
+      .filter((row) => !filtersActive || matchIds.has(row.id))
+      .map((row) => {
       const cell = live.rows[row.id];
       return {
         ...row,
@@ -220,7 +251,7 @@ export function GameVersionTable({
       .map((row, index) => ({ row, index }))
       .sort((a, b) => direction * (a.row.sortRank - b.row.sortRank) || a.index - b.index)
       .map((item) => item.row);
-  }, [copy.versionRows, live.rows, locale, versionSort]);
+  }, [copy.versionRows, filtersActive, live.rows, locale, matchIds, versionSort]);
   const current = live.current;
   const currentLabel = `${wasOnLabel(current.version, current.unnamedAfter, locale)} ${
     locale === "da" ? "fra" : "from"
@@ -259,6 +290,7 @@ export function GameVersionTable({
           ))}
         </div>
       </div>
+      {rows.length > 0 ? (
       <div className="mt-4 overflow-auto rounded-xl border">
         <table className="w-full min-w-[56rem] border-separate border-spacing-0 text-sm">
           <caption className="sr-only">{m.versionsCaption}</caption>
@@ -311,6 +343,11 @@ export function GameVersionTable({
           </tbody>
         </table>
       </div>
+      ) : (
+        <p className="mt-4 rounded-xl border border-dashed px-4 py-6 text-center text-sm text-muted-foreground">
+          {m.tableNoMatch}
+        </p>
+      )}
     </section>
   );
 }

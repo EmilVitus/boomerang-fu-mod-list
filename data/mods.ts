@@ -97,6 +97,8 @@ export function relatives<T extends { id: string }>(
   return { relation: self?.relation ?? null, parent, children };
 }
 
+export type SourceAccess = "open" | "available" | "closed";
+
 export type ModEntry = {
   id: string;
   name: Copy;
@@ -107,6 +109,8 @@ export type ModEntry = {
   updated: string;
   updatedLabel: Copy;
   updateNote?: Copy;
+  source: SourceAccess;
+  sourceNote: Copy;
   status: StatusId;
   categories: CategoryId[];
   summary: Copy;
@@ -208,6 +212,11 @@ export const mods: ModEntry[] = [
       "591 downloads af 0.5.4-zippen på GitHub",
       "591 downloads of the 0.5.4 zip on GitHub",
     ),
+    source: "open",
+    sourceNote: c(
+      "BepInEx-udgaven ligger på GitHub under MIT-licens.",
+      "The BepInEx edition is on GitHub under the MIT license.",
+    ),
     rank: 1,
   },
   {
@@ -298,6 +307,11 @@ export const mods: ModEntry[] = [
       "6 downloads af 0.5.6-zippen på GitHub",
       "6 downloads of the 0.5.6 zip on GitHub",
     ),
+    source: "open",
+    sourceNote: c(
+      "Forken ligger på GitHub under MIT-licens.",
+      "The fork is on GitHub under the MIT license.",
+    ),
     rank: 2,
   },
   {
@@ -373,6 +387,11 @@ export const mods: ModEntry[] = [
       "1 download af beta-zippen på GitHub",
       "1 download of the beta zip on GitHub",
     ),
+    source: "open",
+    sourceNote: c(
+      "Kildekoden ligger på GitHub under MIT-licens.",
+      "The source is on GitHub under the MIT license.",
+    ),
     rank: 3,
   },
   {
@@ -440,6 +459,11 @@ export const mods: ModEntry[] = [
         href: "https://www.reddit.com/r/BoomerangFu/comments/1urnyqs/boomerang_fu_online_multiplayer_mod_second/",
       },
     ],
+    source: "closed",
+    sourceNote: c(
+      "Der er ingen offentlig kildekode i det, vi har fundet.",
+      "There is no public source code in what we found.",
+    ),
     rank: 5,
   },
   {
@@ -523,6 +547,11 @@ export const mods: ModEntry[] = [
     downloads: c(
       "8 downloads af 2.4.1-zippen på GitHub",
       "8 downloads of the 2.4.1 zip on GitHub",
+    ),
+    source: "available",
+    sourceNote: c(
+      "Kildekoden ligger offentligt på GitHub, men repoet har ingen licens. Den er derfor source available, ikke open source: man kan se koden, men ikke bruge den frit.",
+      "The source is public on GitHub, but the repo has no license. It is therefore source available, not open source: you can read the code, but not reuse it freely.",
     ),
     rank: 4,
   },
@@ -612,6 +641,11 @@ export const mods: ModEntry[] = [
         href: "https://github.com/alialyami90/BoomerangFooRemix/commit/a62566a6",
       },
     ],
+    source: "open",
+    sourceNote: c(
+      "Forken af BoomerangFoo ligger på GitHub under MIT-licens.",
+      "The fork of BoomerangFoo is on GitHub under the MIT license.",
+    ),
     rank: 7,
   },
   {
@@ -679,6 +713,11 @@ export const mods: ModEntry[] = [
     links: [
       { label: same("GitHub"), href: "https://github.com/acaburaz/boomerang-mods" },
     ],
+    source: "open",
+    sourceNote: c(
+      "Kildekoden ligger på GitHub under MIT-licens.",
+      "The source is on GitHub under the MIT license.",
+    ),
     rank: 8,
   },
   {
@@ -746,6 +785,11 @@ export const mods: ModEntry[] = [
       "56 downloads af 0.4.1-zippen på GitHub",
       "56 downloads of the 0.4.1 zip on GitHub",
     ),
+    source: "open",
+    sourceNote: c(
+      "Forken af BoomerangFoo ligger på GitHub under MIT-licens.",
+      "The fork of BoomerangFoo is on GitHub under the MIT license.",
+    ),
     rank: 12,
   },
   {
@@ -809,6 +853,11 @@ export const mods: ModEntry[] = [
         href: "https://www.reddit.com/r/BoomerangFu/comments/1urnyqs/boomerang_fu_online_multiplayer_mod_second/",
       },
     ],
+    source: "closed",
+    sourceNote: c(
+      "Der er ingen offentlig kildekode i det, vi har fundet.",
+      "There is no public source code in what we found.",
+    ),
     rank: 13,
   },
   {
@@ -876,6 +925,11 @@ export const mods: ModEntry[] = [
     downloads: c(
       "14 downloads af hattepakken på GitHub",
       "14 downloads of the hat pack on GitHub",
+    ),
+    source: "available",
+    sourceNote: c(
+      "Kildekoden ligger offentligt på GitHub, men repoet har ingen licens. Den er derfor source available, ikke open source: man kan se koden, men ikke bruge den frit.",
+      "The source is public on GitHub, but the repo has no license. It is therefore source available, not open source: you can read the code, but not reuse it freely.",
     ),
     rank: 14,
   },
@@ -949,6 +1003,11 @@ export const mods: ModEntry[] = [
       "2 downloads af Team-Mint-Public-v1.0.zip",
       "2 downloads of Team-Mint-Public-v1.0.zip",
     ),
+    source: "closed",
+    sourceNote: c(
+      "Repoet har ingen offentlig kildekode.",
+      "The repo has no public source code.",
+    ),
     rank: 6,
   },
   {
@@ -1005,6 +1064,11 @@ export const mods: ModEntry[] = [
         href: "https://github.com/Vulcan5757/B-Fu-Mod-Manager/releases/tag/v1.0.0",
       },
     ],
+    source: "closed",
+    sourceNote: c(
+      "Repoet har ingen offentlig kildekode. Der ligger en DLL, info.json og en forhåndsvisning.",
+      "The repo has no public source code. It holds a DLL, info.json and a preview image.",
+    ),
     rank: 10,
   },
   {
@@ -1077,6 +1141,11 @@ export const mods: ModEntry[] = [
         href: "https://www.speedrun.com/boomerang_fu",
       },
     ],
+    source: "closed",
+    sourceNote: c(
+      "Repoet har ingen offentlig kildekode. Der ligger en DLL, info.json og en forhåndsvisning.",
+      "The repo has no public source code. It holds a DLL, info.json and a preview image.",
+    ),
     rank: 9,
   },
   {
@@ -1145,6 +1214,11 @@ export const mods: ModEntry[] = [
         href: "https://github.com/Nordic-maker/Boomerang-Fu-Always-Storm/releases/download/v1.0.0/B-Fu-Rain-Only-v1.0.0.zip",
       },
     ],
+    source: "closed",
+    sourceNote: c(
+      "Repoet har ingen offentlig kildekode. Der er kun en readme, og DLL’erne ligger i releasen.",
+      "The repo has no public source code. It has only a readme, and the DLLs are in the release.",
+    ),
     rank: 11,
   },
   {
@@ -1208,6 +1282,11 @@ export const mods: ModEntry[] = [
         href: "https://github.com/Jeffjewett27/BoomerangFoo",
       },
     ],
+    source: "closed",
+    sourceNote: c(
+      "Den blev delt på Discord, og der er ingen offentlig kildekode.",
+      "It was shared on Discord, and there is no public source code.",
+    ),
     rank: 15,
   },
 ];
