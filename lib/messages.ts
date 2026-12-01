@@ -195,7 +195,7 @@ export const ui: Record<Locale, Messages> = {
       "Samme forfatter lagde først et proof of concept op og byggede derefter den anden prototype oven på det. Boomerang Fu Online er et andet projekt, med egen kode og en zip fra 7. november 2026.",
     soloFamily: "Egen kodebase",
     soloFamilySummary:
-      "8 Player Mod, Team Mint, Speedrun Timer, Mod Manager og Hat Loader har hver deres repo. Speedrun Timer og Mod Manager er to plugins af samme forfatter. Ingen af dem deler kode med Chaos-familien.",
+      "8 Player Mod, Team Mint, Speedrun Timer, Mod Manager, Always Storm og Hat Loader har hver deres repo. Speedrun Timer og Mod Manager er to plugins af samme forfatter. Ingen af dem bygger på Chaos-familien eller erstatter BoomerangFoo.dll.",
   },
   en: {
     metaTitle: "Boomerang Fu mods for Windows",
@@ -304,6 +304,6 @@ export const ui: Record<Locale, Messages> = {
       "The same author posted a proof of concept first, then built the second prototype on top of it. Boomerang Fu Online is a separate project, with its own code and a zip from 7 November 2026.",
     soloFamily: "Own codebase",
     soloFamilySummary:
-      "8 Player Mod, Team Mint, Speedrun Timer, Mod Manager, and Hat Loader each have their own repo. Speedrun Timer and Mod Manager are two plugins by the same author. None of them share code with the Chaos family.",
+      "8 Player Mod, Team Mint, Speedrun Timer, Mod Manager, Always Storm, and Hat Loader each have their own repo. Speedrun Timer and Mod Manager are two plugins by the same author. None of them builds on the Chaos family or replaces BoomerangFoo.dll.",
   },
 };
