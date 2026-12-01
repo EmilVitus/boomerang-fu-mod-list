@@ -101,7 +101,7 @@ export const ui: Record<Locale, Messages> = {
     checked: (date) => `Sidst opdateret ${date}`,
     title: "Alle offentlige Boomerang Fu-mods til Windows",
     intro:
-      "Fjorten mods og forks, som kan hentes eller læses uden at være med i en lukket gruppe. Stamtræet viser, hvilken der er bygget oven på hvilken. En tabel viser, hvilken spilversion hver mod er bekræftet på.",
+      "Femten mods og forks, som kan hentes eller læses uden at være med i en lukket gruppe. Stamtræet viser, hvilken der er bygget oven på hvilken. En tabel viser, hvilken spilversion hver mod er bekræftet på.",
     statMods: "Mods i listen",
     statZip: "Med en zip",
     statSource: "Kun kilde eller Discord",
@@ -124,7 +124,7 @@ export const ui: Record<Locale, Messages> = {
       `${shown} af ${total} ${inTree ? "i træet" : "vist"}`,
     emptyTitle: "Ingen mods matcher",
     emptyBody:
-      "Søgningen og filtrene rammer ingen af de fjorten poster. Ryd dem, og hele listen kommer tilbage.",
+      "Søgningen og filtrene rammer ingen af de femten poster. Ryd dem, og hele listen kommer tilbage.",
     reset: "Nulstil filtre",
     readDetails: "Læs detaljer",
     sourceLink: "Kilde",
@@ -212,7 +212,7 @@ export const ui: Record<Locale, Messages> = {
     checked: (date) => `Last updated ${date}`,
     title: "Every public Boomerang Fu mod for Windows",
     intro:
-      "Fourteen mods and forks you can download or read without joining a closed group. The family tree shows which one is built on which. A table lists the game version each mod is confirmed on.",
+      "Fifteen mods and forks you can download or read without joining a closed group. The family tree shows which one is built on which. A table lists the game version each mod is confirmed on.",
     statMods: "Mods in the list",
     statZip: "With a zip",
     statSource: "Source or Discord only",
@@ -235,7 +235,7 @@ export const ui: Record<Locale, Messages> = {
       `${shown} of ${total} ${inTree ? "in the tree" : "shown"}`,
     emptyTitle: "No mods match",
     emptyBody:
-      "The search and filters miss all fourteen entries. Clear them and the full list comes back.",
+      "The search and filters miss all fifteen entries. Clear them and the full list comes back.",
     reset: "Reset filters",
     readDetails: "Read details",
     sourceLink: "Source",

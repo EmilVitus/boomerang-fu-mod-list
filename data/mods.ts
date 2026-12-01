@@ -1,6 +1,6 @@
 import { c, type Copy } from "@/lib/copy";
 
-export const CHECKED_LABEL = c("27. november 2026", "27 November 2026");
+export const CHECKED_LABEL = c("1. december 2026", "1 December 2026");
 
 export const BEPINEX_RELEASE = c(
   "5.4.23.6, udgivet 24. oktober 2026",
@@ -70,6 +70,7 @@ export const lineage: LineageEntry[] = [
   { id: "speedrun", basedOn: null, relation: null },
   { id: "team-mint", basedOn: null, relation: null },
   { id: "manager", basedOn: null, relation: null },
+  { id: "always-storm", basedOn: null, relation: null },
 ];
 
 export type LineageView = {
@@ -745,7 +746,7 @@ export const mods: ModEntry[] = [
       "56 downloads af 0.4.1-zippen på GitHub",
       "56 downloads of the 0.4.1 zip on GitHub",
     ),
-    rank: 11,
+    rank: 12,
   },
   {
     id: "online-1",
@@ -808,7 +809,7 @@ export const mods: ModEntry[] = [
         href: "https://www.reddit.com/r/BoomerangFu/comments/1urnyqs/boomerang_fu_online_multiplayer_mod_second/",
       },
     ],
-    rank: 12,
+    rank: 13,
   },
   {
     id: "hats",
@@ -876,7 +877,7 @@ export const mods: ModEntry[] = [
       "14 downloads af hattepakken på GitHub",
       "14 downloads of the hat pack on GitHub",
     ),
-    rank: 13,
+    rank: 14,
   },
   {
     id: "team-mint",
@@ -1079,6 +1080,74 @@ export const mods: ModEntry[] = [
     rank: 9,
   },
   {
+    id: "always-storm",
+    name: same("Always Storm"),
+    authors: c("Nørdic (Scorch), GitHub Nordic-maker", "Nørdic (Scorch), GitHub Nordic-maker"),
+    version: same("1.0.0"),
+    released: "2026-12-01",
+    releasedLabel: c("1. december 2026", "1 December 2026"),
+    updated: "2026-12-01",
+    updatedLabel: c("1. december 2026", "1 December 2026"),
+    updateNote: c(
+      "Tagget v1.0.0 blev lagt op 30. november 2026 kl. 23.01 UTC, som er 1. december dansk tid. Det er den første udgivelse.",
+      "The v1.0.0 tag was published 30 November 2026 at 23:01 UTC, which is 1 December Danish time. It is the first release.",
+    ),
+    status: "udgivet",
+    categories: ["kosmetik"],
+    summary: c(
+      "Et BepInEx-plugin, der giver stormvejr på alle baner i Boomerang Fu. Der findes også en valgfri Rain Only-version med regn uden torden og lyn.",
+      "A BepInEx plugin that adds storm weather to every level in Boomerang Fu. There is also an optional Rain Only version with rain but no thunder or lightning.",
+    ),
+    features: [
+      c(
+        "Regn, mørk himmel, torden og lyn på alle baner i hovedudgaven.",
+        "Rain, dark skies, thunder, and lightning on every level in the main version.",
+      ),
+      c(
+        "Rain Only giver regn på alle baner uden torden, lyn eller den fulde stormstemning.",
+        "Rain Only adds rain to every level without thunder, lightning, or the full storm atmosphere.",
+      ),
+      c(
+        "Readme’en siger, at Rain Only skaber en vejrtilstand, som ikke normalt forekommer i spillet.",
+        "The readme says Rain Only creates a weather state that does not normally occur in the game.",
+      ),
+    ],
+    install: [
+      c(
+        "Installér BepInEx 5, og start spillet én gang.",
+        "Install BepInEx 5 and start the game once.",
+      ),
+      c(
+        "Hent B-Fu-Always-Storm-v1.0.0.zip til hovedudgaven, eller B-Fu-Rain-Only-v1.0.0.zip til Rain Only, under Assets på releasesiden.",
+        "Download B-Fu-Always-Storm-v1.0.0.zip for the main version, or B-Fu-Rain-Only-v1.0.0.zip for Rain Only, from Assets on the release page.",
+      ),
+      c(
+        "Læg den ene DLL fra zippen i Boomerang Fu\\BepInEx\\plugins: B-FuAlwaysStorm.dll eller B-FuAlwaysRainONLY.dll.",
+        "Place one DLL from the zip in Boomerang Fu\\BepInEx\\plugins: B-FuAlwaysStorm.dll or B-FuAlwaysRainONLY.dll.",
+      ),
+    ],
+    compatibility: c(
+      "Readme’en nævner ingen spilversion. Zippen blev lagt op 1. december 2026 dansk tid, mens Steam var på 1.4.2, men det er ikke en bekræftet test.",
+      "The readme names no game version. The zip went up on 1 December 2026 Danish time, while Steam was on 1.4.2, but that is not a confirmed test.",
+    ),
+    conflicts: c(
+      "Installér kun én af de to vejr-DLL’er ad gangen. Readme’en siger, at de ikke må ligge i plugins-mappen sammen.",
+      "Install only one of the two weather DLLs at a time. The readme says they must not sit together in the plugins folder.",
+    ),
+    links: [
+      { label: same("GitHub"), href: "https://github.com/Nordic-maker/Boomerang-Fu-Always-Storm" },
+      {
+        label: c("Hent Always Storm 1.0.0", "Download Always Storm 1.0.0"),
+        href: "https://github.com/Nordic-maker/Boomerang-Fu-Always-Storm/releases/download/v1.0.0/B-Fu-Always-Storm-v1.0.0.zip",
+      },
+      {
+        label: c("Hent Rain Only 1.0.0", "Download Rain Only 1.0.0"),
+        href: "https://github.com/Nordic-maker/Boomerang-Fu-Always-Storm/releases/download/v1.0.0/B-Fu-Rain-Only-v1.0.0.zip",
+      },
+    ],
+    rank: 11,
+  },
+  {
     id: "original",
     name: c("Oprindelig Chaos-mod", "Original Chaos mod"),
     authors: c(
@@ -1139,7 +1208,7 @@ export const mods: ModEntry[] = [
         href: "https://github.com/Jeffjewett27/BoomerangFoo",
       },
     ],
-    rank: 14,
+    rank: 15,
   },
 ];
 
@@ -1166,6 +1235,13 @@ export const omitted = [
     body: c(
       "Repoet raverhong3300-png/ORDER-BoomerangFu fra 16. november 2026 indeholder kun en kort readme. Releasen v1.0.0 lægger zippen ORDER-2.0.0-.zip op uden kildekode ved siden af, og teksten siger, at installationen kommer senere. Den er ikke taget med, og zippen bør ikke hentes.",
       "The repo raverhong3300-png/ORDER-BoomerangFu from 16 November 2026 contains only a short readme. Release v1.0.0 uploads the zip ORDER-2.0.0-.zip with no source beside it, and the text says the install instructions come later. It is not included, and the zip should not be downloaded.",
+    ),
+  },
+  {
+    title: same("Boomerang-Fu-Halloween-mod"),
+    body: c(
+      "Icecreamfu/Boomerang-Fu-Halloween-mod fra 25. november 2026 er tomt. Repoet har ingen filer, ingen readme og ingen release, så det er ikke taget med.",
+      "Icecreamfu/Boomerang-Fu-Halloween-mod from 25 November 2026 is empty. The repo has no files, no readme, and no release, so it is not included.",
     ),
   },
   {

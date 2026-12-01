@@ -229,4 +229,19 @@ export const versionRows: VersionRow[] = [
     ),
     known: true,
   },
+  {
+    id: "always-storm",
+    repo: "Nordic-maker/Boomerang-Fu-Always-Storm",
+    updatedAt: "2026-11-30T23:01:17Z",
+    name: same("Always Storm"),
+    detail: same("1.0.0"),
+    confirmed: unknown,
+    atCommit: same("1.4.2"),
+    atCommitWhen: c("1. december 2026", "1 December 2026"),
+    note: c(
+      "Readme’en nævner ingen spilversion.",
+      "The readme names no game version.",
+    ),
+    known: false,
+  },
 ];
