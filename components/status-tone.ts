@@ -1,4 +1,4 @@
-import { statuses, type StatusId } from "@/data/mods";
+import { statuses, type SourceAccess, type StatusId } from "@/data/mods";
 import type { Locale } from "@/lib/locale-shared";
 
 export const statusTone: Record<StatusId, string> = {
@@ -8,6 +8,18 @@ export const statusTone: Record<StatusId, string> = {
   kildekode: "border-border bg-transparent text-foreground",
   foraeldet: "bg-destructive/15 text-destructive",
   discord: "bg-secondary text-secondary-foreground",
+};
+
+export const sourceTone: Record<SourceAccess, string> = {
+  open: "bg-[oklch(0.9_0.07_150)] text-[oklch(0.3_0.08_150)]",
+  available: "bg-[oklch(0.93_0.05_85)] text-[oklch(0.38_0.08_60)]",
+  closed: "bg-muted text-muted-foreground",
+};
+
+export const sourceNames: Record<SourceAccess, string> = {
+  open: "Open source",
+  available: "Source available",
+  closed: "Closed source",
 };
 
 export function statusLabel(id: StatusId, locale: Locale) {

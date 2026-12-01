@@ -7,7 +7,7 @@ import { FeatureTable, GameVersionTable, wasOnLabel } from "@/components/feature
 import type { LiveVersions } from "@/lib/live-versions";
 import { LanguageSwitch } from "@/components/language-switch";
 import { LineageTree } from "@/components/lineage-tree";
-import { statusLabel, statusTone } from "@/components/status-tone";
+import { sourceNames, sourceTone, statusLabel, statusTone } from "@/components/status-tone";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,12 +40,7 @@ import { useLocale, useUi } from "@/lib/locale";
 
 type SortId = "rank" | "newest" | "name";
 type ViewId = "liste" | "trae";
-type SourceId = "alle" | "aaben" | "available" | "lukket";
-const SOURCE_BY_FILTER: Record<Exclude<SourceId, "alle">, SourceAccess> = {
-  aaben: "open",
-  available: "available",
-  lukket: "closed",
-};
+const SOURCE_IDS: SourceAccess[] = ["open", "available", "closed"];
 
 function GithubMark() {
   return (
@@ -73,7 +68,7 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
   const [query, setQuery] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<CategoryId[]>([]);
   const [selectedStatuses, setSelectedStatuses] = useState<StatusId[]>([]);
-  const [sourceFilter, setSourceFilter] = useState<SourceId>("alle");
+  const [selectedSources, setSelectedSources] = useState<SourceAccess[]>([]);
   const [versionRange, setVersionRange] = useState<[number, number] | null>(null);
   const [sort, setSort] = useState<SortId>("rank");
   const [view, setView] = useState<ViewId>("trae");
@@ -158,7 +153,7 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
       if (selectedStatuses.length > 0 && !selectedStatuses.includes(mod.status)) {
         return false;
       }
-      if (sourceFilter !== "alle" && mod.source !== SOURCE_BY_FILTER[sourceFilter]) return false;
+      if (selectedSources.length > 0 && !selectedSources.includes(mod.source)) return false;
       if (versionActive) {
         const index = stepIndexById.get(mod.id);
         if (index === undefined || index < rangeLo || index > rangeHi) return false;
@@ -192,7 +187,7 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
     selectedCategories,
     selectedStatuses,
     sort,
-    sourceFilter,
+    selectedSources,
     versionActive,
     stepIndexById,
     rangeLo,
@@ -206,7 +201,7 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
     query.trim().length > 0 ||
     selectedCategories.length > 0 ||
     selectedStatuses.length > 0 ||
-    sourceFilter !== "alle" ||
+    selectedSources.length > 0 ||
     versionActive;
 
   function toggleCategory(id: CategoryId) {
@@ -221,11 +216,17 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
     );
   }
 
+  function toggleSource(id: SourceAccess) {
+    setSelectedSources((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
+    );
+  }
+
   function resetFilters() {
     setQuery("");
     setSelectedCategories([]);
     setSelectedStatuses([]);
-    setSourceFilter("alle");
+    setSelectedSources([]);
     setVersionRange(null);
   }
 
@@ -303,15 +304,13 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
               ))}
             </FilterRow>
             <FilterRow label={m.filterSource}>
-              {(["alle", "aaben", "available", "lukket"] as const).map((id) => (
-                <FilterChip key={id} pressed={sourceFilter === id} onClick={() => setSourceFilter(id)}>
-                  {id === "alle"
-                    ? m.sourceAll
-                    : id === "aaben"
-                      ? m.sourceOpen
-                      : id === "available"
-                        ? m.sourceAvailable
-                        : m.sourceClosed}
+              {SOURCE_IDS.map((id) => (
+                <FilterChip
+                  key={id}
+                  pressed={selectedSources.includes(id)}
+                  onClick={() => toggleSource(id)}
+                >
+                  {sourceNames[id]}
                 </FilterChip>
               ))}
             </FilterRow>
@@ -420,6 +419,7 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
                 <article className="flex h-full flex-col rounded-2xl border bg-card p-5 shadow-sm">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge className={statusTone[mod.status]}>{statusLabel(mod.status, locale)}</Badge>
+                    <Badge className={sourceTone[mod.source]}>{sourceNames[mod.source]}</Badge>
                     <span className="text-sm text-muted-foreground">{mod.version}</span>
                   </div>
                   <h2 className="font-heading mt-3 text-2xl leading-snug font-medium">{mod.name}</h2>
@@ -581,8 +581,6 @@ function ModDialog({
   const m = useUi();
   const family = relatives(mod.id, modList, lineageList);
   const parent = family.parent;
-  const sourceLabel = (source: SourceAccess) =>
-    source === "open" ? m.sourceOpen : source === "available" ? m.sourceAvailable : m.sourceClosed;
   return (
     <DialogContent showCloseButton className="sm:max-w-2xl max-h-[min(86vh,820px)] overflow-y-auto">
       <DialogHeader>
@@ -654,7 +652,7 @@ function ModDialog({
       </Section>
       <Section title={m.dialogSource}>
         <p>
-          <span className="font-medium">{sourceLabel(mod.source)}.</span>{" "}
+          <span className="font-medium">{sourceNames[mod.source]}.</span>{" "}
           {mod.sourceNote}
         </p>
       </Section>

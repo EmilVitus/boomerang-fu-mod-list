@@ -4,7 +4,7 @@ import { useMemo } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { lineage, mods } from "@/data/mods";
-import { statusLabel, statusTone } from "@/components/status-tone";
+import { sourceNames, sourceTone, statusLabel, statusTone } from "@/components/status-tone";
 import { localize } from "@/lib/copy";
 import { useLocale, useUi } from "@/lib/locale";
 
@@ -157,6 +157,9 @@ function TreeList({
                 <span className="flex flex-wrap items-center gap-2">
                   <Badge className={statusTone[node.mod.status]}>
                     {statusLabel(node.mod.status, locale)}
+                  </Badge>
+                  <Badge className={sourceTone[node.mod.source]}>
+                    {sourceNames[node.mod.source]}
                   </Badge>
                   <span className="text-sm text-muted-foreground">{node.mod.version}</span>
                 </span>

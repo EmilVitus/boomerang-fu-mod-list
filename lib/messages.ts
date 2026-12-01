@@ -23,10 +23,6 @@ export type Messages = {
   filterType: string;
   filterStatus: string;
   filterSource: string;
-  sourceAll: string;
-  sourceOpen: string;
-  sourceAvailable: string;
-  sourceClosed: string;
   filterVersion: string;
   versionRangeLabel: (from: string, to: string) => string;
   versionThumbOldest: string;
@@ -122,10 +118,6 @@ export const ui: Record<Locale, Messages> = {
     filterType: "Type",
     filterStatus: "Status",
     filterSource: "Kildekode",
-    sourceAll: "Alle",
-    sourceOpen: "Åben kildekode",
-    sourceAvailable: "Source available",
-    sourceClosed: "Lukket kildekode",
     filterVersion: "Spilversion",
     versionRangeLabel: (from, to) => `Fra ${from} til ${to}`,
     versionThumbOldest: "Ældste spilversion",
@@ -244,10 +236,6 @@ export const ui: Record<Locale, Messages> = {
     filterType: "Type",
     filterStatus: "Status",
     filterSource: "Source code",
-    sourceAll: "All",
-    sourceOpen: "Open source",
-    sourceAvailable: "Source available",
-    sourceClosed: "Closed source",
     filterVersion: "Game version",
     versionRangeLabel: (from, to) => `From ${from} to ${to}`,
     versionThumbOldest: "Oldest game version",
