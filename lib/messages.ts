@@ -22,6 +22,14 @@ export type Messages = {
   searchLabel: string;
   filterType: string;
   filterStatus: string;
+  filterSource: string;
+  filterVersion: string;
+  versionRangeLabel: (from: string, to: string) => string;
+  versionThumbOldest: string;
+  versionThumbNewest: string;
+  tableNoMatch: string;
+  dialogSource: string;
+  selectOthersHint: string;
   filterView: string;
   filterSort: string;
   viewTree: string;
@@ -110,6 +118,14 @@ export const ui: Record<Locale, Messages> = {
     searchLabel: "Søg i mods",
     filterType: "Type",
     filterStatus: "Status",
+    filterSource: "Kildekode",
+    filterVersion: "Spilversion",
+    versionRangeLabel: (from, to) => `Fra ${from} til ${to}`,
+    versionThumbOldest: "Ældste spilversion",
+    versionThumbNewest: "Nyeste spilversion",
+    tableNoMatch: "Ingen rækker matcher de valgte filtre.",
+    dialogSource: "Kildekode",
+    selectOthersHint: "Højreklik for at vælge alle andre",
     filterView: "Visning",
     filterSort: "Sortering",
     viewTree: "Stamtræ",
@@ -221,6 +237,14 @@ export const ui: Record<Locale, Messages> = {
     searchLabel: "Search mods",
     filterType: "Type",
     filterStatus: "Status",
+    filterSource: "Source code",
+    filterVersion: "Game version",
+    versionRangeLabel: (from, to) => `From ${from} to ${to}`,
+    versionThumbOldest: "Oldest game version",
+    versionThumbNewest: "Newest game version",
+    tableNoMatch: "No rows match the selected filters.",
+    dialogSource: "Source code",
+    selectOthersHint: "Right-click to select all others",
     filterView: "View",
     filterSort: "Sort",
     viewTree: "Family tree",

@@ -3,11 +3,11 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { Search, ExternalLink } from "lucide-react";
 
-import { FeatureTable, GameVersionTable } from "@/components/feature-table";
+import { FeatureTable, GameVersionTable, wasOnLabel } from "@/components/feature-table";
 import type { LiveVersions } from "@/lib/live-versions";
 import { LanguageSwitch } from "@/components/language-switch";
 import { LineageTree } from "@/components/lineage-tree";
-import { statusLabel, statusTone } from "@/components/status-tone";
+import { sourceNames, sourceTone, statusLabel, statusTone } from "@/components/status-tone";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
+import { Slider } from "@/components/ui/slider";
 import {
   BEPINEX_RELEASE,
   CHECKED_LABEL,
@@ -29,13 +30,17 @@ import {
   relatives,
   statuses,
   type CategoryId,
+  type SourceAccess,
   type StatusId,
 } from "@/data/mods";
+import { versionRows } from "@/data/game-versions";
 import { localize } from "@/lib/copy";
+import { pointRank } from "@/lib/game-clock";
 import { useLocale, useUi } from "@/lib/locale";
 
 type SortId = "rank" | "newest" | "name";
 type ViewId = "liste" | "trae";
+const SOURCE_IDS: SourceAccess[] = ["open", "available", "closed"];
 
 function GithubMark() {
   return (
@@ -63,6 +68,8 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
   const [query, setQuery] = useState("");
   const [selectedCategories, setSelectedCategories] = useState<CategoryId[]>([]);
   const [selectedStatuses, setSelectedStatuses] = useState<StatusId[]>([]);
+  const [selectedSources, setSelectedSources] = useState<SourceAccess[]>([]);
+  const [versionRange, setVersionRange] = useState<[number, number] | null>(null);
   const [sort, setSort] = useState<SortId>("rank");
   const [view, setView] = useState<ViewId>("trae");
   const [openId, setOpenId] = useState<string | null>(null);
@@ -75,11 +82,56 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
         statuses,
         lineage,
         omitted,
+        versionRows,
         checked: CHECKED_LABEL,
         bepinex: BEPINEX_RELEASE,
       }),
     [locale],
   );
+
+  const versionById = useMemo(() => {
+    const byId = new Map<string, { rank: number; label: string }>();
+    for (const row of copy.versionRows) {
+      const cell = liveVersions.rows[row.id];
+      if (cell) {
+        byId.set(row.id, {
+          rank: pointRank(cell),
+          label: wasOnLabel(cell.version, cell.unnamedAfter, locale),
+        });
+      } else if (/^\d+(\.\d+)+$/.test(row.atCommit)) {
+        byId.set(row.id, {
+          rank: pointRank({ version: row.atCommit, unnamedAfter: null }),
+          label: row.atCommit,
+        });
+      }
+    }
+    return byId;
+  }, [copy.versionRows, liveVersions.rows, locale]);
+
+  const versionSteps = useMemo(() => {
+    const byRank = new Map<number, string>();
+    for (const { rank, label } of versionById.values()) {
+      if (Number.isFinite(rank) && !byRank.has(rank)) byRank.set(rank, label);
+    }
+    return [...byRank.entries()]
+      .sort(([a], [b]) => a - b)
+      .map(([rank, label]) => ({ rank, label }));
+  }, [versionById]);
+
+  const stepIndexById = useMemo(() => {
+    const indexByRank = new Map(versionSteps.map((step, index) => [step.rank, index]));
+    const byId = new Map<string, number>();
+    for (const [id, { rank }] of versionById) {
+      const index = indexByRank.get(rank);
+      if (index !== undefined) byId.set(id, index);
+    }
+    return byId;
+  }, [versionById, versionSteps]);
+
+  const lastStep = Math.max(versionSteps.length - 1, 0);
+  const rangeLo = versionRange?.[0] ?? 0;
+  const rangeHi = versionRange?.[1] ?? lastStep;
+  const versionActive = versionRange !== null && (rangeLo > 0 || rangeHi < lastStep);
 
   const zipCount = copy.mods.filter((mod) =>
     mod.links.some((link) => link.href.toLowerCase().endsWith(".zip")),
@@ -100,6 +152,11 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
       }
       if (selectedStatuses.length > 0 && !selectedStatuses.includes(mod.status)) {
         return false;
+      }
+      if (selectedSources.length > 0 && !selectedSources.includes(mod.source)) return false;
+      if (versionActive) {
+        const index = stepIndexById.get(mod.id);
+        if (index === undefined || index < rangeLo || index > rangeHi) return false;
       }
       if (!needle) return true;
       const haystack = [
@@ -123,13 +180,29 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
       if (sort === "newest") return b.released.localeCompare(a.released);
       return a.rank - b.rank;
     });
-  }, [copy, locale, query, selectedCategories, selectedStatuses, sort]);
+  }, [
+    copy,
+    locale,
+    query,
+    selectedCategories,
+    selectedStatuses,
+    sort,
+    selectedSources,
+    versionActive,
+    stepIndexById,
+    rangeLo,
+    rangeHi,
+  ]);
+
+  const matchIds = useMemo(() => new Set(visible.map((mod) => mod.id)), [visible]);
 
   const openMod = copy.mods.find((mod) => mod.id === openId) ?? null;
   const filtersActive =
     query.trim().length > 0 ||
     selectedCategories.length > 0 ||
-    selectedStatuses.length > 0;
+    selectedStatuses.length > 0 ||
+    selectedSources.length > 0 ||
+    versionActive;
 
   function toggleCategory(id: CategoryId) {
     setSelectedCategories((current) =>
@@ -143,10 +216,18 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
     );
   }
 
+  function toggleSource(id: SourceAccess) {
+    setSelectedSources((current) =>
+      current.includes(id) ? current.filter((item) => item !== id) : [...current, id],
+    );
+  }
+
   function resetFilters() {
     setQuery("");
     setSelectedCategories([]);
     setSelectedStatuses([]);
+    setSelectedSources([]);
+    setVersionRange(null);
   }
 
   return (
@@ -206,6 +287,11 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
                   key={category.id}
                   pressed={selectedCategories.includes(category.id)}
                   onClick={() => toggleCategory(category.id)}
+                  onSelectOthers={() =>
+                    setSelectedCategories(
+                      copy.categories.map((item) => item.id).filter((id) => id !== category.id),
+                    )
+                  }
                 >
                   {category.label}
                 </FilterChip>
@@ -217,11 +303,48 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
                   key={status.id}
                   pressed={selectedStatuses.includes(status.id)}
                   onClick={() => toggleStatus(status.id)}
+                  onSelectOthers={() =>
+                    setSelectedStatuses(
+                      copy.statuses.map((item) => item.id).filter((id) => id !== status.id),
+                    )
+                  }
                 >
                   {status.label}
                 </FilterChip>
               ))}
             </FilterRow>
+            <FilterRow label={m.filterSource}>
+              {SOURCE_IDS.map((id) => (
+                <FilterChip
+                  key={id}
+                  pressed={selectedSources.includes(id)}
+                  onClick={() => toggleSource(id)}
+                  onSelectOthers={() => setSelectedSources(SOURCE_IDS.filter((item) => item !== id))}
+                >
+                  {sourceNames[id]}
+                </FilterChip>
+              ))}
+            </FilterRow>
+            {versionSteps.length > 1 ? (
+              <FilterRow label={m.filterVersion}>
+                <div className="flex w-full max-w-md flex-col gap-3 px-1 pt-2">
+                  <Slider
+                    min={0}
+                    max={lastStep}
+                    step={1}
+                    minStepsBetweenThumbs={0}
+                    value={[rangeLo, rangeHi]}
+                    onValueChange={(value) =>
+                      setVersionRange([Math.min(value[0], value[1]), Math.max(value[0], value[1])])
+                    }
+                    thumbLabels={[m.versionThumbOldest, m.versionThumbNewest]}
+                  />
+                  <p className="text-sm text-muted-foreground">
+                    {m.versionRangeLabel(versionSteps[rangeLo].label, versionSteps[rangeHi].label)}
+                  </p>
+                </div>
+              </FilterRow>
+            ) : null}
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-col gap-3">
                 <FilterRow label={m.filterView}>
@@ -296,7 +419,7 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
           </div>
         ) : view === "trae" ? (
           <LineageTree
-            matchIds={new Set(visible.map((mod) => mod.id))}
+            matchIds={matchIds}
             filtersActive={filtersActive}
             onOpen={setOpenId}
           />
@@ -307,6 +430,7 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
                 <article className="flex h-full flex-col rounded-2xl border bg-card p-5 shadow-sm">
                   <div className="flex flex-wrap items-center gap-2">
                     <Badge className={statusTone[mod.status]}>{statusLabel(mod.status, locale)}</Badge>
+                    <Badge className={sourceTone[mod.source]}>{sourceNames[mod.source]}</Badge>
                     <span className="text-sm text-muted-foreground">{mod.version}</span>
                   </div>
                   <h2 className="font-heading mt-3 text-2xl leading-snug font-medium">{mod.name}</h2>
@@ -343,9 +467,14 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
           </div>
         ) : null}
 
-        <FeatureTable onOpen={setOpenId} />
+        <FeatureTable onOpen={setOpenId} matchIds={matchIds} filtersActive={filtersActive} />
 
-        <GameVersionTable onOpen={setOpenId} live={liveVersions} />
+        <GameVersionTable
+          onOpen={setOpenId}
+          live={liveVersions}
+          matchIds={matchIds}
+          filtersActive={filtersActive}
+        />
 
         <section className="mt-12 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="rounded-2xl border bg-card p-5 sm:p-6">
@@ -429,12 +558,15 @@ function FilterRow({ label, children }: { label: string; children: ReactNode }) 
 function FilterChip({
   pressed,
   onClick,
+  onSelectOthers,
   children,
 }: {
   pressed: boolean;
   onClick: () => void;
+  onSelectOthers?: () => void;
   children: ReactNode;
 }) {
+  const m = useUi();
   return (
     <Button
       type="button"
@@ -442,6 +574,15 @@ function FilterChip({
       variant={pressed ? "default" : "outline"}
       aria-pressed={pressed}
       onClick={onClick}
+      title={onSelectOthers ? m.selectOthersHint : undefined}
+      onContextMenu={
+        onSelectOthers
+          ? (event) => {
+              event.preventDefault();
+              onSelectOthers();
+            }
+          : undefined
+      }
     >
       {children}
     </Button>
@@ -531,6 +672,12 @@ function ModDialog({
       </Section>
       <Section title={m.dialogConflicts}>
         <p>{mod.conflicts}</p>
+      </Section>
+      <Section title={m.dialogSource}>
+        <p>
+          <span className="font-medium">{sourceNames[mod.source]}.</span>{" "}
+          {mod.sourceNote}
+        </p>
       </Section>
       {mod.downloads ? (
         <p className="text-sm text-muted-foreground">
