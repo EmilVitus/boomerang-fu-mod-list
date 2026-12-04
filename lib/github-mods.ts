@@ -1,6 +1,5 @@
 import { versionRows } from "@/data/game-versions";
 
-export const GITHUB_MODS_TAG = "github-mods";
 export const GITHUB_REVALIDATE_SECONDS = 3600;
 
 export type LiveAsset = { name: string; url: string };
@@ -28,10 +27,6 @@ type ApiRelease = {
   assets?: ApiAsset[];
 };
 
-export function trackedRepos(): string[] {
-  return [...new Set(versionRows.flatMap((row) => (row.repo ? [row.repo] : [])))];
-}
-
 async function readGithub(path: string): Promise<unknown | null> {
   const headers: HeadersInit = {
     Accept: "application/vnd.github+json",
@@ -41,7 +36,7 @@ async function readGithub(path: string): Promise<unknown | null> {
   try {
     const response = await fetch(`https://api.github.com${path}`, {
       headers,
-      next: { revalidate: GITHUB_REVALIDATE_SECONDS, tags: [GITHUB_MODS_TAG] },
+      next: { revalidate: GITHUB_REVALIDATE_SECONDS },
     });
     if (!response.ok) return null;
     return await response.json();
