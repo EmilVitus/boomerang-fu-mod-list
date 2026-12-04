@@ -2,7 +2,7 @@ import { namedPatches, recordedBuilds } from "@/data/steam-timeline";
 import { versionRows } from "@/data/game-versions";
 import { buildTimeline, parseSteamVersions, versionAt, type DatedVersion, type TimelinePoint } from "@/lib/game-clock";
 
-const REVALIDATE_SECONDS = 21600;
+const REVALIDATE_SECONDS = 3600;
 const STEAM_APP = "965680";
 
 export type LiveVersionCell = {

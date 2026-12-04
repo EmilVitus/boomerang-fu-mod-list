@@ -3,12 +3,12 @@
 import { useMemo } from "react";
 
 import { Badge } from "@/components/ui/badge";
-import { lineage, mods } from "@/data/mods";
+import { lineage, type ModEntry } from "@/data/mods";
 import { sourceNames, sourceTone, statusLabel, statusTone } from "@/components/status-tone";
 import { localize } from "@/lib/copy";
 import { useLocale, useUi } from "@/lib/locale";
 
-type ViewMod = ReturnType<typeof localize<typeof mods>>[number];
+type ViewMod = ReturnType<typeof localize<ModEntry[]>>[number];
 
 type TreeNode = {
   mod: ViewMod;
@@ -33,17 +33,19 @@ function branch(
 }
 
 export function LineageTree({
+  mods,
   matchIds,
   filtersActive,
   onOpen,
 }: {
+  mods: ModEntry[];
   matchIds: Set<string>;
   filtersActive: boolean;
   onOpen: (id: string) => void;
 }) {
   const { locale } = useLocale();
   const m = useUi();
-  const copy = useMemo(() => localize(locale, { mods, lineage }), [locale]);
+  const copy = useMemo(() => localize(locale, { mods, lineage }), [locale, mods]);
   const groups = [
     {
       id: "chaos",
