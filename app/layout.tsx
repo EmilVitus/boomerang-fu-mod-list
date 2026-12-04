@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 
 import { LocaleProvider } from "@/lib/locale";
 import { ui } from "@/lib/messages";
@@ -36,6 +37,7 @@ export default async function RootLayout({
         <LocaleProvider initialLocale={locale} initialPreference={preference}>
           {children}
         </LocaleProvider>
+        <Analytics />
       </body>
     </html>
   );
