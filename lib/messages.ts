@@ -106,7 +106,7 @@ export const ui: Record<Locale, Messages> = {
     choiceEnglish: "Engelsk",
     browserDanish: "Browseren er sat til dansk.",
     browserEnglish: "Browseren er ikke dansk, så siden vises på engelsk.",
-    checked: (date) => `Sidst opdateret ${date}`,
+    checked: (date) => `Sidst manuelt opdateret ${date}`,
     title: "Alle offentlige Boomerang Fu-mods til Windows",
     intro:
       "Femten mods og forks, som kan hentes eller læses uden at være med i en lukket gruppe. Stamtræet viser, hvilken der er bygget oven på hvilken. En tabel viser, hvilken spilversion hver mod er bekræftet på.",
@@ -225,7 +225,7 @@ export const ui: Record<Locale, Messages> = {
     choiceEnglish: "English",
     browserDanish: "The browser is set to Danish.",
     browserEnglish: "The browser is not Danish, so this page is in English.",
-    checked: (date) => `Last updated ${date}`,
+    checked: (date) => `Last manually updated ${date}`,
     title: "Every public Boomerang Fu mod for Windows",
     intro:
       "Fifteen mods and forks you can download or read without joining a closed group. The family tree shows which one is built on which. A table lists the game version each mod is confirmed on.",
