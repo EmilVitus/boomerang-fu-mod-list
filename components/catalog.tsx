@@ -34,7 +34,9 @@ import {
   type StatusId,
 } from "@/data/mods";
 import { versionRows } from "@/data/game-versions";
+import { applyLiveMods } from "@/lib/apply-live-mods";
 import { localize } from "@/lib/copy";
+import type { LiveMods } from "@/lib/github-mods";
 import { pointRank } from "@/lib/game-clock";
 import { useLocale, useUi } from "@/lib/locale";
 
@@ -62,7 +64,13 @@ function emphasize(text: string, token: string) {
   );
 }
 
-export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
+export function Catalog({
+  liveVersions,
+  liveMods,
+}: {
+  liveVersions: LiveVersions;
+  liveMods: LiveMods;
+}) {
   const { locale } = useLocale();
   const m = useUi();
   const [query, setQuery] = useState("");
@@ -74,10 +82,12 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
   const [view, setView] = useState<ViewId>("trae");
   const [openId, setOpenId] = useState<string | null>(null);
 
+  const liveModList = useMemo(() => applyLiveMods(mods, liveMods), [liveMods]);
+
   const copy = useMemo(
     () =>
       localize(locale, {
-        mods,
+        mods: liveModList,
         categories,
         statuses,
         lineage,
@@ -86,7 +96,7 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
         checked: CHECKED_LABEL,
         bepinex: BEPINEX_RELEASE,
       }),
-    [locale],
+    [locale, liveModList],
   );
 
   const versionById = useMemo(() => {
@@ -419,6 +429,7 @@ export function Catalog({ liveVersions }: { liveVersions: LiveVersions }) {
           </div>
         ) : view === "trae" ? (
           <LineageTree
+            mods={liveModList}
             matchIds={matchIds}
             filtersActive={filtersActive}
             onOpen={setOpenId}
