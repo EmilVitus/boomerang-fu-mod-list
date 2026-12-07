@@ -84,7 +84,7 @@ export type Messages = {
   versionSortStandard: string;
   versionSortOldest: string;
   versionSortNewest: string;
-  versionHeaders: [string, string, string];
+  versionHeaders: [string, string, string, string];
   chaosFamily: string;
   chaosFamilySummary: string;
   onlineFamily: string;
@@ -201,6 +201,7 @@ export const ui: Record<Locale, Messages> = {
       "Mod",
       "Nyeste bekræftede spilversion",
       "Spillet var på",
+      "Hvad kilden siger",
     ],
     chaosFamily: "Chaos-familien",
     chaosFamilySummary:
@@ -317,6 +318,7 @@ export const ui: Record<Locale, Messages> = {
       "Mod",
       "Newest confirmed game version",
       "Game was on",
+      "What the source says",
     ],
     chaosFamily: "The Chaos family",
     chaosFamilySummary:
