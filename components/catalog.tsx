@@ -446,13 +446,7 @@ export function Catalog({
                   </div>
                   <h2 className="font-heading mt-3 text-2xl leading-snug font-medium">{mod.name}</h2>
                   <p className="mt-1 text-sm text-muted-foreground">{mod.authors}</p>
-                  <UpdatedLine
-                    text={
-                      mod.updatedFromGithub
-                        ? m.updatedOn(mod.updatedLabel)
-                        : m.checked(mod.updatedLabel)
-                    }
-                  />
+                  <UpdatedLine text={m.updatedOn(mod.updatedLabel)} />
                   <p className="mt-3 flex-1 leading-relaxed text-foreground/85">{mod.summary}</p>
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {mod.categories.map((category) => (
@@ -622,7 +616,7 @@ function ModDialog({
         <div className="flex flex-wrap items-center gap-2">
           <Badge className={statusTone[mod.status]}>{statusLabel(mod.status, locale)}</Badge>
           <span className="text-sm text-muted-foreground">
-            {mod.updatedFromGithub ? m.updatedOn(mod.updatedLabel) : m.checked(mod.updatedLabel)}
+            {m.updatedOn(mod.updatedLabel)}
           </span>
         </div>
         <DialogTitle className="text-2xl">{mod.name}</DialogTitle>

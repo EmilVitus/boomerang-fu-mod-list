@@ -108,7 +108,6 @@ export type ModEntry = {
   releasedLabel: Copy;
   updated: string;
   updatedLabel: Copy;
-  updatedFromGithub?: boolean;
   source: SourceAccess;
   sourceNote: Copy;
   status: StatusId;

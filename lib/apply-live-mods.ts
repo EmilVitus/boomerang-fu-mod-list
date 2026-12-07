@@ -51,7 +51,6 @@ export function applyLiveMods(mods: ModEntry[], live: LiveMods): ModEntry[] {
     if (updatedAt) {
       next.updated = updatedAt.slice(0, 10);
       next.updatedLabel = dayCopy(updatedAt);
-      next.updatedFromGithub = true;
     }
 
     const zipRelease = info.zipRelease;

@@ -172,9 +172,7 @@ function TreeList({
                   {node.mod.authors}
                 </span>
                 <span className="mt-0.5 block text-sm text-muted-foreground">
-                  {node.mod.updatedFromGithub
-                    ? m.updatedOn(node.mod.updatedLabel)
-                    : m.checked(node.mod.updatedLabel)}
+                  {m.updatedOn(node.mod.updatedLabel)}
                 </span>
               </button>
               {node.children.length > 0 ? (
