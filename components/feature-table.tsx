@@ -337,7 +337,6 @@ export function GameVersionTable({
                   <span className="block font-medium">{row.atCommit}</span>
                   <span className="block text-xs text-muted-foreground">{row.atCommitWhen}</span>
                 </td>
-                <td className="border-t px-3 py-2 text-muted-foreground">{row.note}</td>
               </tr>
             ))}
           </tbody>

@@ -2,7 +2,7 @@ import { versionRows } from "@/data/game-versions";
 
 export const GITHUB_REVALIDATE_SECONDS = 3600;
 
-export type LiveAsset = { name: string; url: string };
+export type LiveAsset = { name: string; url: string; downloads: number };
 
 export type LiveRelease = {
   tag: string;
@@ -12,13 +12,16 @@ export type LiveRelease = {
 };
 
 export type LiveMod = {
-  release: LiveRelease | null;
+  latest: LiveRelease | null;
+  zipRelease: LiveRelease | null;
+  pushedAt: string | null;
   license: string | null;
+  fetchedAt: string;
 };
 
 export type LiveMods = Record<string, LiveMod>;
 
-type ApiAsset = { name?: unknown; browser_download_url?: unknown };
+type ApiAsset = { name?: unknown; browser_download_url?: unknown; download_count?: unknown };
 type ApiRelease = {
   tag_name?: unknown;
   draft?: unknown;
@@ -26,6 +29,7 @@ type ApiRelease = {
   published_at?: unknown;
   assets?: ApiAsset[];
 };
+type ApiRepo = { pushed_at?: unknown; license?: { spdx_id?: unknown } | null };
 
 async function readGithub(path: string): Promise<unknown | null> {
   const headers: HeadersInit = {
@@ -45,46 +49,65 @@ async function readGithub(path: string): Promise<unknown | null> {
   }
 }
 
-function parseRelease(body: unknown): LiveRelease | null {
-  if (!Array.isArray(body)) return null;
-  const release = (body as ApiRelease[]).find((item) => item.draft !== true);
-  if (!release || typeof release.tag_name !== "string" || typeof release.published_at !== "string") {
-    return null;
-  }
-  const zips = (release.assets ?? []).flatMap((asset) =>
+function parseRelease(item: ApiRelease): LiveRelease | null {
+  if (typeof item.tag_name !== "string" || typeof item.published_at !== "string") return null;
+  const zips = (item.assets ?? []).flatMap((asset) =>
     typeof asset.name === "string" &&
     asset.name.toLowerCase().endsWith(".zip") &&
     typeof asset.browser_download_url === "string"
-      ? [{ name: asset.name, url: asset.browser_download_url }]
+      ? [
+          {
+            name: asset.name,
+            url: asset.browser_download_url,
+            downloads: typeof asset.download_count === "number" ? asset.download_count : 0,
+          },
+        ]
       : [],
   );
   return {
-    tag: release.tag_name,
-    prerelease: release.prerelease === true,
-    publishedAt: release.published_at,
+    tag: item.tag_name,
+    prerelease: item.prerelease === true,
+    publishedAt: item.published_at,
     zips,
   };
 }
 
-async function readLicense(repo: string): Promise<string | null> {
-  const body = await readGithub(`/repos/${repo}/license`);
-  const spdx = (body as { license?: { spdx_id?: unknown } } | null)?.license?.spdx_id;
-  if (typeof spdx !== "string" || spdx === "NOASSERTION" || spdx === "OTHER") return null;
-  return spdx;
+function parseReleases(body: unknown): Pick<LiveMod, "latest" | "zipRelease"> {
+  if (!Array.isArray(body)) return { latest: null, zipRelease: null };
+  const published = (body as ApiRelease[])
+    .filter((item) => item.draft !== true)
+    .flatMap((item) => {
+      const release = parseRelease(item);
+      return release ? [release] : [];
+    });
+  return {
+    latest: published[0] ?? null,
+    zipRelease: published.find((release) => release.zips.length > 0) ?? null,
+  };
+}
+
+function parseRepo(body: unknown): Pick<LiveMod, "pushedAt" | "license"> {
+  const repo = body as ApiRepo | null;
+  const pushedAt = typeof repo?.pushed_at === "string" ? repo.pushed_at : null;
+  const spdx = repo?.license?.spdx_id;
+  const license = typeof spdx === "string" && spdx !== "NOASSERTION" && spdx !== "OTHER" ? spdx : null;
+  return { pushedAt, license };
 }
 
 export async function loadLiveMods(): Promise<LiveMods> {
+  const fetchedAt = new Date().toISOString();
   const entries = await Promise.all(
     versionRows.flatMap((row) => {
       if (!row.repo) return [];
       const repo = row.repo;
       return [
         (async () => {
-          const [releases, license] = await Promise.all([
-            readGithub(`/repos/${repo}/releases?per_page=5`),
-            readLicense(repo),
+          const [releases, info] = await Promise.all([
+            readGithub(`/repos/${repo}/releases?per_page=10`),
+            readGithub(`/repos/${repo}`),
           ]);
-          return [row.id, { release: parseRelease(releases), license }] as const;
+          const mod: LiveMod = { ...parseReleases(releases), ...parseRepo(info), fetchedAt };
+          return [row.id, mod] as const;
         })(),
       ];
     }),

@@ -108,7 +108,7 @@ export type ModEntry = {
   releasedLabel: Copy;
   updated: string;
   updatedLabel: Copy;
-  updateNote?: Copy;
+  updatedFromGithub?: boolean;
   source: SourceAccess;
   sourceNote: Copy;
   status: StatusId;
@@ -138,10 +138,6 @@ export const mods: ModEntry[] = [
     releasedLabel: c("2. august 2025", "2 August 2025"),
     updated: "2025-12-19",
     updatedLabel: c("19. december 2025", "19 December 2025"),
-    updateNote: c(
-      "Udgivelse 0.5.4 er fra 2. august 2025. Committen 19. december er kun Steam Deck-afsnittet i readme.",
-      "Release 0.5.4 is from 2 August 2025. The 19 December commit only updates the Steam Deck section of the readme.",
-    ),
     status: "udgivet",
     categories: ["spiltilstand", "indstillinger", "powerups", "spillere"],
     summary: c(
@@ -208,10 +204,6 @@ export const mods: ModEntry[] = [
       },
       { label: same("Releases"), href: "https://github.com/Jeffjewett27/BoomerangFoo/releases" },
     ],
-    downloads: c(
-      "591 downloads af 0.5.4-zippen på GitHub",
-      "591 downloads of the 0.5.4 zip on GitHub",
-    ),
     source: "open",
     sourceNote: c(
       "BepInEx-udgaven ligger på GitHub under MIT-licens.",
@@ -231,10 +223,6 @@ export const mods: ModEntry[] = [
     releasedLabel: c("15. august 2026", "15 August 2026"),
     updated: "2026-09-09",
     updatedLabel: c("9. september 2026", "9 September 2026"),
-    updateNote: c(
-      "Zippen 0.5.6 er fra 15. august 2026. Repoet har commits 9. september, efter den zip.",
-      "The 0.5.6 zip is from 15 August 2026. The repo has commits on 9 September, after that zip.",
-    ),
     status: "udgivet",
     categories: ["spiltilstand", "indstillinger", "powerups", "spillere"],
     summary: c(
@@ -303,10 +291,6 @@ export const mods: ModEntry[] = [
         href: "https://github.com/huseinnabil1997/BoomerangFoo-ChaosMod/releases/download/v0.5.6/BoomerangFoo-0.5.6.zip",
       },
     ],
-    downloads: c(
-      "6 downloads af 0.5.6-zippen på GitHub",
-      "6 downloads of the 0.5.6 zip on GitHub",
-    ),
     source: "open",
     sourceNote: c(
       "Forken ligger på GitHub under MIT-licens.",
@@ -383,10 +367,6 @@ export const mods: ModEntry[] = [
         href: "https://github.com/Shyngyskhan-333/boomerang-fu-8-player-mod/releases/download/v3.0.0/BoomerangFu8P-3.0.0.zip",
       },
     ],
-    downloads: c(
-      "1 download af beta-zippen på GitHub",
-      "1 download of the beta zip on GitHub",
-    ),
     source: "open",
     sourceNote: c(
       "Kildekoden ligger på GitHub under MIT-licens.",
@@ -544,10 +524,6 @@ export const mods: ModEntry[] = [
         href: "https://github.com/fraustiz/boomerang-fu-online/releases",
       },
     ],
-    downloads: c(
-      "8 downloads af 2.4.1-zippen på GitHub",
-      "8 downloads of the 2.4.1 zip on GitHub",
-    ),
     source: "available",
     sourceNote: c(
       "Kildekoden ligger offentligt på GitHub, men repoet har ingen licens. Den er derfor source available, ikke open source: man kan se koden, men ikke bruge den frit.",
@@ -781,10 +757,6 @@ export const mods: ModEntry[] = [
         href: "https://github.com/william-spongberg/BoomerangFooMod/releases/download/Release/BoomerangFoo_v0.4.1.zip",
       },
     ],
-    downloads: c(
-      "56 downloads af 0.4.1-zippen på GitHub",
-      "56 downloads of the 0.4.1 zip on GitHub",
-    ),
     source: "open",
     sourceNote: c(
       "Forken af BoomerangFoo ligger på GitHub under MIT-licens.",
@@ -922,10 +894,6 @@ export const mods: ModEntry[] = [
         href: "https://github.com/exp111/BoomerangFuStuff/releases/download/1.0.0/exp111-Hats.zip",
       },
     ],
-    downloads: c(
-      "14 downloads af hattepakken på GitHub",
-      "14 downloads of the hat pack on GitHub",
-    ),
     source: "available",
     sourceNote: c(
       "Kildekoden ligger offentligt på GitHub, men repoet har ingen licens. Den er derfor source available, ikke open source: man kan se koden, men ikke bruge den frit.",
@@ -942,10 +910,6 @@ export const mods: ModEntry[] = [
     releasedLabel: c("26. november 2026", "26 November 2026"),
     updated: "2026-11-26",
     updatedLabel: c("26. november 2026", "26 November 2026"),
-    updateNote: c(
-      "Zippen blev udgivet 26. november 2026. Samme dags sidste commit retter kun download-linket. Tekstfilen i zippen kalder også pluginnet for intern version 1.3.30.",
-      "The zip was published on 26 November 2026. That day's last commit only fixes the download link. The text file in the zip also calls the plugin internal version 1.3.30.",
-    ),
     status: "udgivet",
     categories: ["spiltilstand"],
     summary: c(
@@ -999,10 +963,6 @@ export const mods: ModEntry[] = [
         href: "https://github.com/Nordic-maker/Boomerang-Fu-Team-Mint/releases/download/V1.0.0/Team-Mint-Public-v1.0.zip",
       },
     ],
-    downloads: c(
-      "2 downloads af Team-Mint-Public-v1.0.zip",
-      "2 downloads of Team-Mint-Public-v1.0.zip",
-    ),
     source: "closed",
     sourceNote: c(
       "Repoet har ingen offentlig kildekode.",
@@ -1019,10 +979,6 @@ export const mods: ModEntry[] = [
     releasedLabel: c("25. november 2026", "25 November 2026"),
     updated: "2026-11-25",
     updatedLabel: c("25. november 2026", "25 November 2026"),
-    updateNote: c(
-      "info.json siger 1.0.0 og forfatteren Vulcan57. Tagget v1.0.0 har ingen zip. Dll, info.json og preview.png ligger i repoet.",
-      "info.json says 1.0.0 and the author Vulcan57. The v1.0.0 tag has no zip. The dll, info.json, and preview.png are in the repo.",
-    ),
     status: "udgivet",
     categories: ["vaerktoej"],
     summary: c(
@@ -1080,10 +1036,6 @@ export const mods: ModEntry[] = [
     releasedLabel: c("25. november 2026", "25 November 2026"),
     updated: "2026-11-25",
     updatedLabel: c("25. november 2026", "25 November 2026"),
-    updateNote: c(
-      "Dll’en lå i repoet 13. november 2026 uden versionsnummer. info.json fra 25. november siger 1.1.0. Tagget v1.1.0 har ingen zip.",
-      "The dll was in the repo on 13 November 2026 without a version number. The info.json from 25 November says 1.1.0. The v1.1.0 tag has no zip.",
-    ),
     status: "udgivet",
     categories: ["vaerktoej"],
     summary: c(
@@ -1157,10 +1109,6 @@ export const mods: ModEntry[] = [
     releasedLabel: c("1. december 2026", "1 December 2026"),
     updated: "2026-12-01",
     updatedLabel: c("1. december 2026", "1 December 2026"),
-    updateNote: c(
-      "Tagget v1.0.0 blev lagt op 30. november 2026 kl. 23.01 UTC, som er 1. december dansk tid. Det er den første udgivelse.",
-      "The v1.0.0 tag was published 30 November 2026 at 23:01 UTC, which is 1 December Danish time. It is the first release.",
-    ),
     status: "udgivet",
     categories: ["kosmetik"],
     summary: c(
@@ -1233,10 +1181,6 @@ export const mods: ModEntry[] = [
     releasedLabel: c("16. september 2024", "16 September 2024"),
     updated: "2025-03-30",
     updatedLabel: c("30. marts 2025", "30 March 2025"),
-    updateNote: c(
-      "Reddit-opslaget er fra 16. september 2024. Datoen her er kommentaren 30. marts 2025, som omtalte en build til spilversion 1.3.5.",
-      "The Reddit post is from 16 September 2024. The date here is the comment of 30 March 2025, which mentioned a build for game version 1.3.5.",
-    ),
     status: "discord",
     categories: ["spiltilstand", "indstillinger", "powerups"],
     summary: c(
