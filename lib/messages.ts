@@ -64,7 +64,7 @@ export type Messages = {
   dialogInstall: string;
   dialogGameVersion: string;
   dialogConflicts: string;
-  dialogDownloads: (downloads: string, date: string) => string;
+  updatedOn: (date: string) => string;
   treeDimmed: string;
   chaosTitle: string;
   chaosIntro: string;
@@ -166,7 +166,7 @@ export const ui: Record<Locale, Messages> = {
     dialogInstall: "Installation på Windows",
     dialogGameVersion: "Spilversion",
     dialogConflicts: "Kan den køre sammen med andre?",
-    dialogDownloads: (downloads, date) => `${downloads}, læst ${date}.`,
+    updatedOn: (date) => `Sidst opdateret ${date}`,
     treeDimmed:
       "Dæmpede kort matcher ikke filtret. De bliver stående, så man stadig kan se, hvad de er bygget på.",
     chaosTitle: "Chaos-familiens funktioner",
@@ -285,7 +285,7 @@ export const ui: Record<Locale, Messages> = {
     dialogInstall: "Installing on Windows",
     dialogGameVersion: "Game version",
     dialogConflicts: "Can it run alongside others?",
-    dialogDownloads: (downloads, date) => `${downloads}, read on ${date}.`,
+    updatedOn: (date) => `Last updated ${date}`,
     treeDimmed:
       "Dimmed cards do not match the filter. They stay so you can still see what they are built on.",
     chaosTitle: "Chaos family features",

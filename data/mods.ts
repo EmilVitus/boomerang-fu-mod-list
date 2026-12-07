@@ -108,7 +108,6 @@ export type ModEntry = {
   releasedLabel: Copy;
   updated: string;
   updatedLabel: Copy;
-  updateNote?: Copy;
   source: SourceAccess;
   sourceNote: Copy;
   status: StatusId;
@@ -116,7 +115,7 @@ export type ModEntry = {
   summary: Copy;
   features: Copy[];
   install: Copy[];
-  compatibility: Copy;
+  compatibility?: Copy;
   conflicts: Copy;
   links: ModLink[];
   downloads?: Copy;
@@ -138,10 +137,6 @@ export const mods: ModEntry[] = [
     releasedLabel: c("2. august 2025", "2 August 2025"),
     updated: "2025-12-19",
     updatedLabel: c("19. december 2025", "19 December 2025"),
-    updateNote: c(
-      "Udgivelse 0.5.4 er fra 2. august 2025. Committen 19. december er kun Steam Deck-afsnittet i readme.",
-      "Release 0.5.4 is from 2 August 2025. The 19 December commit only updates the Steam Deck section of the readme.",
-    ),
     status: "udgivet",
     categories: ["spiltilstand", "indstillinger", "powerups", "spillere"],
     summary: c(
@@ -192,10 +187,6 @@ export const mods: ModEntry[] = [
         "Later updates can just replace BepInEx\\plugins\\BoomerangFoo\\BoomerangFoo.dll.",
       ),
     ],
-    compatibility: c(
-      "0.5.0 blev lavet til spilversion 1.3.5 (april 2025). 0.5.4 er fra august 2025, altså efter hotfix 1.3.6 og før 1.3.7 (16. oktober 2025). Ingen har bekræftet den på 1.3.7, 1.4.0 eller 1.4.1.",
-      "0.5.0 was made for game version 1.3.5 (April 2025). 0.5.4 is from August 2025, after hotfix 1.3.6 and before 1.3.7 (16 October 2025). Nobody has confirmed it on 1.3.7, 1.4.0, or 1.4.1.",
-    ),
     conflicts: c(
       "Zip-filen lægger sin egen BepInEx ind. Kun én BoomerangFoo.dll kan ligge i plugin-mappen. Den kan ikke køre samtidig med stack-forken, Remix, Slaughter House eller 8 Player Mod, fordi de retter de samme metoder.",
       "The zip installs its own BepInEx. Only one BoomerangFoo.dll can sit in the plugin folder. It cannot run at the same time as the stack fork, Remix, Slaughter House, or 8 Player Mod, because they patch the same methods.",
@@ -208,10 +199,6 @@ export const mods: ModEntry[] = [
       },
       { label: same("Releases"), href: "https://github.com/Jeffjewett27/BoomerangFoo/releases" },
     ],
-    downloads: c(
-      "591 downloads af 0.5.4-zippen på GitHub",
-      "591 downloads of the 0.5.4 zip on GitHub",
-    ),
     source: "open",
     sourceNote: c(
       "BepInEx-udgaven ligger på GitHub under MIT-licens.",
@@ -231,10 +218,6 @@ export const mods: ModEntry[] = [
     releasedLabel: c("15. august 2026", "15 August 2026"),
     updated: "2026-09-09",
     updatedLabel: c("9. september 2026", "9 September 2026"),
-    updateNote: c(
-      "Zippen 0.5.6 er fra 15. august 2026. Repoet har commits 9. september, efter den zip.",
-      "The 0.5.6 zip is from 15 August 2026. The repo has commits on 9 September, after that zip.",
-    ),
     status: "udgivet",
     categories: ["spiltilstand", "indstillinger", "powerups", "spillere"],
     summary: c(
@@ -285,10 +268,6 @@ export const mods: ModEntry[] = [
         "Leave Newtonsoft.Json.dll in place when you only replace BoomerangFoo.dll.",
       ),
     ],
-    compatibility: c(
-      "Udgivet 15. august 2026, efter spillets 1.3.7 og før 1.4.0. Readme’en nævner ikke en præcis spilversion. Regn med at 1.4.0 fra 3. november 2026 og 1.4.1 fra 19. november kan have ødelagt den, indtil nogen tester den.",
-      "Released 15 August 2026, after the game's 1.3.7 and before 1.4.0. The readme does not name an exact game version. Assume 1.4.0 from 3 November 2026 and 1.4.1 from 19 November may have broken it until someone tests it.",
-    ),
     conflicts: c(
       "Erstatter den samme BoomerangFoo.dll som den originale Chaos Mod. Kør den ikke sammen med Remix, Slaughter House eller 8 Player Mod.",
       "It replaces the same BoomerangFoo.dll as the original Chaos Mod. Do not run it with Remix, Slaughter House, or 8 Player Mod.",
@@ -303,10 +282,6 @@ export const mods: ModEntry[] = [
         href: "https://github.com/huseinnabil1997/BoomerangFoo-ChaosMod/releases/download/v0.5.6/BoomerangFoo-0.5.6.zip",
       },
     ],
-    downloads: c(
-      "6 downloads af 0.5.6-zippen på GitHub",
-      "6 downloads of the 0.5.6 zip on GitHub",
-    ),
     source: "open",
     sourceNote: c(
       "Forken ligger på GitHub under MIT-licens.",
@@ -365,10 +340,6 @@ export const mods: ModEntry[] = [
         "Turn XInput off in the game settings. XInput stops at four Xbox controllers. Without it, Rewired uses Raw Input.",
       ),
     ],
-    compatibility: c(
-      "Kun undersøgt på spilversion 1.3.6 (Unity 2022.3.54f1). 1.3.7, 1.4.0 og den aktuelle 1.4.1 er nyere, så den er sandsynligvis i stykker på den aktuelle Steam-build, indtil den bliver opdateret. Fysiske controllere 7 og 8 er ikke testet. Bot-kampe er.",
-      "Only checked on game version 1.3.6 (Unity 2022.3.54f1). 1.3.7, 1.4.0, and the current 1.4.1 are newer, so it is probably broken on the current Steam build until it is updated. Physical controllers 7 and 8 are not tested. Bot matches are.",
-    ),
     conflicts: c(
       "Kan ikke køre samtidig med Chaos Mod eller dens forks. De patcher de samme metoder.",
       "It cannot run at the same time as Chaos Mod or its forks. They patch the same methods.",
@@ -383,10 +354,6 @@ export const mods: ModEntry[] = [
         href: "https://github.com/Shyngyskhan-333/boomerang-fu-8-player-mod/releases/download/v3.0.0/BoomerangFu8P-3.0.0.zip",
       },
     ],
-    downloads: c(
-      "1 download af beta-zippen på GitHub",
-      "1 download of the beta zip on GitHub",
-    ),
     source: "open",
     sourceNote: c(
       "Kildekoden ligger på GitHub under MIT-licens.",
@@ -525,10 +492,6 @@ export const mods: ModEntry[] = [
         "Everyone needs 2.4. 2.4.1 can play with 2.4.0, but not with older versions.",
       ),
     ],
-    compatibility: c(
-      "Udgivet 7. november 2026, fire dage efter spillets 1.4.0. Readme’en nævner ikke en spilversion, så den er ikke bekræftet på 1.4.0 eller på 1.4.1.",
-      "Released 7 November 2026, four days after the game's 1.4.0. The readme does not name a game version, so it is not confirmed on 1.4.0 or on 1.4.1.",
-    ),
     conflicts: c(
       "Patcheren sætter spillet til Steam-appen Spacewar, AppID 480. Kør den ikke sammen med Reddit-prototyperne. Den lægger ikke BoomerangFoo.dll ind, og den er ikke testet sammen med Chaos-familien.",
       "The patcher presents the game to Steam as Spacewar, AppID 480. Do not run it with the Reddit prototypes. It does not install BoomerangFoo.dll, and it has not been tested with the Chaos family.",
@@ -544,10 +507,6 @@ export const mods: ModEntry[] = [
         href: "https://github.com/fraustiz/boomerang-fu-online/releases",
       },
     ],
-    downloads: c(
-      "8 downloads af 2.4.1-zippen på GitHub",
-      "8 downloads of the 2.4.1 zip on GitHub",
-    ),
     source: "available",
     sourceNote: c(
       "Kildekoden ligger offentligt på GitHub, men repoet har ingen licens. Den er derfor source available, ikke open source: man kan se koden, men ikke bruge den frit.",
@@ -622,10 +581,6 @@ export const mods: ModEntry[] = [
         "The first run takes a few minutes. The log lands in %TEMP%\\BoomerangFooRemix-install.log if something fails.",
       ),
     ],
-    compatibility: c(
-      "Sidste commit på master er 13. november 2026. De første egne ændringer er fra 29.–30. oktober 2026, oven på Chaos Mod efter README-opdateringen 19. december 2025. Samme forbehold som Chaos Mod over for 1.4.0 og 1.4.1, og den er ikke prøvet af som færdig pakke.",
-      "The latest commit on master is 13 November 2026. The first original changes are from 29–30 October 2026, on top of Chaos Mod after the README update of 19 December 2025. The same caveat as Chaos Mod applies to 1.4.0 and 1.4.1, and it has not been tried as a finished package.",
-    ),
     conflicts: c(
       "Den lægger sin egen BoomerangFoo.dll ind og erstatter derfor Chaos Mod, stack-forken og Slaughter House.",
       "It installs its own BoomerangFoo.dll and therefore replaces Chaos Mod, the stack fork, and Slaughter House.",
@@ -702,10 +657,6 @@ export const mods: ModEntry[] = [
         "Build with dotnet build -c Debug from the src folder. The build copies BoomerangFoo.dll into BepInEx\\plugins\\BoomerangFoo.",
       ),
     ],
-    compatibility: c(
-      "Ét commit, 13. november 2026. I kilden står NoBoomerangs som true fra start, så tjek modifieren Uden boomeranger, hvis kampen begynder uden boomeranger. Samme forbehold over for spilversion 1.4.0 og 1.4.1 som de andre Chaos-forks. Den er ikke prøvet af som færdig pakke.",
-      "One commit, 13 November 2026. In the source NoBoomerangs starts as true, so check the No boomerangs modifier if a match begins without boomerangs. The same caveat about game versions 1.4.0 and 1.4.1 as the other Chaos forks. It has not been tried as a finished package.",
-    ),
     conflicts: c(
       "Den lægger sin egen BoomerangFoo.dll ind og erstatter Chaos Mod, stack-forken, Remix, Slaughter House og 8 Player Mod.",
       "It installs its own BoomerangFoo.dll and replaces Chaos Mod, the stack fork, Remix, Slaughter House, and 8 Player Mod.",
@@ -766,10 +717,6 @@ export const mods: ModEntry[] = [
         "Or put the included BoomerangFoo.dll in BepInEx\\plugins\\BoomerangFoo if BepInEx is already installed.",
       ),
     ],
-    compatibility: c(
-      "Udgivet 2. marts 2025, før spillets 1.3.5 (28. marts 2025). Den er ældre end både 1.3.7, 1.4.0 og 1.4.1. Spillet har desuden selv fået modifieren Lives Per Map i 1.4.0, som dækker en del af det samme ønske i Free For All.",
-      "Released 2 March 2025, before the game's 1.3.5 (28 March 2025). It is older than 1.3.7, 1.4.0, and 1.4.1. The game itself also gained the Lives Per Map modifier in 1.4.0, which covers part of the same wish in Free For All.",
-    ),
     conflicts: c(
       "Erstatter BoomerangFoo.dll. Brug den ikke oven i en nyere Chaos-udgivelse.",
       "It replaces BoomerangFoo.dll. Do not use it on top of a newer Chaos release.",
@@ -781,10 +728,6 @@ export const mods: ModEntry[] = [
         href: "https://github.com/william-spongberg/BoomerangFooMod/releases/download/Release/BoomerangFoo_v0.4.1.zip",
       },
     ],
-    downloads: c(
-      "56 downloads af 0.4.1-zippen på GitHub",
-      "56 downloads of the 0.4.1 zip on GitHub",
-    ),
     source: "open",
     sourceNote: c(
       "Forken af BoomerangFoo ligger på GitHub under MIT-licens.",
@@ -907,10 +850,6 @@ export const mods: ModEntry[] = [
         "Expect to adapt the project. The game is no longer the Unity 2019 build the readme describes.",
       ),
     ],
-    compatibility: c(
-      "Skrevet da spillet kørte på Unity 2019.2. 8 Player Mod beskriver 1.3.6 som Unity 2022.3.54f1, og 1.4.1 er endnu nyere. Hatte fra 2022 loader næsten med sikkerhed ikke uden en omskrivning.",
-      "Written when the game ran on Unity 2019.2. 8 Player Mod describes 1.3.6 as Unity 2022.3.54f1, and 1.4.1 is newer still. Hats from 2022 almost certainly will not load without a rewrite.",
-    ),
     conflicts: c(
       "Et selvstændigt plugin. Det deler ikke dll-navn med Chaos Mod, men en gammel BepInEx fra 2022 kan ikke blandes med de nye pakker.",
       "A standalone plugin. It does not share a dll name with Chaos Mod, but an old BepInEx from 2022 cannot be mixed with the new packs.",
@@ -922,10 +861,6 @@ export const mods: ModEntry[] = [
         href: "https://github.com/exp111/BoomerangFuStuff/releases/download/1.0.0/exp111-Hats.zip",
       },
     ],
-    downloads: c(
-      "14 downloads af hattepakken på GitHub",
-      "14 downloads of the hat pack on GitHub",
-    ),
     source: "available",
     sourceNote: c(
       "Kildekoden ligger offentligt på GitHub, men repoet har ingen licens. Den er derfor source available, ikke open source: man kan se koden, men ikke bruge den frit.",
@@ -942,10 +877,6 @@ export const mods: ModEntry[] = [
     releasedLabel: c("26. november 2026", "26 November 2026"),
     updated: "2026-11-26",
     updatedLabel: c("26. november 2026", "26 November 2026"),
-    updateNote: c(
-      "Zippen blev udgivet 26. november 2026. Samme dags sidste commit retter kun download-linket. Tekstfilen i zippen kalder også pluginnet for intern version 1.3.30.",
-      "The zip was published on 26 November 2026. That day's last commit only fixes the download link. The text file in the zip also calls the plugin internal version 1.3.30.",
-    ),
     status: "udgivet",
     categories: ["spiltilstand"],
     summary: c(
@@ -984,10 +915,6 @@ export const mods: ModEntry[] = [
         "The two png files have to stay beside the dll. The text file in the zip calls the dll BoomerangFuTeamMint.dll. That name is not in the zip.",
       ),
     ],
-    compatibility: c(
-      "Hverken GitHub-readme’en eller tekstfilen i zippen nævner en spilversion. Zippen blev lagt op 26. november 2026, mens Steam var på 1.4.1, men det er ikke en bekræftet test. Nogle partikler kan stadig være blå eller Chill-farvede, og enkelte figurer er farvet skævt.",
-      "Neither the GitHub readme nor the text file in the zip names a game version. The zip went up on 26 November 2026, while Steam was on 1.4.1, but that is not a confirmed test. Some particles can still be blue or Chill-colored, and a few characters are recolored imperfectly.",
-    ),
     conflicts: c(
       "Dll’en hedder ikke BoomerangFoo.dll, så den erstatter ikke Chaos-familien. Fjern en ældre Team Mint- eller Third Team-dll. info.json peger på preview.png, men filen i zippen hedder prevew.png.",
       "The dll is not named BoomerangFoo.dll, so it does not replace the Chaos family. Remove an older Team Mint or Third Team dll. info.json points at preview.png, but the file in the zip is named prevew.png.",
@@ -999,10 +926,6 @@ export const mods: ModEntry[] = [
         href: "https://github.com/Nordic-maker/Boomerang-Fu-Team-Mint/releases/download/V1.0.0/Team-Mint-Public-v1.0.zip",
       },
     ],
-    downloads: c(
-      "2 downloads af Team-Mint-Public-v1.0.zip",
-      "2 downloads of Team-Mint-Public-v1.0.zip",
-    ),
     source: "closed",
     sourceNote: c(
       "Repoet har ingen offentlig kildekode.",
@@ -1019,10 +942,6 @@ export const mods: ModEntry[] = [
     releasedLabel: c("25. november 2026", "25 November 2026"),
     updated: "2026-11-25",
     updatedLabel: c("25. november 2026", "25 November 2026"),
-    updateNote: c(
-      "info.json siger 1.0.0 og forfatteren Vulcan57. Tagget v1.0.0 har ingen zip. Dll, info.json og preview.png ligger i repoet.",
-      "info.json says 1.0.0 and the author Vulcan57. The v1.0.0 tag has no zip. The dll, info.json, and preview.png are in the repo.",
-    ),
     status: "udgivet",
     categories: ["vaerktoej"],
     summary: c(
@@ -1049,10 +968,6 @@ export const mods: ModEntry[] = [
         "The v1.0.0 tag has no zip. Download the folder from the repo with B-Fu Mod Manager.dll, info.json, and preview.png, and place it in BepInEx\\plugins.",
       ),
     ],
-    compatibility: c(
-      "Readme’en nævner ingen spilversion. 1.0.0 blev lagt op 25. november 2026, mens Steam var på 1.4.1, men det er ikke en bekræftet test.",
-      "The readme names no game version. 1.0.0 went up on 25 November 2026, while Steam was on 1.4.1, but that is not a confirmed test.",
-    ),
     conflicts: c(
       "Filen hedder ikke BoomerangFoo.dll, så den erstatter ikke Chaos-familien. Den er lavet til at ligge ved siden af andre plugins og slå dem til og fra.",
       "The file is not named BoomerangFoo.dll, so it does not replace the Chaos family. It is made to sit beside other plugins and turn them on and off.",
@@ -1080,10 +995,6 @@ export const mods: ModEntry[] = [
     releasedLabel: c("25. november 2026", "25 November 2026"),
     updated: "2026-11-25",
     updatedLabel: c("25. november 2026", "25 November 2026"),
-    updateNote: c(
-      "Dll’en lå i repoet 13. november 2026 uden versionsnummer. info.json fra 25. november siger 1.1.0. Tagget v1.1.0 har ingen zip.",
-      "The dll was in the repo on 13 November 2026 without a version number. The info.json from 25 November says 1.1.0. The v1.1.0 tag has no zip.",
-    ),
     status: "udgivet",
     categories: ["vaerktoej"],
     summary: c(
@@ -1122,10 +1033,6 @@ export const mods: ModEntry[] = [
         "info.json and preview.png are for Mod Manager. Rename the dll to .disabled to disable it.",
       ),
     ],
-    compatibility: c(
-      "info.json 1.1.0 er fra 25. november 2026. Readme’en nævner ingen spilversion, så den er ikke bekræftet på 1.4.1. Timeren læser spillets tilstand, så den kan kræve tilpasning, hvis runder eller skærme ændrer sig.",
-      "info.json 1.1.0 is from 25 November 2026. The readme names no game version, so it is not confirmed on 1.4.1. The timer reads the game's state, so it may need adjustment if rounds or screens change.",
-    ),
     conflicts: c(
       "Et selvstændigt plugin. Filen hedder ikke BoomerangFoo.dll, så den erstatter ikke Chaos-familien.",
       "A standalone plugin. The file is not named BoomerangFoo.dll, so it does not replace the Chaos family.",
@@ -1157,10 +1064,6 @@ export const mods: ModEntry[] = [
     releasedLabel: c("1. december 2026", "1 December 2026"),
     updated: "2026-12-01",
     updatedLabel: c("1. december 2026", "1 December 2026"),
-    updateNote: c(
-      "Tagget v1.0.0 blev lagt op 30. november 2026 kl. 23.01 UTC, som er 1. december dansk tid. Det er den første udgivelse.",
-      "The v1.0.0 tag was published 30 November 2026 at 23:01 UTC, which is 1 December Danish time. It is the first release.",
-    ),
     status: "udgivet",
     categories: ["kosmetik"],
     summary: c(
@@ -1195,10 +1098,6 @@ export const mods: ModEntry[] = [
         "Place one DLL from the zip in Boomerang Fu\\BepInEx\\plugins: B-FuAlwaysStorm.dll or B-FuAlwaysRainONLY.dll.",
       ),
     ],
-    compatibility: c(
-      "Readme’en nævner ingen spilversion. Zippen blev lagt op 1. december 2026 dansk tid, mens Steam var på 1.4.2, men det er ikke en bekræftet test.",
-      "The readme names no game version. The zip went up on 1 December 2026 Danish time, while Steam was on 1.4.2, but that is not a confirmed test.",
-    ),
     conflicts: c(
       "Installér kun én af de to vejr-DLL’er ad gangen. Readme’en siger, at de ikke må ligge i plugins-mappen sammen.",
       "Install only one of the two weather DLLs at a time. The readme says they must not sit together in the plugins folder.",
@@ -1233,10 +1132,6 @@ export const mods: ModEntry[] = [
     releasedLabel: c("16. september 2024", "16 September 2024"),
     updated: "2025-03-30",
     updatedLabel: c("30. marts 2025", "30 March 2025"),
-    updateNote: c(
-      "Reddit-opslaget er fra 16. september 2024. Datoen her er kommentaren 30. marts 2025, som omtalte en build til spilversion 1.3.5.",
-      "The Reddit post is from 16 September 2024. The date here is the comment of 30 March 2025, which mentioned a build for game version 1.3.5.",
-    ),
     status: "discord",
     categories: ["spiltilstand", "indstillinger", "powerups"],
     summary: c(

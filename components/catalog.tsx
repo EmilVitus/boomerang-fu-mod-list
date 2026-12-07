@@ -446,7 +446,7 @@ export function Catalog({
                   </div>
                   <h2 className="font-heading mt-3 text-2xl leading-snug font-medium">{mod.name}</h2>
                   <p className="mt-1 text-sm text-muted-foreground">{mod.authors}</p>
-                  <UpdatedLine date={m.checked(mod.updatedLabel)} note={mod.updateNote} />
+                  <UpdatedLine text={m.updatedOn(mod.updatedLabel)} />
                   <p className="mt-3 flex-1 leading-relaxed text-foreground/85">{mod.summary}</p>
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {mod.categories.map((category) => (
@@ -539,13 +539,8 @@ export function Catalog({
   );
 }
 
-function UpdatedLine({ date, note }: { date: string; note?: string }) {
-  return (
-    <p className="mt-1 text-sm text-muted-foreground">
-      {date}
-      {note ? <span className="mt-0.5 block text-foreground/70">{note}</span> : null}
-    </p>
-  );
+function UpdatedLine({ text }: { text: string }) {
+  return <p className="mt-1 text-sm text-muted-foreground">{text}</p>;
 }
 
 function Stat({ label, value }: { label: string; value: string }) {
@@ -620,14 +615,13 @@ function ModDialog({
       <DialogHeader>
         <div className="flex flex-wrap items-center gap-2">
           <Badge className={statusTone[mod.status]}>{statusLabel(mod.status, locale)}</Badge>
-          <span className="text-sm text-muted-foreground">{m.checked(mod.updatedLabel)}</span>
+          <span className="text-sm text-muted-foreground">
+            {m.updatedOn(mod.updatedLabel)}
+          </span>
         </div>
         <DialogTitle className="text-2xl">{mod.name}</DialogTitle>
         <DialogDescription>{m.dialogVersion(mod.authors, mod.version)}</DialogDescription>
       </DialogHeader>
-      {mod.updateNote ? (
-        <p className="text-sm leading-relaxed text-muted-foreground">{mod.updateNote}</p>
-      ) : null}
       {parent || family.children.length > 0 ? (
         <Section title={m.dialogLineage}>
           {parent ? (
@@ -678,9 +672,11 @@ function ModDialog({
           ))}
         </ol>
       </Section>
-      <Section title={m.dialogGameVersion}>
-        <p>{mod.compatibility}</p>
-      </Section>
+      {mod.compatibility ? (
+        <Section title={m.dialogGameVersion}>
+          <p>{mod.compatibility}</p>
+        </Section>
+      ) : null}
       <Section title={m.dialogConflicts}>
         <p>{mod.conflicts}</p>
       </Section>
@@ -690,11 +686,7 @@ function ModDialog({
           {mod.sourceNote}
         </p>
       </Section>
-      {mod.downloads ? (
-        <p className="text-sm text-muted-foreground">
-          {m.dialogDownloads(mod.downloads, localize(locale, CHECKED_LABEL))}
-        </p>
-      ) : null}
+      {mod.downloads ? <p className="text-sm text-muted-foreground">{mod.downloads}</p> : null}
       <div className="flex flex-wrap gap-2">
         {mod.links.map((link) => (
           <Button key={link.href} variant="outline" asChild>
