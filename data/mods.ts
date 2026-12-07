@@ -1,6 +1,6 @@
 import { c, type Copy } from "@/lib/copy";
 
-export const CHECKED_LABEL = c("1. december 2026", "1 December 2026");
+export const CHECKED_LABEL = c("7. december 2026", "7 December 2026");
 
 export const BEPINEX_RELEASE = c(
   "5.4.23.6, udgivet 24. oktober 2026",
@@ -14,6 +14,7 @@ export const categories = [
   { id: "spillere", label: c("Flere spillere", "More players") },
   { id: "online", label: c("Online", "Online") },
   { id: "kosmetik", label: c("Kosmetik", "Cosmetic") },
+  { id: "sprog", label: c("Sprog", "Language") },
   { id: "vaerktoej", label: c("Værktøj", "Tool") },
 ] as const;
 
@@ -71,6 +72,9 @@ export const lineage: LineageEntry[] = [
   { id: "team-mint", basedOn: null, relation: null },
   { id: "manager", basedOn: null, relation: null },
   { id: "always-storm", basedOn: null, relation: null },
+  { id: "players8", basedOn: null, relation: null },
+  { id: "hideseek", basedOn: null, relation: null },
+  { id: "arabic", basedOn: null, relation: null },
 ];
 
 export type LineageView = {
@@ -132,16 +136,16 @@ export const mods: ModEntry[] = [
       "Jeff Jewett (Jeffjewett27), oprindeligt ws13sk",
       "Jeff Jewett (Jeffjewett27), originally ws13sk",
     ),
-    version: same("0.5.4"),
-    released: "2025-08-02",
-    releasedLabel: c("2. august 2025", "2 August 2025"),
-    updated: "2025-12-19",
-    updatedLabel: c("19. december 2025", "19 December 2025"),
+    version: same("0.6.0"),
+    released: "2026-12-07",
+    releasedLabel: c("7. december 2026", "7 December 2026"),
+    updated: "2026-12-07",
+    updatedLabel: c("7. december 2026", "7 December 2026"),
     status: "udgivet",
     categories: ["spiltilstand", "indstillinger", "powerups", "spillere"],
     summary: c(
-      "Den mod, de fleste pc-spillere mener, når de siger Boomerang Fu-mod. Nye spiltilstande, en lang række modifiers i menuen og op til 11 bots, så en kamp kan være 12 figurer.",
-      "The mod most PC players mean when they say Boomerang Fu mod. New game modes, a long list of modifiers in the menu, and up to 11 bots, so a match can have 12 figures.",
+      "Den mod, de fleste pc-spillere mener, når de siger Boomerang Fu-mod. Nye spiltilstande, en lang række modifiers i menuen og op til 16 spillere, mennesker og bots i samme kamp.",
+      "The mod most PC players mean when they say Boomerang Fu mod. New game modes, a long list of modifiers in the menu, and up to 16 players, humans and bots in the same match.",
     ),
     features: [
       c(
@@ -165,37 +169,45 @@ export const mods: ModEntry[] = [
         "A hidden bot difficulty called Impossible, and translations via a JSON file.",
       ),
       c(
-        "Fra 0.5.3: op til 11 bots. UI’et bliver trangt, og forfatteren kalder det eksperimentelt.",
-        "From 0.5.3: up to 11 bots. The UI gets cramped, and the author calls it experimental.",
+        "Fra 0.6.0: op til 16 spillere, i en hvilken som helst blanding af mennesker og bots. Hver spiller bruger sin egen controller. Der er 12 spawn-punkter, og hold starter på hver sin side. Med 13 til 16 spillere står nogle oven i hinanden.",
+        "From 0.6.0: up to 16 players, in any mix of humans and bots. Each player uses their own controller. There are 12 spawn points, and teams start on opposite sides. With 13 to 16 players, some still overlap.",
+      ),
+      c(
+        "Ny bot-sværhedsgrad Passive under Easy. Passive bots går rundt og angriber ikke. Hvis kun de er tilbage, tager de sig selv ud, så runden slutter.",
+        "A new bot difficulty, Passive, below Easy. Passive bots wander and never attack. If only they are left, they take themselves out so the round ends.",
+      ),
+      c(
+        "Bamboozle har nye kollisioner: Pass giver den videre, Contagious smitter og beholder den, Cursed er en varm kartoffel, og Terminal vender ikke styringen.",
+        "Bamboozle has new collide effects: Pass hands it over, Contagious spreads it and keeps it, Cursed is a hot potato, and Terminal does not flip the controls.",
       ),
     ],
     install: [
       c(
-        "Hent BoomerangFoo-0.5.4.zip fra GitHub Releases.",
-        "Download BoomerangFoo-0.5.4.zip from GitHub Releases.",
+        "0.6.0 har ingen zip. Hent BoomerangFoo.dll fra releasen.",
+        "0.6.0 has no zip. Download BoomerangFoo.dll from the release.",
       ),
       c(
-        "Pak den ud i Steam-mappen, så BepInEx ligger ved siden af Boomerang Fu.exe. Typisk sti: C:\\Program Files (x86)\\Steam\\steamapps\\common\\Boomerang Fu.",
-        "Extract it into the Steam folder so BepInEx sits next to Boomerang Fu.exe. Typical path: C:\\Program Files (x86)\\Steam\\steamapps\\common\\Boomerang Fu.",
+        "Har du allerede Chaos Mod, så erstat BepInEx\\plugins\\BoomerangFoo\\BoomerangFoo.dll med den nye fil. Newtonsoft.Json.dll kan slettes. Udgivelsen siger, at mappen også er valgfri.",
+        "If you already have Chaos Mod, replace BepInEx\\plugins\\BoomerangFoo\\BoomerangFoo.dll with the new file. Newtonsoft.Json.dll can be deleted. The release says the folder is optional too.",
       ),
       c(
-        "Start spillet én gang. Versionsteksten i hovedmenuen skal indeholde Mod.",
-        "Start the game once. The version text on the main menu should contain Mod.",
+        "Har du ikke BepInEx, så installér BepInEx 5 x64 i spilmappen, start spillet én gang, og læg BoomerangFoo.dll i BepInEx\\plugins\\BoomerangFoo. Typisk sti: C:\\Program Files (x86)\\Steam\\steamapps\\common\\Boomerang Fu.",
+        "If you do not have BepInEx, install BepInEx 5 x64 in the game folder, start the game once, and put BoomerangFoo.dll in BepInEx\\plugins\\BoomerangFoo. Typical path: C:\\Program Files (x86)\\Steam\\steamapps\\common\\Boomerang Fu.",
       ),
       c(
-        "Senere opdateringer kan nøjes med at erstatte BepInEx\\plugins\\BoomerangFoo\\BoomerangFoo.dll.",
-        "Later updates can just replace BepInEx\\plugins\\BoomerangFoo\\BoomerangFoo.dll.",
+        "Start spillet. Versionsteksten i hovedmenuen skal indeholde Mod.",
+        "Start the game. The version text on the main menu should contain Mod.",
       ),
     ],
     conflicts: c(
-      "Zip-filen lægger sin egen BepInEx ind. Kun én BoomerangFoo.dll kan ligge i plugin-mappen. Den kan ikke køre samtidig med stack-forken, Remix, Slaughter House eller 8 Player Mod, fordi de retter de samme metoder.",
-      "The zip installs its own BepInEx. Only one BoomerangFoo.dll can sit in the plugin folder. It cannot run at the same time as the stack fork, Remix, Slaughter House, or 8 Player Mod, because they patch the same methods.",
+      "0.6.0 er kun dll-filen. Kun én BoomerangFoo.dll kan ligge i plugin-mappen. Den kan ikke køre samtidig med stack-forken, Remix, Slaughter House eller 8 Player Mod, fordi de retter de samme metoder.",
+      "0.6.0 is only the dll. Only one BoomerangFoo.dll can sit in the plugin folder. It cannot run at the same time as the stack fork, Remix, Slaughter House, or 8 Player Mod, because they patch the same methods.",
     ),
     links: [
       { label: same("GitHub"), href: "https://github.com/Jeffjewett27/BoomerangFoo" },
       {
-        label: same("Download 0.5.4"),
-        href: "https://github.com/Jeffjewett27/BoomerangFoo/releases/download/v0.5.4/BoomerangFoo-0.5.4.zip",
+        label: same("Download BoomerangFoo.dll"),
+        href: "https://github.com/Jeffjewett27/BoomerangFoo/releases/download/v0.6.0/BoomerangFoo.dll",
       },
       { label: same("Releases"), href: "https://github.com/Jeffjewett27/BoomerangFoo/releases" },
     ],
@@ -1121,6 +1133,193 @@ export const mods: ModEntry[] = [
     rank: 11,
   },
   {
+    id: "players8",
+    name: same("Players8"),
+    authors: same("blbl25522-design"),
+    version: same("1.1.0"),
+    released: "2026-12-06",
+    releasedLabel: c("6. december 2026", "6 December 2026"),
+    updated: "2026-12-06",
+    updatedLabel: c("6. december 2026", "6 December 2026"),
+    status: "udgivet",
+    categories: ["spillere"],
+    summary: c(
+      "Hæver lokalt flerspiller fra 6 til 8 spillere: lobby, HUD, pointskærme og spawn-punkter på banerne. Zippen har BepInEx med.",
+      "Raises local multiplayer from 6 to 8 players: lobby, HUD, score screens, and spawn points on the maps. The zip includes BepInEx.",
+    ),
+    features: [
+      c(
+        "Op til 8 controllere. Tastaturet tæller som én spiller.",
+        "Up to 8 controllers. The keyboard counts as one player.",
+      ),
+      c(
+        "Ekstra spawn-punkter lægges på sikkert underlag på baner lavet til 6, inden for banen og inden for rækkevidde af de oprindelige spawns. Readme’en siger, at det er tjekket på alle 78 baner.",
+        "Extra spawn points are placed on safe ground on maps made for 6, inside the map and within reach of the original spawns. The readme says this was checked on all 78 maps.",
+      ),
+      c(
+        "MaxPlayers i BepInEx\\config\\com.local.boomerangfu.players8.cfg kan sættes fra 6 til 8.",
+        "MaxPlayers in BepInEx\\config\\com.local.boomerangfu.players8.cfg can be set from 6 to 8.",
+      ),
+    ],
+    install: [
+      c(
+        "Hent Players8_MOD_v1.1.0.zip fra releasen.",
+        "Download Players8_MOD_v1.1.0.zip from the release.",
+      ),
+      c(
+        "Pak hele indholdet ud i spilmappen, så BepInEx ligger ved siden af Boomerang Fu.exe.",
+        "Extract the entire contents into the game folder, so BepInEx sits next to Boomerang Fu.exe.",
+      ),
+      c(
+        "Start spillet og tilslut op til 8 controllere.",
+        "Start the game and connect up to 8 controllers.",
+      ),
+    ],
+    conflicts: c(
+      "Kør den ikke sammen med 8 Player Mod. Begge hæver antallet af lokale spillere. Afinstallation sletter winhttp.dll, doorstop_config.ini og hele BepInEx-mappen, også andre plugins der ligger der.",
+      "Do not run it with 8 Player Mod. Both raise the local player count. Uninstalling deletes winhttp.dll, doorstop_config.ini, and the whole BepInEx folder, including other plugins that sit there.",
+    ),
+    links: [
+      { label: same("GitHub"), href: "https://github.com/blbl25522-design/BoomerangFu-Mods" },
+      {
+        label: same("Download Players8_MOD_v1.1.0.zip"),
+        href: "https://github.com/blbl25522-design/BoomerangFu-Mods/releases/download/v1.1.0/Players8_MOD_v1.1.0.zip",
+      },
+    ],
+    source: "open",
+    sourceNote: c(
+      "Kildekoden ligger i repoet under MIT-licens.",
+      "The source is in the repo under the MIT license.",
+    ),
+    rank: 16,
+  },
+  {
+    id: "hideseek",
+    name: same("HideSeekPlus"),
+    authors: same("blbl25522-design"),
+    version: same("1.3.1"),
+    released: "2026-12-06",
+    releasedLabel: c("6. december 2026", "6 December 2026"),
+    updated: "2026-12-06",
+    updatedLabel: c("6. december 2026", "6 December 2026"),
+    status: "udgivet",
+    categories: ["spiltilstand"],
+    summary: c(
+      "Udbygning af gemmeleg for dem, der gemmer sig: en fløjt der ryster forklædningen, bonuspoint for risiko, lidt mere flugtfart og et kort sprint. I almindelige kampe kan cirkel-knappen forvandle en til en genstand.",
+      "Hide and Seek upgrades for hiders: a whistle that shakes the disguise, risk bonus points, a bit more escape speed, and a short sprint. In ordinary matches the circle button can turn you into an object.",
+    ),
+    features: [
+      c(
+        "Fløjt med Circle, B eller Q. Lyden er retningsbestemt, forklædningen ryster lidt, og der er 3 sekunders pause.",
+        "Whistle with Circle, B, or Q. The sound is positional, the disguise shakes a little, and there is a 3 second cooldown.",
+      ),
+      c(
+        "Risikobonus på +1, hvis den der gemmer sig overlever runden: fløjtet 3 gange, eller skiftet til en anden genstand mens søgeren jagter.",
+        "A risk bonus of +1 if the hider survives the round: whistled 3 times, or changed into another object while the seeker hunts.",
+      ),
+      c(
+        "Flugtfart 38 % af normal, mod spillets 33 %. Sprint holder Dash inde i søgefasen: omkring 80 % fart, 1,2 sekunders stamina, fyldes op på 8 sekunder.",
+        "Escape speed is 38% of normal, against the game's 33%. Sprint holds Dash during the seeking phase: about 80% speed, 1.2 seconds of stamina, refilling in 8 seconds.",
+      ),
+      c(
+        "I free-for-all og holdkampe forvandler Circle, B eller Q figuren til en genstand. Tryk igen, bevæg dig hurtigt, eller angrib for at komme ud.",
+        "In free-for-all and team matches, Circle, B, or Q turns the figure into an object. Press again, move fast, or attack to come out.",
+      ),
+    ],
+    install: [
+      c(
+        "Kræver BepInEx 5. Players8 har den med, ellers skal den installeres først.",
+        "Requires BepInEx 5. Players8 includes it, otherwise install that first.",
+      ),
+      c(
+        "Hent HideSeekPlus_v1.3.1.zip. Den ligger i samme release som Players8, tagget v1.1.0.",
+        "Download HideSeekPlus_v1.3.1.zip. It is in the same release as Players8, tagged v1.1.0.",
+      ),
+      c(
+        "Pak den ud i spilmappen, oven i den mappe Players8 allerede ligger i.",
+        "Extract it into the game folder, on top of the folder Players8 is already in.",
+      ),
+    ],
+    conflicts: c(
+      "Den lægger ikke BoomerangFoo.dll ind. Filen hedder HideSeekPlus og kan ligge ved siden af andre plugins. Afinstallation af Players8 sletter hele BepInEx-mappen og dermed også denne.",
+      "It does not install BoomerangFoo.dll. The file is named HideSeekPlus and can sit next to other plugins. Uninstalling Players8 deletes the whole BepInEx folder and this mod with it.",
+    ),
+    links: [
+      { label: same("GitHub"), href: "https://github.com/blbl25522-design/BoomerangFu-Mods" },
+      {
+        label: same("Download HideSeekPlus_v1.3.1.zip"),
+        href: "https://github.com/blbl25522-design/BoomerangFu-Mods/releases/download/v1.1.0/HideSeekPlus_v1.3.1.zip",
+      },
+    ],
+    source: "open",
+    sourceNote: c(
+      "Kildekoden ligger i samme repo som Players8, under MIT-licens.",
+      "The source is in the same repo as Players8, under the MIT license.",
+    ),
+    rank: 17,
+  },
+  {
+    id: "arabic",
+    name: c("Arabisk oversættelse", "Arabic translation"),
+    authors: same("blbl25522-design"),
+    version: same("1.0.0"),
+    released: "2026-12-06",
+    releasedLabel: c("6. december 2026", "6 December 2026"),
+    updated: "2026-12-06",
+    updatedLabel: c("6. december 2026", "6 December 2026"),
+    status: "udgivet",
+    categories: ["sprog"],
+    summary: c(
+      "Tilføjer arabisk som sprog i Steam-udgaven. Menu, indstillinger, spiltilstande, figurer, evner og kamptekster er oversat. Navnene i credits bliver på engelsk.",
+      "Adds Arabic as a language in the Steam version. The menu, settings, game modes, characters, abilities, and match texts are translated. The names in the credits stay in English.",
+    ),
+    features: [
+      c(
+        "432 tekster, heraf 382 oversat. Skriften går fra højre mod venstre med sammensatte bogstaver, og lange tekster deles over to linjer.",
+        "432 texts, of which 382 are translated. The script runs right to left with joined letters, and long texts split across two lines.",
+      ),
+      c(
+        "Skrifttypen er Segoe UI Bold, som følger med Windows, så der ikke skal hentes en skrifttype.",
+        "The font is Segoe UI Bold, which comes with Windows, so no font download is needed.",
+      ),
+      c(
+        "Oversættelsen ligger i ar.tsv og kan rettes i en teksteditor. Gem som UTF-8 og start spillet igen.",
+        "The translation lives in ar.tsv and can be edited in a text editor. Save as UTF-8 and start the game again.",
+      ),
+    ],
+    install: [
+      c(
+        "Kræver BepInEx 5. Players8 har den med, ellers hentes BepInEx 5.4 x64 og pakkes ud i spilmappen.",
+        "Requires BepInEx 5. Players8 includes it, otherwise download BepInEx 5.4 x64 and extract it into the game folder.",
+      ),
+      c(
+        "Hent ArabicBF_v1.0.0.zip og pak den ud i spilmappen.",
+        "Download ArabicBF_v1.0.0.zip and extract it into the game folder.",
+      ),
+      c(
+        "Start spillet og vælg Options, Language, العربية.",
+        "Start the game and choose Options, Language, العربية.",
+      ),
+    ],
+    conflicts: c(
+      "Den lægger ikke BoomerangFoo.dll ind. Mappen er BepInEx\\plugins\\ArabicBF, og modden fjernes ved at slette den mappe.",
+      "It does not install BoomerangFoo.dll. The folder is BepInEx\\plugins\\ArabicBF, and the mod is removed by deleting that folder.",
+    ),
+    links: [
+      { label: same("GitHub"), href: "https://github.com/blbl25522-design/BoomerangFu-Arabic" },
+      {
+        label: same("Download ArabicBF_v1.0.0.zip"),
+        href: "https://github.com/blbl25522-design/BoomerangFu-Arabic/releases/download/v1.0.0/ArabicBF_v1.0.0.zip",
+      },
+    ],
+    source: "open",
+    sourceNote: c(
+      "Kildekoden ligger på GitHub under MIT-licens.",
+      "The source is on GitHub under the MIT license.",
+    ),
+    rank: 18,
+  },
+  {
     id: "original",
     name: c("Oprindelig Chaos-mod", "Original Chaos mod"),
     authors: c(
@@ -1155,8 +1354,8 @@ export const mods: ModEntry[] = [
         "There is no public download link outside Discord and the video the post points to.",
       ),
       c(
-        "Til almindeligt brug er Chaos Mod 0.5.4 eller stack-forken 0.5.6 den fil, man kan hente.",
-        "For ordinary use, Chaos Mod 0.5.4 or the 0.5.6 stack fork is the file you can download.",
+        "Til almindeligt brug er Chaos Mod 0.6.0 eller stack-forken 0.5.6 den fil, man kan hente.",
+        "For ordinary use, Chaos Mod 0.6.0 or the 0.5.6 stack fork is the file you can download.",
       ),
     ],
     compatibility: c(
