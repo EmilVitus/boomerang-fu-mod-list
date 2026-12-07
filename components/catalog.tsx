@@ -678,9 +678,11 @@ function ModDialog({
           ))}
         </ol>
       </Section>
-      <Section title={m.dialogGameVersion}>
-        <p>{mod.compatibility}</p>
-      </Section>
+      {mod.compatibility ? (
+        <Section title={m.dialogGameVersion}>
+          <p>{mod.compatibility}</p>
+        </Section>
+      ) : null}
       <Section title={m.dialogConflicts}>
         <p>{mod.conflicts}</p>
       </Section>

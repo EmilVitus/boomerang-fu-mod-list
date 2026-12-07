@@ -116,7 +116,7 @@ export type ModEntry = {
   summary: Copy;
   features: Copy[];
   install: Copy[];
-  compatibility: Copy;
+  compatibility?: Copy;
   conflicts: Copy;
   links: ModLink[];
   downloads?: Copy;
@@ -188,10 +188,6 @@ export const mods: ModEntry[] = [
         "Later updates can just replace BepInEx\\plugins\\BoomerangFoo\\BoomerangFoo.dll.",
       ),
     ],
-    compatibility: c(
-      "0.5.0 blev lavet til spilversion 1.3.5 (april 2025). 0.5.4 er fra august 2025, altså efter hotfix 1.3.6 og før 1.3.7 (16. oktober 2025). Ingen har bekræftet den på 1.3.7, 1.4.0 eller 1.4.1.",
-      "0.5.0 was made for game version 1.3.5 (April 2025). 0.5.4 is from August 2025, after hotfix 1.3.6 and before 1.3.7 (16 October 2025). Nobody has confirmed it on 1.3.7, 1.4.0, or 1.4.1.",
-    ),
     conflicts: c(
       "Zip-filen lægger sin egen BepInEx ind. Kun én BoomerangFoo.dll kan ligge i plugin-mappen. Den kan ikke køre samtidig med stack-forken, Remix, Slaughter House eller 8 Player Mod, fordi de retter de samme metoder.",
       "The zip installs its own BepInEx. Only one BoomerangFoo.dll can sit in the plugin folder. It cannot run at the same time as the stack fork, Remix, Slaughter House, or 8 Player Mod, because they patch the same methods.",
