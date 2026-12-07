@@ -9,11 +9,14 @@ export type LiveRelease = {
   prerelease: boolean;
   publishedAt: string;
   zips: LiveAsset[];
+  dlls: LiveAsset[];
 };
 
 export type LiveMod = {
   latest: LiveRelease | null;
   zipRelease: LiveRelease | null;
+  /** Keep only assets whose name contains this, when one release ships several mods. */
+  assetIncludes: string | null;
   pushedAt: string | null;
   license: string | null;
   fetchedAt: string;
@@ -49,11 +52,10 @@ async function readGithub(path: string): Promise<unknown | null> {
   }
 }
 
-function parseRelease(item: ApiRelease): LiveRelease | null {
-  if (typeof item.tag_name !== "string" || typeof item.published_at !== "string") return null;
-  const zips = (item.assets ?? []).flatMap((asset) =>
+function assetsEnding(item: ApiRelease, extension: string): LiveAsset[] {
+  return (item.assets ?? []).flatMap((asset) =>
     typeof asset.name === "string" &&
-    asset.name.toLowerCase().endsWith(".zip") &&
+    asset.name.toLowerCase().endsWith(extension) &&
     typeof asset.browser_download_url === "string"
       ? [
           {
@@ -64,11 +66,16 @@ function parseRelease(item: ApiRelease): LiveRelease | null {
         ]
       : [],
   );
+}
+
+function parseRelease(item: ApiRelease): LiveRelease | null {
+  if (typeof item.tag_name !== "string" || typeof item.published_at !== "string") return null;
   return {
     tag: item.tag_name,
     prerelease: item.prerelease === true,
     publishedAt: item.published_at,
-    zips,
+    zips: assetsEnding(item, ".zip"),
+    dlls: assetsEnding(item, ".dll"),
   };
 }
 
@@ -106,7 +113,12 @@ export async function loadLiveMods(): Promise<LiveMods> {
             readGithub(`/repos/${repo}/releases?per_page=10`),
             readGithub(`/repos/${repo}`),
           ]);
-          const mod: LiveMod = { ...parseReleases(releases), ...parseRepo(info), fetchedAt };
+          const mod: LiveMod = {
+            ...parseReleases(releases),
+            ...parseRepo(info),
+            assetIncludes: row.assetIncludes ?? null,
+            fetchedAt,
+          };
           return [row.id, mod] as const;
         })(),
       ];

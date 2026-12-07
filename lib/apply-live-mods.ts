@@ -1,6 +1,6 @@
 import type { ModEntry } from "@/data/mods";
 import { c, type Copy } from "@/lib/copy";
-import type { LiveMods, LiveRelease } from "@/lib/github-mods";
+import type { LiveAsset, LiveMod, LiveMods, LiveRelease } from "@/lib/github-mods";
 
 const GITHUB_DOWNLOAD = /github\.com\/[^/]+\/[^/]+\/releases\/download\//;
 const VERSION_TAG = /^v?\d+(\.\d+)+$/i;
@@ -22,6 +22,24 @@ function versionCopy(release: LiveRelease): Copy | null {
   if (!VERSION_TAG.test(release.tag)) return null;
   const version = release.tag.replace(/^v/i, "");
   return same(release.prerelease ? `${version} beta` : version);
+}
+
+function matching(assets: LiveAsset[], includes: string | null): LiveAsset[] {
+  return includes ? assets.filter((asset) => asset.name.includes(includes)) : assets;
+}
+
+/** Newest release wins. A dll on that release is the install file when it has no zip. */
+function installFiles(info: LiveMod): LiveAsset[] {
+  const latest = info.latest;
+  if (latest && latest.zips.length > 0) {
+    const zips = matching(latest.zips, info.assetIncludes);
+    if (zips.length > 0) return zips;
+  }
+  if (latest && latest.dlls.length > 0) {
+    const dlls = matching(latest.dlls, info.assetIncludes);
+    if (dlls.length > 0) return dlls;
+  }
+  return info.zipRelease ? matching(info.zipRelease.zips, info.assetIncludes) : [];
 }
 
 function downloadsCopy(count: number, name: string, fetchedAt: string): Copy {
@@ -53,16 +71,16 @@ export function applyLiveMods(mods: ModEntry[], live: LiveMods): ModEntry[] {
       next.updatedLabel = dayCopy(updatedAt);
     }
 
-    const zipRelease = info.zipRelease;
-    if (zipRelease && zipRelease.zips.length > 0) {
+    const files = installFiles(info);
+    if (files.length > 0) {
       next.links = [
         ...mod.links.filter((link) => !GITHUB_DOWNLOAD.test(link.href)),
-        ...zipRelease.zips.map((zip) => ({
-          label: same(`Download ${zip.name}`),
-          href: zip.url,
+        ...files.map((file) => ({
+          label: same(`Download ${file.name}`),
+          href: file.url,
         })),
       ];
-      const main = zipRelease.zips[0];
+      const main = files[0];
       next.downloads = downloadsCopy(main.downloads, main.name, info.fetchedAt);
     }
 

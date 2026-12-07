@@ -13,6 +13,8 @@ export type VersionRow = {
   repo: string | null;
   /** Used when GitHub does not answer. */
   updatedAt: string;
+  /** When one release ships several files, keep the asset whose name contains this. */
+  assetIncludes?: string;
 };
 
 const same = (text: string) => c(text, text);
@@ -22,15 +24,15 @@ export const versionRows: VersionRow[] = [
   {
     id: "chaos",
     repo: "Jeffjewett27/BoomerangFoo",
-    updatedAt: "2025-12-19T12:00:00Z",
+    updatedAt: "2026-12-07T08:33:33Z",
     name: same("Chaos Mod"),
-    detail: same("0.5.4"),
+    detail: same("0.6.0"),
     confirmed: same("1.3.5"),
-    atCommit: same("1.3.7"),
-    atCommitWhen: c("19. december 2025", "19 December 2025"),
+    atCommit: same("1.4.2"),
+    atCommitWhen: c("7. december 2026", "7 December 2026"),
     note: c(
-      "0.5.0 er lavet til 1.3.5. 0.5.4 nævner ikke en nyere test. Committen 19. december 2025 opdaterer kun README.",
-      "0.5.0 was made for 1.3.5. 0.5.4 does not name a later test. The commit of 19 December 2025 only updates the README.",
+      "0.6.0 fra 7. december 2026 nævner ikke en spilversion. 0.5.0 var lavet til 1.3.5.",
+      "0.6.0 from 7 December 2026 does not name a game version. 0.5.0 was made for 1.3.5.",
     ),
     known: true,
   },
@@ -238,6 +240,52 @@ export const versionRows: VersionRow[] = [
     confirmed: unknown,
     atCommit: same("1.4.2"),
     atCommitWhen: c("1. december 2026", "1 December 2026"),
+    note: c(
+      "Readme’en nævner ingen spilversion.",
+      "The readme names no game version.",
+    ),
+    known: false,
+  },
+  {
+    id: "players8",
+    repo: "blbl25522-design/BoomerangFu-Mods",
+    assetIncludes: "Players8",
+    updatedAt: "2026-12-06T22:24:21Z",
+    name: same("Players8"),
+    detail: same("1.1.0"),
+    confirmed: unknown,
+    atCommit: same("1.4.2"),
+    atCommitWhen: c("6. december 2026", "6 December 2026"),
+    note: c(
+      "Readme’en nævner ingen spilversion. Spawn-punkterne er tjekket på alle 78 baner.",
+      "The readme names no game version. The spawn points were checked on all 78 maps.",
+    ),
+    known: false,
+  },
+  {
+    id: "hideseek",
+    repo: null,
+    updatedAt: "2026-12-06T22:24:21Z",
+    name: same("HideSeekPlus"),
+    detail: same("1.3.1"),
+    confirmed: unknown,
+    atCommit: same("1.4.2"),
+    atCommitWhen: c("6. december 2026", "6 December 2026"),
+    note: c(
+      "Readme’en nævner ingen spilversion. Zippen 1.3.1 ligger i releasen v1.1.0 sammen med Players8.",
+      "The readme names no game version. The 1.3.1 zip is in release v1.1.0 together with Players8.",
+    ),
+    known: false,
+  },
+  {
+    id: "arabic",
+    repo: "blbl25522-design/BoomerangFu-Arabic",
+    updatedAt: "2026-12-06T22:24:24Z",
+    name: c("Arabisk oversættelse", "Arabic translation"),
+    detail: same("1.0.0"),
+    confirmed: unknown,
+    atCommit: same("1.4.2"),
+    atCommitWhen: c("6. december 2026", "6 December 2026"),
     note: c(
       "Readme’en nævner ingen spilversion.",
       "The readme names no game version.",

@@ -63,7 +63,7 @@ export function LineageTree({
       id: "solo",
       title: m.soloFamily,
       summary: m.soloFamilySummary,
-      rootIds: ["eight", "team-mint", "speedrun", "manager", "always-storm", "hats"],
+      rootIds: ["eight", "players8", "hideseek", "team-mint", "speedrun", "manager", "always-storm", "arabic", "hats"],
     },
   ];
 
