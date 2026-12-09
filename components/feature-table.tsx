@@ -8,7 +8,7 @@ import {
   featureCellLabel,
   type FeatureCell,
 } from "@/data/chaos-features";
-import { versionRows } from "@/data/game-versions";
+import type { VersionRow } from "@/data/game-versions";
 import { pointRank } from "@/lib/game-clock";
 import type { LiveVersions } from "@/lib/live-versions";
 import { playerRows } from "@/data/player-counts";
@@ -223,16 +223,18 @@ export function FeatureTable({
 export function GameVersionTable({
   onOpen,
   live,
+  rows: sourceRows,
   matchIds,
   filtersActive,
 }: {
   onOpen: (id: string) => void;
   live: LiveVersions;
+  rows: VersionRow[];
 } & ModFilter) {
   const { locale } = useLocale();
   const m = useUi();
   const [versionSort, setVersionSort] = useState<VersionSort>("newest");
-  const copy = useMemo(() => localize(locale, { versionRows }), [locale]);
+  const copy = useMemo(() => localize(locale, { versionRows: sourceRows }), [locale, sourceRows]);
   const rows = useMemo(() => {
     const withLive = copy.versionRows
       .filter((row) => !filtersActive || matchIds.has(row.id))

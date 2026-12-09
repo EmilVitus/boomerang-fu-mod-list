@@ -84,6 +84,15 @@ export function Catalog({
 
   const liveModList = useMemo(() => applyLiveMods(mods, liveMods), [liveMods]);
 
+  const liveVersionRows = useMemo(
+    () =>
+      versionRows.map((row) => {
+        const live = row.repo ? liveModList.find((mod) => mod.id === row.id) : undefined;
+        return live ? { ...row, detail: live.version } : row;
+      }),
+    [liveModList],
+  );
+
   const copy = useMemo(
     () =>
       localize(locale, {
@@ -92,11 +101,11 @@ export function Catalog({
         statuses,
         lineage,
         omitted,
-        versionRows,
+        versionRows: liveVersionRows,
         checked: CHECKED_LABEL,
         bepinex: BEPINEX_RELEASE,
       }),
-    [locale, liveModList],
+    [locale, liveModList, liveVersionRows],
   );
 
   const versionById = useMemo(() => {
@@ -483,6 +492,7 @@ export function Catalog({
         <GameVersionTable
           onOpen={setOpenId}
           live={liveVersions}
+          rows={liveVersionRows}
           matchIds={matchIds}
           filtersActive={filtersActive}
         />
