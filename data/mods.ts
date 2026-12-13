@@ -1,6 +1,6 @@
 import { c, type Copy } from "@/lib/copy";
 
-export const CHECKED_LABEL = c("9. december 2026", "9 December 2026");
+export const CHECKED_LABEL = c("13. december 2026", "13 December 2026");
 
 export const BEPINEX_RELEASE = c(
   "5.4.23.6, udgivet 24. oktober 2026",
@@ -75,6 +75,7 @@ export const lineage: LineageEntry[] = [
   { id: "players8", basedOn: null, relation: null },
   { id: "hideseek", basedOn: null, relation: null },
   { id: "arabic", basedOn: null, relation: null },
+  { id: "halloween", basedOn: null, relation: null },
 ];
 
 export type LineageView = {
@@ -136,11 +137,11 @@ export const mods: ModEntry[] = [
       "Jeff Jewett (Jeffjewett27), oprindeligt ws13sk",
       "Jeff Jewett (Jeffjewett27), originally ws13sk",
     ),
-    version: same("0.6.0"),
-    released: "2026-12-07",
-    releasedLabel: c("7. december 2026", "7 December 2026"),
-    updated: "2026-12-07",
-    updatedLabel: c("7. december 2026", "7 December 2026"),
+    version: same("0.6.1"),
+    released: "2026-12-12",
+    releasedLabel: c("12. december 2026", "12 December 2026"),
+    updated: "2026-12-12",
+    updatedLabel: c("12. december 2026", "12 December 2026"),
     status: "udgivet",
     categories: ["spiltilstand", "indstillinger", "powerups", "spillere"],
     summary: c(
@@ -183,8 +184,8 @@ export const mods: ModEntry[] = [
     ],
     install: [
       c(
-        "0.6.0 har ingen zip. Hent BoomerangFoo.dll fra releasen.",
-        "0.6.0 has no zip. Download BoomerangFoo.dll from the release.",
+        "Den nyeste udgivelse har ingen zip. Hent BoomerangFoo.dll fra releasen.",
+        "The newest release has no zip. Download BoomerangFoo.dll from the release.",
       ),
       c(
         "Har du allerede Chaos Mod, så erstat BepInEx\\plugins\\BoomerangFoo\\BoomerangFoo.dll med den nye fil. Newtonsoft.Json.dll kan slettes. Udgivelsen siger, at mappen også er valgfri.",
@@ -200,14 +201,14 @@ export const mods: ModEntry[] = [
       ),
     ],
     conflicts: c(
-      "0.6.0 er kun dll-filen. Kun én BoomerangFoo.dll kan ligge i plugin-mappen. Den kan ikke køre samtidig med stack-forken, Remix, Slaughter House eller 8 Player Mod, fordi de retter de samme metoder.",
-      "0.6.0 is only the dll. Only one BoomerangFoo.dll can sit in the plugin folder. It cannot run at the same time as the stack fork, Remix, Slaughter House, or 8 Player Mod, because they patch the same methods.",
+      "Den nyeste udgivelse er kun dll-filen. Kun én BoomerangFoo.dll kan ligge i plugin-mappen. Den kan ikke køre samtidig med stack-forken, Remix, Slaughter House eller 8 Player Mod, fordi de retter de samme metoder.",
+      "The newest release is only the dll. Only one BoomerangFoo.dll can sit in the plugin folder. It cannot run at the same time as the stack fork, Remix, Slaughter House, or 8 Player Mod, because they patch the same methods.",
     ),
     links: [
       { label: same("GitHub"), href: "https://github.com/Jeffjewett27/BoomerangFoo" },
       {
         label: same("Download BoomerangFoo.dll"),
-        href: "https://github.com/Jeffjewett27/BoomerangFoo/releases/download/v0.6.0/BoomerangFoo.dll",
+        href: "https://github.com/Jeffjewett27/BoomerangFoo/releases/download/v0.6.1/BoomerangFoo.dll",
       },
       { label: same("Releases"), href: "https://github.com/Jeffjewett27/BoomerangFoo/releases" },
     ],
@@ -1320,6 +1321,67 @@ export const mods: ModEntry[] = [
     rank: 18,
   },
   {
+    id: "halloween",
+    name: same("Halloween Hide & Seek"),
+    authors: same("Icecreamfu"),
+    version: c("Ikke angivet i filen", "Not stated in the file"),
+    released: "2026-11-25",
+    releasedLabel: c("25. november 2026", "25 November 2026"),
+    updated: "2026-12-13",
+    updatedLabel: c("13. december 2026", "13 December 2026"),
+    source: "closed",
+    sourceNote: c(
+      "Repoet har ingen offentlig kildekode. Der er kun Halloween.dll, ingen readme og ingen release.",
+      "The repo has no public source code. It has only Halloween.dll, no readme, and no release.",
+    ),
+    status: "udgivet",
+    categories: ["spiltilstand"],
+    summary: c(
+      "Et BepInEx-plugin med en Halloween-tilstand til gemmeleg. Den tilføjer en Halloween-knap i spiltilstandsmenuen, Halloween-stemning med tåge og slik, der kan samles op under runden. Repoet har ingen readme, så beskrivelsen bygger på filen.",
+      "A BepInEx plugin with a Halloween hide and seek mode. It adds a Halloween button to the game mode menu, Halloween mood with fog, and candy that can be collected during the round. The repo has no readme, so this description is based on the file.",
+    ),
+    features: [
+      c(
+        "Halloween-knap i spiltilstandsmenuen. Når den vælges, slås Halloween-tilstanden til, og en anden spiltilstand slår den fra igen.",
+        "A Halloween button in the game mode menu. Choosing it turns on Halloween mode, and choosing another game mode turns it off again.",
+      ),
+      c(
+        "Halloween-stemning med 3D-tåge, der sættes op, når en Halloween-runde starter.",
+        "Halloween mood with 3D fog, set up when a Halloween round starts.",
+      ),
+      c(
+        "Slik kan dukke op og samles op under runden.",
+        "Candy can appear and be collected during the round.",
+      ),
+    ],
+    install: [
+      c(
+        "Kræver BepInEx 5 x64. Installer det selv, og start spillet én gang, før plugin-filen lægges i BepInEx\\plugins.",
+        "Requires BepInEx 5 x64. Install it yourself and start the game once before the plugin file goes in BepInEx\\plugins.",
+      ),
+      c(
+        "Hent Halloween.dll fra repoet og læg den i BepInEx\\plugins.",
+        "Download Halloween.dll from the repo and put it in BepInEx\\plugins.",
+      ),
+      c(
+        "Start spillet igen. Halloween-knappen findes i spiltilstandsmenuen.",
+        "Start the game again. The Halloween button is in the game mode menu.",
+      ),
+    ],
+    conflicts: c(
+      "Den lægger ikke BoomerangFoo.dll ind. Den patcher menuen og rundeovergangene med Harmony, så den kan give fejl sammen med andre mods, der ændrer de samme metoder. Prøv den alene første gang.",
+      "It does not install BoomerangFoo.dll. It patches the menu and round transitions with Harmony, so it can cause errors with other mods that change the same methods. Try it alone the first time.",
+    ),
+    links: [
+      { label: same("GitHub"), href: "https://github.com/Icecreamfu/Boomerang-Fu-Halloween-mod" },
+      {
+        label: same("Download Halloween.dll"),
+        href: "https://github.com/Icecreamfu/Boomerang-Fu-Halloween-mod/raw/main/Halloween.dll",
+      },
+    ],
+    rank: 19,
+  },
+  {
     id: "original",
     name: c("Oprindelig Chaos-mod", "Original Chaos mod"),
     authors: c(
@@ -1354,8 +1416,8 @@ export const mods: ModEntry[] = [
         "There is no public download link outside Discord and the video the post points to.",
       ),
       c(
-        "Til almindeligt brug er Chaos Mod 0.6.0 eller stack-forken 0.5.6 den fil, man kan hente.",
-        "For ordinary use, Chaos Mod 0.6.0 or the 0.5.6 stack fork is the file you can download.",
+        "Til almindeligt brug er Chaos Mod 0.6.1 eller stack-forken 0.5.6 den fil, man kan hente.",
+        "For ordinary use, Chaos Mod 0.6.1 or the 0.5.6 stack fork is the file you can download.",
       ),
     ],
     compatibility: c(
@@ -1408,13 +1470,6 @@ export const omitted = [
     body: c(
       "Repoet raverhong3300-png/ORDER-BoomerangFu fra 16. november 2026 indeholder kun en kort readme. Releasen v1.0.0 lægger zippen ORDER-2.0.0-.zip op uden kildekode ved siden af, og teksten siger, at installationen kommer senere. Den er ikke taget med, og zippen bør ikke hentes.",
       "The repo raverhong3300-png/ORDER-BoomerangFu from 16 November 2026 contains only a short readme. Release v1.0.0 uploads the zip ORDER-2.0.0-.zip with no source beside it, and the text says the install instructions come later. It is not included, and the zip should not be downloaded.",
-    ),
-  },
-  {
-    title: same("Boomerang-Fu-Halloween-mod"),
-    body: c(
-      "Icecreamfu/Boomerang-Fu-Halloween-mod fra 25. november 2026 er tomt. Repoet har ingen filer, ingen readme og ingen release, så det er ikke taget med.",
-      "Icecreamfu/Boomerang-Fu-Halloween-mod from 25 November 2026 is empty. The repo has no files, no readme, and no release, so it is not included.",
     ),
   },
   {
