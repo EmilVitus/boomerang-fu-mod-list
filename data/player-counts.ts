@@ -32,7 +32,7 @@ export const playerRows: PlayerRow[] = [
   {
     id: "chaos",
     name: same("Chaos Mod"),
-    detail: same("0.6.0"),
+    detail: same("0.6.1"),
     humans: c("Op til 16, egen controller", "Up to 16, own controller"),
     bots: c("Resten af de 16", "The rest of the 16"),
     cap: same("16"),

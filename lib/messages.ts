@@ -148,7 +148,7 @@ export const ui: Record<Locale, Messages> = {
     installFolderBefore: "Ejer du spillet på Steam, ligger det som regel i",
     installFolderAfter: ", ved siden af",
     installBepinexBefore:
-      "Stack-forken, Boomerang Fu Online og Players8 har BepInEx med i zippen. Chaos Mod 0.6.0 er kun en dll, så BepInEx skal være der i forvejen. 8 Player Mod, online-prototyperne, Team Mint, Speedrun Timer, Mod Manager, HideSeekPlus og den arabiske oversættelse kræver, at du installerer BepInEx 5 x64 selv og starter spillet én gang, før plugin-filen lægges i",
+      "Stack-forken, Boomerang Fu Online og Players8 har BepInEx med i zippen. Chaos Mod er kun en dll, så BepInEx skal være der i forvejen. 8 Player Mod, online-prototyperne, Team Mint, Speedrun Timer, Mod Manager, HideSeekPlus og den arabiske oversættelse kræver, at du installerer BepInEx 5 x64 selv og starter spillet én gang, før plugin-filen lægges i",
     installBepinexMiddle: ". Seneste stabile udgave i 5.x-linjen er BepInEx",
     installBepinexAfter: (release) => release + ".",
     installOneDll:
@@ -173,7 +173,7 @@ export const ui: Record<Locale, Messages> = {
     chaosIntro:
       "Stack og Remix har Chaos Mods funktioner fra 0.5.4 med, fordi de commits ligger i deres historik. Chaos Mod 0.6.0 tilføjer 16 spillere og Passive-bots, som de forks ikke har. Delt betyder, at Remix giver mennesker og bots hver deres sæt. Efter zippen er otte controllere, commit’et 9. september 2026, efter 0.5.6-zippen fra 15. august. Boomerang Mods er kildepakken fra 13. november 2026. Den har Gravity Well, Slaughter House og et loft på otte spillere i alt. Ukendt betyder, at den funktion ikke er nævnt i kilden.",
     chaosCaption:
-      "Hvilke funktioner Slaughter House 0.4.1, Chaos Mod 0.6.0, stack-forken 0.5.6, Remix og Boomerang Mods har.",
+      "Hvilke funktioner Slaughter House 0.4.1, Chaos Mod 0.6.1, stack-forken 0.5.6, Remix og Boomerang Mods har.",
     featureColumn: "Funktion",
     playersTitle: "Ekstra spillere",
     playersIntro:
@@ -205,7 +205,7 @@ export const ui: Record<Locale, Messages> = {
     ],
     chaosFamily: "Chaos-familien",
     chaosFamilySummary:
-      "Discord-modden blev til Jeff Jewetts BepInEx-udgave, og fire projekter er forket derfra. De lægger alle BoomerangFoo.dll ind, så de erstatter hinanden. Kortet for Chaos Mod viser udgivelse 0.6.0. Slaughter House er forket fra 0.4.1, før de senere tilføjelser.",
+      "Discord-modden blev til Jeff Jewetts BepInEx-udgave, og fire projekter er forket derfra. De lægger alle BoomerangFoo.dll ind, så de erstatter hinanden. Kortet for Chaos Mod viser udgivelse 0.6.1. Slaughter House er forket fra 0.4.1, før de senere tilføjelser.",
     onlineFamily: "Online",
     onlineFamilySummary:
       "Samme forfatter lagde først et proof of concept op og byggede derefter den anden prototype oven på det. Boomerang Fu Online er et andet projekt, med egen kode og en zip fra 7. november 2026.",
@@ -267,7 +267,7 @@ export const ui: Record<Locale, Messages> = {
     installFolderBefore: "If you own the game on Steam, it is usually in",
     installFolderAfter: ", next to",
     installBepinexBefore:
-      "The stack fork, Boomerang Fu Online, and Players8 include BepInEx in the zip. Chaos Mod 0.6.0 is only a dll, so BepInEx has to be there already. 8 Player Mod, the online prototypes, Team Mint, Speedrun Timer, Mod Manager, HideSeekPlus, and the Arabic translation need you to install BepInEx 5 x64 yourself and start the game once before the plugin file goes in",
+      "The stack fork, Boomerang Fu Online, and Players8 include BepInEx in the zip. Chaos Mod is only a dll, so BepInEx has to be there already. 8 Player Mod, the online prototypes, Team Mint, Speedrun Timer, Mod Manager, HideSeekPlus, and the Arabic translation need you to install BepInEx 5 x64 yourself and start the game once before the plugin file goes in",
     installBepinexMiddle: ". The latest stable release on the 5.x line is BepInEx",
     installBepinexAfter: (release) => release + ".",
     installOneDll:
@@ -292,7 +292,7 @@ export const ui: Record<Locale, Messages> = {
     chaosIntro:
       "Stack and Remix include Chaos Mod's 0.5.4 features, because those commits are in their history. Chaos Mod 0.6.0 adds 16 players and Passive bots, which those forks do not have. Split means Remix gives humans and bots a set each. After the zip is eight controllers, committed on 9 September 2026, after the 0.5.6 zip from 15 August. Boomerang Mods is the source pack from 13 November 2026. It has Gravity Well, Slaughter House, and a cap of eight players in total. Unknown means the source does not mention that feature.",
     chaosCaption:
-      "Which features Slaughter House 0.4.1, Chaos Mod 0.6.0, the 0.5.6 stack fork, Remix, and Boomerang Mods have.",
+      "Which features Slaughter House 0.4.1, Chaos Mod 0.6.1, the 0.5.6 stack fork, Remix, and Boomerang Mods have.",
     featureColumn: "Feature",
     playersTitle: "Extra players",
     playersIntro:
@@ -322,7 +322,7 @@ export const ui: Record<Locale, Messages> = {
     ],
     chaosFamily: "The Chaos family",
     chaosFamilySummary:
-      "The Discord mod became Jeff Jewett's BepInEx edition, and four projects are forked from that. They all install BoomerangFoo.dll, so they replace each other. The Chaos Mod card shows release 0.6.0. Slaughter House is forked from 0.4.1, before the later additions.",
+      "The Discord mod became Jeff Jewett's BepInEx edition, and four projects are forked from that. They all install BoomerangFoo.dll, so they replace each other. The Chaos Mod card shows release 0.6.1. Slaughter House is forked from 0.4.1, before the later additions.",
     onlineFamily: "Online",
     onlineFamilySummary:
       "The same author posted a proof of concept first, then built the second prototype on top of it. Boomerang Fu Online is a separate project, with its own code and a zip from 7 November 2026.",

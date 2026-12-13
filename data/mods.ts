@@ -1,6 +1,6 @@
 import { c, type Copy } from "@/lib/copy";
 
-export const CHECKED_LABEL = c("9. december 2026", "9 December 2026");
+export const CHECKED_LABEL = c("13. december 2026", "13 December 2026");
 
 export const BEPINEX_RELEASE = c(
   "5.4.23.6, udgivet 24. oktober 2026",
@@ -136,11 +136,11 @@ export const mods: ModEntry[] = [
       "Jeff Jewett (Jeffjewett27), oprindeligt ws13sk",
       "Jeff Jewett (Jeffjewett27), originally ws13sk",
     ),
-    version: same("0.6.0"),
-    released: "2026-12-07",
-    releasedLabel: c("7. december 2026", "7 December 2026"),
-    updated: "2026-12-07",
-    updatedLabel: c("7. december 2026", "7 December 2026"),
+    version: same("0.6.1"),
+    released: "2026-12-12",
+    releasedLabel: c("12. december 2026", "12 December 2026"),
+    updated: "2026-12-12",
+    updatedLabel: c("12. december 2026", "12 December 2026"),
     status: "udgivet",
     categories: ["spiltilstand", "indstillinger", "powerups", "spillere"],
     summary: c(
@@ -183,8 +183,8 @@ export const mods: ModEntry[] = [
     ],
     install: [
       c(
-        "0.6.0 har ingen zip. Hent BoomerangFoo.dll fra releasen.",
-        "0.6.0 has no zip. Download BoomerangFoo.dll from the release.",
+        "Den nyeste udgivelse har ingen zip. Hent BoomerangFoo.dll fra releasen.",
+        "The newest release has no zip. Download BoomerangFoo.dll from the release.",
       ),
       c(
         "Har du allerede Chaos Mod, så erstat BepInEx\\plugins\\BoomerangFoo\\BoomerangFoo.dll med den nye fil. Newtonsoft.Json.dll kan slettes. Udgivelsen siger, at mappen også er valgfri.",
@@ -200,14 +200,14 @@ export const mods: ModEntry[] = [
       ),
     ],
     conflicts: c(
-      "0.6.0 er kun dll-filen. Kun én BoomerangFoo.dll kan ligge i plugin-mappen. Den kan ikke køre samtidig med stack-forken, Remix, Slaughter House eller 8 Player Mod, fordi de retter de samme metoder.",
-      "0.6.0 is only the dll. Only one BoomerangFoo.dll can sit in the plugin folder. It cannot run at the same time as the stack fork, Remix, Slaughter House, or 8 Player Mod, because they patch the same methods.",
+      "Den nyeste udgivelse er kun dll-filen. Kun én BoomerangFoo.dll kan ligge i plugin-mappen. Den kan ikke køre samtidig med stack-forken, Remix, Slaughter House eller 8 Player Mod, fordi de retter de samme metoder.",
+      "The newest release is only the dll. Only one BoomerangFoo.dll can sit in the plugin folder. It cannot run at the same time as the stack fork, Remix, Slaughter House, or 8 Player Mod, because they patch the same methods.",
     ),
     links: [
       { label: same("GitHub"), href: "https://github.com/Jeffjewett27/BoomerangFoo" },
       {
         label: same("Download BoomerangFoo.dll"),
-        href: "https://github.com/Jeffjewett27/BoomerangFoo/releases/download/v0.6.0/BoomerangFoo.dll",
+        href: "https://github.com/Jeffjewett27/BoomerangFoo/releases/download/v0.6.1/BoomerangFoo.dll",
       },
       { label: same("Releases"), href: "https://github.com/Jeffjewett27/BoomerangFoo/releases" },
     ],
@@ -1354,8 +1354,8 @@ export const mods: ModEntry[] = [
         "There is no public download link outside Discord and the video the post points to.",
       ),
       c(
-        "Til almindeligt brug er Chaos Mod 0.6.0 eller stack-forken 0.5.6 den fil, man kan hente.",
-        "For ordinary use, Chaos Mod 0.6.0 or the 0.5.6 stack fork is the file you can download.",
+        "Til almindeligt brug er Chaos Mod 0.6.1 eller stack-forken 0.5.6 den fil, man kan hente.",
+        "For ordinary use, Chaos Mod 0.6.1 or the 0.5.6 stack fork is the file you can download.",
       ),
     ],
     compatibility: c(
@@ -1413,8 +1413,8 @@ export const omitted = [
   {
     title: same("Boomerang-Fu-Halloween-mod"),
     body: c(
-      "Icecreamfu/Boomerang-Fu-Halloween-mod fra 25. november 2026 er tomt. Repoet har ingen filer, ingen readme og ingen release, så det er ikke taget med.",
-      "Icecreamfu/Boomerang-Fu-Halloween-mod from 25 November 2026 is empty. The repo has no files, no readme, and no release, so it is not included.",
+      "Icecreamfu/Boomerang-Fu-Halloween-mod har nu kun filen Halloween.dll. Repoet har ingen readme og ingen release, og der er ingen installationsvejledning, så det er ikke taget med.",
+      "Icecreamfu/Boomerang-Fu-Halloween-mod now has only the file Halloween.dll. The repo has no readme and no release, and there are no install instructions, so it is not included.",
     ),
   },
   {
