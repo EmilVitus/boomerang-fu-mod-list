@@ -1,6 +1,6 @@
 import { c, type Copy } from "@/lib/copy";
 
-export const CHECKED_LABEL = c("13. december 2026", "13 December 2026");
+export const CHECKED_LABEL = c("18. december 2026", "18 December 2026");
 
 export const BEPINEX_RELEASE = c(
   "5.4.23.6, udgivet 24. oktober 2026",
@@ -76,6 +76,7 @@ export const lineage: LineageEntry[] = [
   { id: "hideseek", basedOn: null, relation: null },
   { id: "arabic", basedOn: null, relation: null },
   { id: "halloween", basedOn: null, relation: null },
+  { id: "alldisguises", basedOn: null, relation: null },
 ];
 
 export type LineageView = {
@@ -885,11 +886,11 @@ export const mods: ModEntry[] = [
     id: "team-mint",
     name: same("Team Mint"),
     authors: c("Nørdic (Scorch), GitHub Nordic-maker", "Nørdic (Scorch), GitHub Nordic-maker"),
-    version: same("1.0.0"),
-    released: "2026-11-26",
-    releasedLabel: c("26. november 2026", "26 November 2026"),
-    updated: "2026-11-26",
-    updatedLabel: c("26. november 2026", "26 November 2026"),
+    version: same("1.3.46"),
+    released: "2026-11-28",
+    releasedLabel: c("28. november 2026", "28 November 2026"),
+    updated: "2026-11-28",
+    updatedLabel: c("28. november 2026", "28 November 2026"),
     status: "udgivet",
     categories: ["spiltilstand"],
     summary: c(
@@ -910,8 +911,8 @@ export const mods: ModEntry[] = [
         "Y cycles four bot modes: Bots Join Both Teams, Bots Join Chill, Bots Join Spicey, and Bots Join Mint.",
       ),
       c(
-        "Egne farver, et banner og et trekantet point-ikon. Automatisk fordeling tager endnu ikke Mint med i den almindelige blandede tilstand.",
-        "Its own colors, a banner, and a triangle score icon. Automatic assignment does not yet include Mint in the ordinary mixed mode.",
+        "Egne farver, et banner og et trekantet point-ikon. Den automatiske botfordeling fordeler bots på Spicy, Chill og Mint, og stopper med at flytte dem rundt i lobbyen.",
+        "Its own colors, a banner, and a triangle score icon. Automatic bot balancing spreads bots across Spicy, Chill, and Mint, and stops them from shuffling around the lobby.",
       ),
     ],
     install: [
@@ -920,12 +921,12 @@ export const mods: ModEntry[] = [
         "Install BepInEx if it is not already in the game folder, and start the game once.",
       ),
       c(
-        "Hent Team-Mint-Public-v1.0.zip. I mappen Plugins ligger tre filer: Boomerang Fu ThirdTeam V.1.0 Release.dll, TeamMintBanner.png og MintTriangleFlag.png. Læg alle tre i BepInEx\\plugins.",
-        "Download Team-Mint-Public-v1.0.zip. The Plugins folder holds three files: Boomerang Fu ThirdTeam V.1.0 Release.dll, TeamMintBanner.png, and MintTriangleFlag.png. Place all three in BepInEx\\plugins.",
+        "Hent Team.Mint.Public.v1.3.46.zip og pak den ud. Kopiér mappen Team Mint fra Plugins ind i BepInEx\\plugins, så stien bliver BepInEx\\plugins\\Team Mint\\.",
+        "Download Team.Mint.Public.v1.3.46.zip and extract it. Copy the Team Mint folder from Plugins into BepInEx\\plugins, so the path becomes BepInEx\\plugins\\Team Mint\\.",
       ),
       c(
-        "De to png-filer skal blive liggende ved siden af dll’en. Tekstfilen i zippen kalder dll’en BoomerangFuTeamMint.dll. Det navn er ikke i zippen.",
-        "The two png files have to stay beside the dll. The text file in the zip calls the dll BoomerangFuTeamMint.dll. That name is not in the zip.",
+        "Mappen skal indeholde BoomerangFuThirdTeam v3.0.0 Release.dll, TeamMintBanner.png, MintTriangleFlag.png, info.json og preview.png. Fjern en ældre Team Mint- eller Third Team-dll først.",
+        "The folder must contain BoomerangFuThirdTeam v3.0.0 Release.dll, TeamMintBanner.png, MintTriangleFlag.png, info.json, and preview.png. Remove an older Team Mint or Third Team dll first.",
       ),
     ],
     conflicts: c(
@@ -935,8 +936,8 @@ export const mods: ModEntry[] = [
     links: [
       { label: same("GitHub"), href: "https://github.com/Nordic-maker/Boomerang-Fu-Team-Mint" },
       {
-        label: c("Hent 1.0.0", "Download 1.0.0"),
-        href: "https://github.com/Nordic-maker/Boomerang-Fu-Team-Mint/releases/download/V1.0.0/Team-Mint-Public-v1.0.zip",
+        label: c("Hent 1.3.46", "Download 1.3.46"),
+        href: "https://github.com/Nordic-maker/Boomerang-Fu-Team-Mint/releases/download/v1.3.46/Team.Mint.Public.v1.3.46.zip",
       },
     ],
     source: "closed",
@@ -1184,7 +1185,7 @@ export const mods: ModEntry[] = [
       { label: same("GitHub"), href: "https://github.com/blbl25522-design/BoomerangFu-Mods" },
       {
         label: same("Download Players8_MOD_v1.1.0.zip"),
-        href: "https://github.com/blbl25522-design/BoomerangFu-Mods/releases/download/v1.1.0/Players8_MOD_v1.1.0.zip",
+        href: "https://github.com/blbl25522-design/BoomerangFu-Mods/releases/download/v1.2.0/Players8_MOD_v1.1.0.zip",
       },
     ],
     source: "open",
@@ -1233,8 +1234,8 @@ export const mods: ModEntry[] = [
         "Requires BepInEx 5. Players8 includes it, otherwise install that first.",
       ),
       c(
-        "Hent HideSeekPlus_v1.3.1.zip. Den ligger i samme release som Players8, tagget v1.1.0.",
-        "Download HideSeekPlus_v1.3.1.zip. It is in the same release as Players8, tagged v1.1.0.",
+        "Hent HideSeekPlus_v1.3.1.zip. Den ligger i samme release som Players8, tagget v1.2.0.",
+        "Download HideSeekPlus_v1.3.1.zip. It is in the same release as Players8, tagged v1.2.0.",
       ),
       c(
         "Pak den ud i spilmappen, oven i den mappe Players8 allerede ligger i.",
@@ -1249,7 +1250,7 @@ export const mods: ModEntry[] = [
       { label: same("GitHub"), href: "https://github.com/blbl25522-design/BoomerangFu-Mods" },
       {
         label: same("Download HideSeekPlus_v1.3.1.zip"),
-        href: "https://github.com/blbl25522-design/BoomerangFu-Mods/releases/download/v1.1.0/HideSeekPlus_v1.3.1.zip",
+        href: "https://github.com/blbl25522-design/BoomerangFu-Mods/releases/download/v1.2.0/HideSeekPlus_v1.3.1.zip",
       },
     ],
     source: "open",
@@ -1307,10 +1308,10 @@ export const mods: ModEntry[] = [
       "It does not install BoomerangFoo.dll. The folder is BepInEx\\plugins\\ArabicBF, and the mod is removed by deleting that folder.",
     ),
     links: [
-      { label: same("GitHub"), href: "https://github.com/blbl25522-design/BoomerangFu-Arabic" },
+      { label: same("GitHub"), href: "https://github.com/blbl25522-design/BoomerangFu-Mods" },
       {
         label: same("Download ArabicBF_v1.0.0.zip"),
-        href: "https://github.com/blbl25522-design/BoomerangFu-Arabic/releases/download/v1.0.0/ArabicBF_v1.0.0.zip",
+        href: "https://github.com/blbl25522-design/BoomerangFu-Mods/releases/download/v1.2.0/ArabicBF_v1.0.0.zip",
       },
     ],
     source: "open",
@@ -1323,7 +1324,7 @@ export const mods: ModEntry[] = [
   {
     id: "halloween",
     name: same("Halloween Hide & Seek"),
-    authors: same("Icecreamfu"),
+    authors: same("IcecreamlolFu"),
     version: c("Ikke angivet i filen", "Not stated in the file"),
     released: "2026-11-25",
     releasedLabel: c("25. november 2026", "25 November 2026"),
@@ -1373,13 +1374,66 @@ export const mods: ModEntry[] = [
       "It does not install BoomerangFoo.dll. It patches the menu and round transitions with Harmony, so it can cause errors with other mods that change the same methods. Try it alone the first time.",
     ),
     links: [
-      { label: same("GitHub"), href: "https://github.com/Icecreamfu/Boomerang-Fu-Halloween-mod" },
+      { label: same("GitHub"), href: "https://github.com/IcecreamlolFu/Boomerang-Fu-Halloween-mod" },
       {
         label: same("Download Halloween.dll"),
-        href: "https://github.com/Icecreamfu/Boomerang-Fu-Halloween-mod/raw/main/Halloween.dll",
+        href: "https://github.com/IcecreamlolFu/Boomerang-Fu-Halloween-mod/raw/main/Halloween.dll",
       },
     ],
     rank: 19,
+  },
+  {
+    id: "alldisguises",
+    name: same("AllDisguises"),
+    authors: same("blbl25522-design"),
+    version: same("1.0.0"),
+    released: "2026-12-14",
+    releasedLabel: c("14. december 2026", "14 December 2026"),
+    updated: "2026-12-14",
+    updatedLabel: c("14. december 2026", "14 December 2026"),
+    source: "open",
+    sourceNote: c(
+      "Kildekoden ligger i samme repo som Players8, under MIT-licens.",
+      "The source is in the same repo as Players8, under the MIT license.",
+    ),
+    status: "udgivet",
+    categories: ["spiltilstand"],
+    summary: c(
+      "Et BepInEx-plugin til Hide and Seek. Når en skjult spiller skifter forklædning, kan den vælge en af spillets 26 objektformer og ikke kun dem, der findes på banen.",
+      "A BepInEx plugin for Hide and Seek. When a hider changes disguise, it can pick any of the game's 26 object shapes, not only the ones on the current map.",
+    ),
+    features: [
+      c(
+        "Skift af forklædning cykler gennem alle 26 objektformer, også dem der ikke findes på den aktuelle bane.",
+        "Changing disguise cycles through all 26 object shapes, including ones that are not on the current map.",
+      ),
+      c(
+        "Den første forklædning passer stadig til banen, så den skjulte spiller falder ind. Med indstillingen AnyShapeAtStart bliver den første også tilfældig.",
+        "The first disguise still matches the map, so the hider blends in. With the AnyShapeAtStart setting, the first one is random too.",
+      ),
+    ],
+    install: [
+      c(
+        "Kræver BepInEx 5. Players8 har den med, ellers skal den installeres først.",
+        "Requires BepInEx 5. Players8 includes it, otherwise install that first.",
+      ),
+      c(
+        "Hent AllDisguises_v1.0.0.zip og pak den ud i spilmappen. Filen ligger i BepInEx\\plugins\\AllDisguises\\AllDisguises.dll.",
+        "Download AllDisguises_v1.0.0.zip and extract it into the game folder. The file goes in BepInEx\\plugins\\AllDisguises\\AllDisguises.dll.",
+      ),
+    ],
+    conflicts: c(
+      "Den lægger ikke BoomerangFoo.dll ind, så den erstatter ikke Chaos-familien. Den er ikke testet sammen med HideSeekPlus, selvom begge er lavet til Hide and Seek.",
+      "It does not install BoomerangFoo.dll, so it does not replace the Chaos family. It has not been tested together with HideSeekPlus, even though both are made for Hide and Seek.",
+    ),
+    links: [
+      { label: same("GitHub"), href: "https://github.com/blbl25522-design/BoomerangFu-Mods" },
+      {
+        label: same("Download AllDisguises_v1.0.0.zip"),
+        href: "https://github.com/blbl25522-design/BoomerangFu-Mods/releases/download/v1.2.0/AllDisguises_v1.0.0.zip",
+      },
+    ],
+    rank: 20,
   },
   {
     id: "original",
@@ -1448,6 +1502,13 @@ export const mods: ModEntry[] = [
 ];
 
 export const omitted = [
+  {
+    title: same("Boomerang-Fu-Gun-mod"),
+    body: c(
+      "IcecreamlolFu/Boomerang-Fu-Gun-mod fra 16. december 2026 er tomt. Repoet har ingen filer, ingen readme og ingen release, så det er ikke taget med.",
+      "IcecreamlolFu/Boomerang-Fu-Gun-mod from 16 December 2026 is empty. The repo has no files, no readme, and no release, so it is not included.",
+    ),
+  },
   {
     title: c(
       "Steam Workshop, ModDB, Nexus Mods og Thunderstore",

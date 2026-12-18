@@ -109,7 +109,7 @@ export const ui: Record<Locale, Messages> = {
     checked: (date) => `Sidst manuelt opdateret ${date}`,
     title: "Alle offentlige Boomerang Fu-mods til Windows",
     intro:
-      "Nitten mods og forks, som kan hentes eller læses uden at være med i en lukket gruppe. Stamtræet viser, hvilken der er bygget oven på hvilken. En tabel viser, hvilken spilversion hver mod er bekræftet på.",
+      "Tyve mods og forks, som kan hentes eller læses uden at være med i en lukket gruppe. Stamtræet viser, hvilken der er bygget oven på hvilken. En tabel viser, hvilken spilversion hver mod er bekræftet på.",
     statMods: "Mods i listen",
     statZip: "Med en zip",
     statSource: "Kun kilde eller Discord",
@@ -140,7 +140,7 @@ export const ui: Record<Locale, Messages> = {
       `${shown} af ${total} ${inTree ? "i træet" : "vist"}`,
     emptyTitle: "Ingen mods matcher",
     emptyBody:
-      "Søgningen og filtrene rammer ingen af de nitten poster. Ryd dem, og hele listen kommer tilbage.",
+      "Søgningen og filtrene rammer ingen af de tyve poster. Ryd dem, og hele listen kommer tilbage.",
     reset: "Nulstil filtre",
     readDetails: "Læs detaljer",
     sourceLink: "Kilde",
@@ -148,7 +148,7 @@ export const ui: Record<Locale, Messages> = {
     installFolderBefore: "Ejer du spillet på Steam, ligger det som regel i",
     installFolderAfter: ", ved siden af",
     installBepinexBefore:
-      "Stack-forken, Boomerang Fu Online og Players8 har BepInEx med i zippen. Chaos Mod er kun en dll, så BepInEx skal være der i forvejen. 8 Player Mod, online-prototyperne, Team Mint, Speedrun Timer, Mod Manager, HideSeekPlus, den arabiske oversættelse og Halloween Hide & Seek kræver, at du installerer BepInEx 5 x64 selv og starter spillet én gang, før plugin-filen lægges i",
+      "Stack-forken, Boomerang Fu Online og Players8 har BepInEx med i zippen. Chaos Mod er kun en dll, så BepInEx skal være der i forvejen. 8 Player Mod, online-prototyperne, Team Mint, Speedrun Timer, Mod Manager, HideSeekPlus, AllDisguises, den arabiske oversættelse og Halloween Hide & Seek kræver, at du installerer BepInEx 5 x64 selv og starter spillet én gang, før plugin-filen lægges i",
     installBepinexMiddle: ". Seneste stabile udgave i 5.x-linjen er BepInEx",
     installBepinexAfter: (release) => release + ".",
     installOneDll:
@@ -211,7 +211,7 @@ export const ui: Record<Locale, Messages> = {
       "Samme forfatter lagde først et proof of concept op og byggede derefter den anden prototype oven på det. Boomerang Fu Online er et andet projekt, med egen kode og en zip fra 7. november 2026.",
     soloFamily: "Egen kodebase",
     soloFamilySummary:
-      "8 Player Mod, Players8, HideSeekPlus, Team Mint, Speedrun Timer, Mod Manager, Always Storm, den arabiske oversættelse, Halloween Hide & Seek og Hat Loader har hver deres repo. Players8 og HideSeekPlus ligger i samme repo, og Speedrun Timer og Mod Manager er to plugins af samme forfatter. Ingen af dem bygger på Chaos-familien eller erstatter BoomerangFoo.dll.",
+      "8 Player Mod, Team Mint, Speedrun Timer, Mod Manager, Always Storm, Halloween Hide & Seek og Hat Loader har hver deres repo. Players8, HideSeekPlus, AllDisguises og den arabiske oversættelse ligger i samme repo, og Speedrun Timer og Mod Manager er to plugins af samme forfatter. Ingen af dem bygger på Chaos-familien eller erstatter BoomerangFoo.dll.",
   },
   en: {
     metaTitle: "Boomerang Fu mods for Windows",
@@ -228,7 +228,7 @@ export const ui: Record<Locale, Messages> = {
     checked: (date) => `Last manually updated ${date}`,
     title: "Every public Boomerang Fu mod for Windows",
     intro:
-      "Nineteen mods and forks you can download or read without joining a closed group. The family tree shows which one is built on which. A table lists the game version each mod is confirmed on.",
+      "Twenty mods and forks you can download or read without joining a closed group. The family tree shows which one is built on which. A table lists the game version each mod is confirmed on.",
     statMods: "Mods in the list",
     statZip: "With a zip",
     statSource: "Source or Discord only",
@@ -259,7 +259,7 @@ export const ui: Record<Locale, Messages> = {
       `${shown} of ${total} ${inTree ? "in the tree" : "shown"}`,
     emptyTitle: "No mods match",
     emptyBody:
-      "The search and filters miss all nineteen entries. Clear them and the full list comes back.",
+      "The search and filters miss all twenty entries. Clear them and the full list comes back.",
     reset: "Reset filters",
     readDetails: "Read details",
     sourceLink: "Source",
@@ -267,7 +267,7 @@ export const ui: Record<Locale, Messages> = {
     installFolderBefore: "If you own the game on Steam, it is usually in",
     installFolderAfter: ", next to",
     installBepinexBefore:
-      "The stack fork, Boomerang Fu Online, and Players8 include BepInEx in the zip. Chaos Mod is only a dll, so BepInEx has to be there already. 8 Player Mod, the online prototypes, Team Mint, Speedrun Timer, Mod Manager, HideSeekPlus, the Arabic translation, and Halloween Hide & Seek need you to install BepInEx 5 x64 yourself and start the game once before the plugin file goes in",
+      "The stack fork, Boomerang Fu Online, and Players8 include BepInEx in the zip. Chaos Mod is only a dll, so BepInEx has to be there already. 8 Player Mod, the online prototypes, Team Mint, Speedrun Timer, Mod Manager, HideSeekPlus, AllDisguises, the Arabic translation, and Halloween Hide & Seek need you to install BepInEx 5 x64 yourself and start the game once before the plugin file goes in",
     installBepinexMiddle: ". The latest stable release on the 5.x line is BepInEx",
     installBepinexAfter: (release) => release + ".",
     installOneDll:
@@ -328,6 +328,6 @@ export const ui: Record<Locale, Messages> = {
       "The same author posted a proof of concept first, then built the second prototype on top of it. Boomerang Fu Online is a separate project, with its own code and a zip from 7 November 2026.",
     soloFamily: "Own codebase",
     soloFamilySummary:
-      "8 Player Mod, Players8, HideSeekPlus, Team Mint, Speedrun Timer, Mod Manager, Always Storm, the Arabic translation, Halloween Hide & Seek, and Hat Loader each have their own repo. Players8 and HideSeekPlus share a repo, and Speedrun Timer and Mod Manager are two plugins by the same author. None of them builds on the Chaos family or replaces BoomerangFoo.dll.",
+      "8 Player Mod, Team Mint, Speedrun Timer, Mod Manager, Always Storm, Halloween Hide & Seek, and Hat Loader each have their own repo. Players8, HideSeekPlus, AllDisguises, and the Arabic translation share a repo, and Speedrun Timer and Mod Manager are two plugins by the same author. None of them builds on the Chaos family or replaces BoomerangFoo.dll.",
   },
 };
