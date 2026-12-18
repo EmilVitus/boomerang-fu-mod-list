@@ -18,14 +18,17 @@ function dayCopy(iso: string): Copy {
   return c(format("da-DK"), format("en-GB"));
 }
 
-function versionCopy(release: LiveRelease): Copy | null {
-  if (!VERSION_TAG.test(release.tag)) return null;
-  const version = release.tag.replace(/^v/i, "");
-  return same(release.prerelease ? `${version} beta` : version);
-}
-
 function matching(assets: LiveAsset[], includes: string | null): LiveAsset[] {
   return includes ? assets.filter((asset) => asset.name.includes(includes)) : assets;
+}
+
+/** A shared release tag (e.g. v1.2.0 for several mods) names the bundle, so the zip name of this mod wins. */
+function versionCopy(release: LiveRelease, includes: string | null): Copy | null {
+  const zip = matching(release.zips, includes)[0];
+  const fromZip = zip?.name.match(/(\d+(?:\.\d+)+)\.zip$/i)?.[1];
+  const number = fromZip ?? (VERSION_TAG.test(release.tag) ? release.tag.replace(/^v/i, "") : null);
+  if (!number) return null;
+  return same(release.prerelease ? `${number} beta` : number);
 }
 
 /** Newest release wins. A dll on that release is the install file when it has no zip. */
@@ -60,7 +63,7 @@ export function applyLiveMods(mods: ModEntry[], live: LiveMods): ModEntry[] {
 
     const latest = info.latest;
     if (latest) {
-      next.version = versionCopy(latest) ?? mod.version;
+      next.version = versionCopy(latest, info.assetIncludes) ?? mod.version;
       next.released = latest.publishedAt.slice(0, 10);
       next.releasedLabel = dayCopy(latest.publishedAt);
     }
