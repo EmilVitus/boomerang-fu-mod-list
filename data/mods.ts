@@ -1738,8 +1738,8 @@ export const mods: ModEntry[] = [
         "There is no public download link outside Discord and the video the post points to.",
       ),
       c(
-        "Til almindeligt brug er Chaos Mod 0.6.1 eller stack-forken 0.5.6 den fil, man kan hente.",
-        "For ordinary use, Chaos Mod 0.6.1 or the 0.5.6 stack fork is the file you can download.",
+        "Til almindeligt brug er Chaos Mod eller stack-forken den fil, man kan hente.",
+        "For ordinary use, Chaos Mod or the stack fork is the file you can download.",
       ),
     ],
     compatibility: c(

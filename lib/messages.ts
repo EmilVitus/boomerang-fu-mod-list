@@ -15,7 +15,7 @@ export type Messages = {
   title: string;
   intro: string;
   statMods: string;
-  statZip: string;
+  statReady: string;
   statSource: string;
   statOnline: string;
   searchPlaceholder: string;
@@ -111,7 +111,7 @@ export const ui: Record<Locale, Messages> = {
     intro:
       "Fireogtyve mods og forks, som kan hentes eller læses uden at være med i en lukket gruppe. Stamtræet viser, hvilken der er bygget oven på hvilken. En tabel viser, hvilken spilversion hver mod er bekræftet på.",
     statMods: "Mods i listen",
-    statZip: "Med en zip",
+    statReady: "Klar til download",
     statSource: "Kun kilde eller Discord",
     statOnline: "Med online-funktion",
     searchPlaceholder: "Søg efter navn, forfatter eller powerup",
@@ -154,7 +154,7 @@ export const ui: Record<Locale, Messages> = {
     installOneDll:
       "Kun én BoomerangFoo.dll kan være aktiv. Chaos Mod, stack-forken, Remix og Slaughter House erstatter hinanden. 8 Player Mod kan heller ikke køre sammen med dem.",
     installAfterUpdate:
-      "Efter 1.4.1 skal du regne med, at menuen kan crashe eller at modden slet ikke loader. Fjern dll’en for at komme tilbage til det rene spil.",
+      "Efter en opdatering af spillet kan en mod få menuen til at crashe eller slet ikke loade. Fjern modden for at komme tilbage til det rene spil.",
     omittedTitle: "Ikke med i listen",
     footer: (date) =>
       `Kilder: GitHub-repos og releases for Jeffjewett27/BoomerangFoo, huseinnabil1997/BoomerangFoo-ChaosMod, Shyngyskhan-333/boomerang-fu-8-player-mod, alialyami90/BoomerangFooRemix, william-spongberg/BoomerangFooMod, exp111/BoomerangFuStuff, fraustiz/boomerang-fu-online, Vulcan5757/B-Fu-Speedrunning-Mod, Vulcan5757/B-Fu-Mod-Manager, Nordic-maker/Boomerang-Fu-Team-Mint, Nordic-maker/Boomerang-Fu-Always-Storm, blbl25522-design/BoomerangFu-Mods, IcecreamlolFu/Boomerang-Fu-Halloween-mod, acaburaz/boomerang-mods, ZDStudios/boomerang-fu-online, Kagarinokirie1/BoomerangFu-coop, FreshMag/Smile og FreshMag/Boomerogue, plus opslag i r/BoomerangFu. Download-tal er GitHubs tæller på den nævnte fil, læst ${date}. Modsene er uofficielle og har ingen tilknytning til Cranky Watermelon.`,
@@ -185,7 +185,7 @@ export const ui: Record<Locale, Messages> = {
     versionsIntro: (version) =>
       `Spillet er på ${version}. Første versionskolonne er den nyeste spilversion, som kilden selv siger, at modden er prøvet på. «Spillet var på» er den version, Steam var på, da seneste commit eller indlæg blev lagt op.`,
     versionsLive:
-      "Den kolonne læses fra Steams nyheder, den offentlige build og seneste push på GitHub. Svaret gemmes i op til seks timer.",
+      "Den kolonne læses fra Steams nyheder, den offentlige build og seneste push på GitHub. Svaret gemmes i op til en time.",
     versionsSilent: (version) =>
       `${version} står ikke i Steams nyheder. Datoen er tidspunktet, hvor den offentlige build blev skiftet.`,
     versionsUnnamed: (version) =>
@@ -205,7 +205,7 @@ export const ui: Record<Locale, Messages> = {
     ],
     chaosFamily: "Chaos-familien",
     chaosFamilySummary:
-      "Discord-modden blev til Jeff Jewetts BepInEx-udgave, og fire projekter er forket derfra. De lægger alle BoomerangFoo.dll ind, så de erstatter hinanden. Kortet for Chaos Mod viser udgivelse 0.6.1. Slaughter House er forket fra 0.4.1, før de senere tilføjelser.",
+      "Discord-modden blev til Jeff Jewetts BepInEx-udgave, og fire projekter er forket derfra. De lægger alle BoomerangFoo.dll ind, så de erstatter hinanden. Slaughter House er forket fra 0.4.1, før de senere tilføjelser.",
     onlineFamily: "Online",
     onlineFamilySummary:
       "Samme forfatter lagde først et proof of concept op og byggede derefter den anden prototype oven på det. Boomerang Fu Online, ZDStudios' online-mod og BoomerangFu-coop er tre andre projekter med hver sin kode.",
@@ -230,7 +230,7 @@ export const ui: Record<Locale, Messages> = {
     intro:
       "Twenty-four mods and forks you can download or read without joining a closed group. The family tree shows which one is built on which. A table lists the game version each mod is confirmed on.",
     statMods: "Mods in the list",
-    statZip: "With a zip",
+    statReady: "Ready to download",
     statSource: "Source or Discord only",
     statOnline: "With online play",
     searchPlaceholder: "Search by name, author, or powerup",
@@ -273,7 +273,7 @@ export const ui: Record<Locale, Messages> = {
     installOneDll:
       "Only one BoomerangFoo.dll can be active. Chaos Mod, the stack fork, Remix, and Slaughter House replace each other. 8 Player Mod cannot run alongside them either.",
     installAfterUpdate:
-      "After 1.4.1, expect the menu to crash or the mod not to load at all. Remove the dll to get back to the unmodified game.",
+      "After a game update, a mod can make the menu crash or not load at all. Remove the mod to get back to the unmodified game.",
     omittedTitle: "Left out of the list",
     footer: (date) =>
       `Sources: GitHub repos and releases for Jeffjewett27/BoomerangFoo, huseinnabil1997/BoomerangFoo-ChaosMod, Shyngyskhan-333/boomerang-fu-8-player-mod, alialyami90/BoomerangFooRemix, william-spongberg/BoomerangFooMod, exp111/BoomerangFuStuff, fraustiz/boomerang-fu-online, Vulcan5757/B-Fu-Speedrunning-Mod, Vulcan5757/B-Fu-Mod-Manager, Nordic-maker/Boomerang-Fu-Team-Mint, Nordic-maker/Boomerang-Fu-Always-Storm, blbl25522-design/BoomerangFu-Mods, IcecreamlolFu/Boomerang-Fu-Halloween-mod, acaburaz/boomerang-mods, ZDStudios/boomerang-fu-online, Kagarinokirie1/BoomerangFu-coop, FreshMag/Smile, and FreshMag/Boomerogue, plus posts on r/BoomerangFu. Download counts are GitHub's counter for the named file, read on ${date}. The mods are unofficial and are not affiliated with Cranky Watermelon.`,
@@ -303,7 +303,7 @@ export const ui: Record<Locale, Messages> = {
     versionsIntro: (version) =>
       `The game is on ${version}. The first version column is the newest game version that each mod's own source says it was tried on. “Game was on” is the version Steam was on when the latest commit or post went up.`,
     versionsLive:
-      "That column is read from Steam news, the public build, and the latest GitHub push. The answer is kept for up to six hours.",
+      "That column is read from Steam news, the public build, and the latest GitHub push. The answer is kept for up to one hour.",
     versionsSilent: (version) =>
       `${version} is not in Steam’s news. The date is when the public build changed.`,
     versionsUnnamed: (version) =>
@@ -322,7 +322,7 @@ export const ui: Record<Locale, Messages> = {
     ],
     chaosFamily: "The Chaos family",
     chaosFamilySummary:
-      "The Discord mod became Jeff Jewett's BepInEx edition, and four projects are forked from that. They all install BoomerangFoo.dll, so they replace each other. The Chaos Mod card shows release 0.6.1. Slaughter House is forked from 0.4.1, before the later additions.",
+      "The Discord mod became Jeff Jewett's BepInEx edition, and four projects are forked from that. They all install BoomerangFoo.dll, so they replace each other. Slaughter House is forked from 0.4.1, before the later additions.",
     onlineFamily: "Online",
     onlineFamilySummary:
       "The same author posted a proof of concept first, then built the second prototype on top of it. Boomerang Fu Online, ZDStudios' online mod, and BoomerangFu-coop are three other projects, each with its own code.",

@@ -152,12 +152,10 @@ export function Catalog({
   const rangeHi = versionRange?.[1] ?? lastStep;
   const versionActive = versionRange !== null && (rangeLo > 0 || rangeHi < lastStep);
 
-  const zipCount = copy.mods.filter((mod) =>
-    mod.links.some((link) => link.href.toLowerCase().endsWith(".zip")),
-  ).length;
   const sourceCount = copy.mods.filter(
     (mod) => mod.status === "kildekode" || mod.status === "discord",
   ).length;
+  const readyCount = copy.mods.length - sourceCount;
   const onlineCount = copy.mods.filter((mod) => mod.categories.includes("online")).length;
 
   const visible = useMemo(() => {
@@ -281,7 +279,7 @@ export function Catalog({
         </div>
         <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <Stat label={m.statMods} value={String(copy.mods.length)} />
-          <Stat label={m.statZip} value={String(zipCount)} />
+          <Stat label={m.statReady} value={String(readyCount)} />
           <Stat label={m.statSource} value={String(sourceCount)} />
           <Stat label={m.statOnline} value={String(onlineCount)} />
         </dl>
@@ -620,6 +618,7 @@ function ModDialog({
   const m = useUi();
   const family = relatives(mod.id, modList, lineageList);
   const parent = family.parent;
+  const repoLink = mod.links[0]?.href.startsWith("https://github.com/") ? mod.links[0] : null;
   return (
     <DialogContent showCloseButton className="sm:max-w-2xl max-h-[min(86vh,820px)] overflow-y-auto">
       <DialogHeader>
@@ -631,6 +630,15 @@ function ModDialog({
         </div>
         <DialogTitle className="text-2xl">{mod.name}</DialogTitle>
         <DialogDescription>{m.dialogVersion(mod.authors, mod.version)}</DialogDescription>
+        {repoLink ? (
+          <Button variant="outline" asChild className="self-start">
+            <a href={repoLink.href} target="_blank" rel="noreferrer">
+              <GithubMark />
+              {repoLink.label}
+              <ExternalLink data-icon="inline-end" />
+            </a>
+          </Button>
+        ) : null}
       </DialogHeader>
       {parent || family.children.length > 0 ? (
         <Section title={m.dialogLineage}>
@@ -698,7 +706,7 @@ function ModDialog({
       </Section>
       {mod.downloads ? <p className="text-sm text-muted-foreground">{mod.downloads}</p> : null}
       <div className="flex flex-wrap gap-2">
-        {mod.links.map((link) => (
+        {mod.links.filter((link) => link !== repoLink).map((link) => (
           <Button key={link.href} variant="outline" asChild>
             <a href={link.href} target="_blank" rel="noreferrer">
               {link.label}
