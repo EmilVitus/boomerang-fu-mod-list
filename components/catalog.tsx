@@ -66,7 +66,7 @@ function tabFromHash(hash: string): TabId {
 type GroupId = "mods" | "compare";
 
 function groupOf(tab: TabId): GroupId {
-  return tab === "tree" || tab === "grid" ? "mods" : "compare";
+  return tab === "features" || tab === "players" ? "compare" : "mods";
 }
 
 function GithubMark() {
@@ -389,12 +389,12 @@ export function Catalog({
               <>
                 <TabButton value="tree">{m.viewTree}</TabButton>
                 <TabButton value="grid">{m.viewGrid}</TabButton>
+                <TabButton value="versions">{m.viewVersions}</TabButton>
               </>
             ) : (
               <>
                 <TabButton value="features">{m.viewFeatures}</TabButton>
                 <TabButton value="players">{m.viewPlayers}</TabButton>
-                <TabButton value="versions">{m.viewVersions}</TabButton>
               </>
             )}
           </Tabs.List>
@@ -595,6 +595,24 @@ export function Catalog({
             )}
           </TabPanel>
 
+          <TabPanel value="features">
+            <FeatureTable onOpen={setOpenId} matchIds={matchIds} filtersActive={filtersActive} />
+          </TabPanel>
+          <TabPanel value="players">
+            <PlayersTable onOpen={setOpenId} matchIds={matchIds} filtersActive={filtersActive} />
+          </TabPanel>
+          <TabPanel value="versions">
+            <div className="mt-6">
+              <GameVersionTable
+                onOpen={setOpenId}
+                live={liveVersions}
+                rows={liveVersionRows}
+                matchIds={matchIds}
+                filtersActive={filtersActive}
+              />
+            </div>
+          </TabPanel>
+
           {onModsTab ? (
             <>
               {filtersActive && visible.length > 0 ? (
@@ -640,22 +658,6 @@ export function Catalog({
               </section>
             </>
           ) : null}
-
-          <TabPanel value="features">
-            <FeatureTable onOpen={setOpenId} matchIds={matchIds} filtersActive={filtersActive} />
-          </TabPanel>
-          <TabPanel value="players">
-            <PlayersTable onOpen={setOpenId} matchIds={matchIds} filtersActive={filtersActive} />
-          </TabPanel>
-          <TabPanel value="versions">
-            <GameVersionTable
-              onOpen={setOpenId}
-              live={liveVersions}
-              rows={liveVersionRows}
-              matchIds={matchIds}
-              filtersActive={filtersActive}
-            />
-          </TabPanel>
         </Tabs.Root>
 
         <footer className="mt-10 text-sm leading-relaxed text-muted-foreground">
