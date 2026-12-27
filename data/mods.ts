@@ -1738,8 +1738,8 @@ export const mods: ModEntry[] = [
         "There is no public download link outside Discord and the video the post points to.",
       ),
       c(
-        "Til almindeligt brug er Chaos Mod 0.6.1 eller stack-forken 0.5.6 den fil, man kan hente.",
-        "For ordinary use, Chaos Mod 0.6.1 or the 0.5.6 stack fork is the file you can download.",
+        "Til almindeligt brug er Chaos Mod eller stack-forken den fil, man kan hente.",
+        "For ordinary use, Chaos Mod or the stack fork is the file you can download.",
       ),
     ],
     compatibility: c(
@@ -1799,13 +1799,6 @@ export const omitted = [
     body: c(
       "Repoet raverhong3300-png/ORDER-BoomerangFu fra 16. november 2026 indeholder kun en kort readme. Releasen v1.0.0 lægger zippen ORDER-2.0.0-.zip op uden kildekode ved siden af, og teksten siger, at installationen kommer senere. Den er ikke taget med, og zippen bør ikke hentes.",
       "The repo raverhong3300-png/ORDER-BoomerangFu from 16 November 2026 contains only a short readme. Release v1.0.0 uploads the zip ORDER-2.0.0-.zip with no source beside it, and the text says the install instructions come later. It is not included, and the zip should not be downloaded.",
-    ),
-  },
-  {
-    title: c("Repoet Boomerang Fu Trainer", "The Boomerang Fu Trainer repo"),
-    body: c(
-      "Et GitHub-repo med det navn er en generisk skabelon. Download-knappen peger på et andet projekt, og teksten lover sigte, våben og liv, som Boomerang Fu ikke har. Det er udeladt, og filen bør ikke hentes.",
-      "A GitHub repo with that name is a generic template. The download button points at a different project, and the text promises aim, weapons, and health, which Boomerang Fu does not have. It is left out, and the file should not be downloaded.",
     ),
   },
   {
