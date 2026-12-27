@@ -47,12 +47,12 @@ import { pointRank } from "@/lib/game-clock";
 import { useLocale, useUi } from "@/lib/locale";
 
 type SortId = "rank" | "newest" | "name";
-type ViewId = "liste" | "trae";
 const SOURCE_IDS: SourceAccess[] = ["open", "available", "closed"];
 
-type TabId = "mods" | "features" | "players" | "versions";
+type TabId = "tree" | "grid" | "features" | "players" | "versions";
 const TAB_HASH: Record<TabId, string> = {
-  mods: "",
+  tree: "",
+  grid: "#gitter",
   features: "#chaos-funktioner",
   players: "#ekstra-spillere",
   versions: "#spilversion",
@@ -60,7 +60,7 @@ const TAB_HASH: Record<TabId, string> = {
 const TAB_IDS = Object.keys(TAB_HASH) as TabId[];
 
 function tabFromHash(hash: string): TabId {
-  return TAB_IDS.find((id) => TAB_HASH[id] === hash) ?? "mods";
+  return TAB_IDS.find((id) => TAB_HASH[id] === hash) ?? "tree";
 }
 
 function GithubMark() {
@@ -106,9 +106,8 @@ export function Catalog({
   const [selectedSources, setSelectedSources] = useState<SourceAccess[]>([]);
   const [versionRange, setVersionRange] = useState<[number, number] | null>(null);
   const [sort, setSort] = useState<SortId>("rank");
-  const [view, setView] = useState<ViewId>("trae");
   const [openId, setOpenId] = useState<string | null>(null);
-  const [tab, setTab] = useState<TabId>("mods");
+  const [tab, setTab] = useState<TabId>("tree");
   const [filtersOpen, setFiltersOpen] = useState(false);
 
   useEffect(() => {
@@ -125,6 +124,8 @@ export function Catalog({
   function selectTab(value: string) {
     const next = value as TabId;
     setTab(next);
+    // Radix can report one click twice (mousedown, then focus).
+    if (window.location.hash === TAB_HASH[next]) return;
     const url = TAB_HASH[next] || window.location.pathname + window.location.search;
     window.history.pushState(null, "", url);
   }
@@ -273,7 +274,7 @@ export function Catalog({
     selectedStatuses.length +
     selectedSources.length +
     (versionActive ? 1 : 0);
-  const onModsTab = tab === "mods";
+  const onModsTab = tab === "tree" || tab === "grid";
 
   function toggleCategory(id: CategoryId) {
     setSelectedCategories((current) =>
@@ -300,6 +301,16 @@ export function Catalog({
     setSelectedSources([]);
     setVersionRange(null);
   }
+
+  const emptyState = (
+    <div className="mt-8 rounded-2xl border border-dashed bg-card/70 px-6 py-14 text-center">
+      <p className="font-heading text-2xl">{m.emptyTitle}</p>
+      <p className="mx-auto mt-2 max-w-md text-muted-foreground">{m.emptyBody}</p>
+      <Button className="mt-5" onClick={resetFilters}>
+        {m.reset}
+      </Button>
+    </div>
+  );
 
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top_left,oklch(0.93_0.06_70),transparent_32rem),radial-gradient(circle_at_bottom_right,oklch(0.9_0.05_140),transparent_28rem)]">
@@ -343,12 +354,23 @@ export function Catalog({
         <Tabs.Root value={tab} onValueChange={selectTab}>
           <Tabs.List
             aria-label={m.tabsLabel}
-            className="mb-4 grid grid-cols-2 gap-1 rounded-2xl border bg-card p-1 shadow-sm sm:grid-cols-4"
+            className="mb-4 grid grid-cols-6 gap-1 rounded-2xl border bg-card p-1 shadow-sm sm:grid-cols-5"
           >
-            <TabButton value="mods">{m.tabMods}</TabButton>
-            <TabButton value="features">{m.viewFeatures}</TabButton>
-            <TabButton value="players">{m.viewPlayers}</TabButton>
-            <TabButton value="versions">{m.viewVersions}</TabButton>
+            <TabButton value="tree" className="col-span-3">
+              {m.viewTree}
+            </TabButton>
+            <TabButton value="grid" className="col-span-3">
+              {m.viewGrid}
+            </TabButton>
+            <TabButton value="features" className="col-span-2">
+              {m.viewFeatures}
+            </TabButton>
+            <TabButton value="players" className="col-span-2">
+              {m.viewPlayers}
+            </TabButton>
+            <TabButton value="versions" className="col-span-2">
+              {m.viewVersions}
+            </TabButton>
           </Tabs.List>
 
           {!onModsTab ? (
@@ -465,53 +487,44 @@ export function Catalog({
               ) : null}
               {onModsTab ? (
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex flex-col gap-3">
-                    <FilterRow label={m.filterView}>
-                      <FilterChip pressed={view === "trae"} onClick={() => setView("trae")}>
-                        {m.viewTree}
+                  {tab === "grid" ? (
+                    <FilterRow label={m.filterSort}>
+                      <FilterChip pressed={sort === "rank"} onClick={() => setSort("rank")}>
+                        {m.sortRank}
                       </FilterChip>
-                      <FilterChip pressed={view === "liste"} onClick={() => setView("liste")}>
-                        {m.viewList}
+                      <FilterChip pressed={sort === "newest"} onClick={() => setSort("newest")}>
+                        {m.sortNewest}
+                      </FilterChip>
+                      <FilterChip pressed={sort === "name"} onClick={() => setSort("name")}>
+                        {m.sortName}
                       </FilterChip>
                     </FilterRow>
-                    {view === "liste" ? (
-                      <FilterRow label={m.filterSort}>
-                        <FilterChip pressed={sort === "rank"} onClick={() => setSort("rank")}>
-                          {m.sortRank}
-                        </FilterChip>
-                        <FilterChip pressed={sort === "newest"} onClick={() => setSort("newest")}>
-                          {m.sortNewest}
-                        </FilterChip>
-                        <FilterChip pressed={sort === "name"} onClick={() => setSort("name")}>
-                          {m.sortName}
-                        </FilterChip>
-                      </FilterRow>
-                    ) : null}
-                  </div>
+                  ) : (
+                    <span />
+                  )}
                   <p className="text-sm text-muted-foreground">
-                    {m.count(visible.length, copy.mods.length, view === "trae")}
+                    {m.count(visible.length, copy.mods.length, tab === "tree")}
                   </p>
                 </div>
               ) : null}
             </div>
           </section>
 
-          <TabPanel value="mods">
+          <TabPanel value="tree">
             {visible.length === 0 ? (
-              <div className="mt-8 rounded-2xl border border-dashed bg-card/70 px-6 py-14 text-center">
-                <p className="font-heading text-2xl">{m.emptyTitle}</p>
-                <p className="mx-auto mt-2 max-w-md text-muted-foreground">{m.emptyBody}</p>
-                <Button className="mt-5" onClick={resetFilters}>
-                  {m.reset}
-                </Button>
-              </div>
-            ) : view === "trae" ? (
+              emptyState
+            ) : (
               <LineageTree
                 mods={liveModList}
                 matchIds={matchIds}
                 filtersActive={filtersActive}
                 onOpen={setOpenId}
               />
+            )}
+          </TabPanel>
+          <TabPanel value="grid">
+            {visible.length === 0 ? (
+              emptyState
             ) : (
               <ul className="mt-6 grid gap-4 md:grid-cols-2">
                 {visible.map((mod) => (
@@ -554,49 +567,53 @@ export function Catalog({
                 ))}
               </ul>
             )}
-
-            {filtersActive && visible.length > 0 ? (
-              <div className="mt-4 flex justify-end">
-                <Button variant="ghost" onClick={resetFilters}>
-                  {m.reset}
-                </Button>
-              </div>
-            ) : null}
-
-            <section className="mt-12 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-              <div className="min-w-0 rounded-2xl border bg-card p-5 break-words sm:p-6">
-                <h2 className="font-heading text-2xl font-medium">{m.installTitle}</h2>
-                <ol className="mt-4 list-decimal space-y-3 pl-5 leading-relaxed">
-                  <li>
-                    {m.installFolderBefore}{" "}
-                    <span className="font-medium">
-                      C:\Program Files (x86)\Steam\steamapps\common\Boomerang Fu
-                    </span>
-                    {m.installFolderAfter} <span className="font-medium">Boomerang Fu.exe</span>.
-                  </li>
-                  <li>
-                    {m.installBepinexBefore} <span className="font-medium">BepInEx\plugins</span>
-                    {m.installBepinexMiddle} {m.installBepinexAfter(copy.bepinex)}
-                  </li>
-                  <li>{emphasize(m.installOneDll, "BoomerangFoo.dll")}</li>
-                  <li>{m.installAfterUpdate}</li>
-                </ol>
-              </div>
-              <div className="min-w-0 rounded-2xl border bg-card p-5 break-words sm:p-6">
-                <h2 className="font-heading text-2xl font-medium">{m.omittedTitle}</h2>
-                <ul className="mt-4 space-y-4">
-                  {copy.omitted.map((item) => (
-                    <li key={item.title}>
-                      <p className="font-medium">{item.title}</p>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                        {item.body}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
           </TabPanel>
+
+          {onModsTab ? (
+            <>
+              {filtersActive && visible.length > 0 ? (
+                <div className="mt-4 flex justify-end">
+                  <Button variant="ghost" onClick={resetFilters}>
+                    {m.reset}
+                  </Button>
+                </div>
+              ) : null}
+
+              <section className="mt-12 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+                <div className="min-w-0 rounded-2xl border bg-card p-5 break-words sm:p-6">
+                  <h2 className="font-heading text-2xl font-medium">{m.installTitle}</h2>
+                  <ol className="mt-4 list-decimal space-y-3 pl-5 leading-relaxed">
+                    <li>
+                      {m.installFolderBefore}{" "}
+                      <span className="font-medium">
+                        C:\Program Files (x86)\Steam\steamapps\common\Boomerang Fu
+                      </span>
+                      {m.installFolderAfter} <span className="font-medium">Boomerang Fu.exe</span>.
+                    </li>
+                    <li>
+                      {m.installBepinexBefore} <span className="font-medium">BepInEx\plugins</span>
+                      {m.installBepinexMiddle} {m.installBepinexAfter(copy.bepinex)}
+                    </li>
+                    <li>{emphasize(m.installOneDll, "BoomerangFoo.dll")}</li>
+                    <li>{m.installAfterUpdate}</li>
+                  </ol>
+                </div>
+                <div className="min-w-0 rounded-2xl border bg-card p-5 break-words sm:p-6">
+                  <h2 className="font-heading text-2xl font-medium">{m.omittedTitle}</h2>
+                  <ul className="mt-4 space-y-4">
+                    {copy.omitted.map((item) => (
+                      <li key={item.title}>
+                        <p className="font-medium">{item.title}</p>
+                        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                          {item.body}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </section>
+            </>
+          ) : null}
 
           <TabPanel value="features">
             <FeatureTable onOpen={setOpenId} matchIds={matchIds} filtersActive={filtersActive} />
@@ -635,11 +652,19 @@ export function Catalog({
   );
 }
 
-function TabButton({ value, children }: { value: TabId; children: ReactNode }) {
+function TabButton({
+  value,
+  className,
+  children,
+}: {
+  value: TabId;
+  className: string;
+  children: ReactNode;
+}) {
   return (
     <Tabs.Trigger
       value={value}
-      className="cursor-pointer rounded-xl px-3 py-2 font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
+      className={`cursor-pointer rounded-xl px-1 py-2 text-sm leading-tight font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none data-[state=active]:bg-primary data-[state=active]:text-primary-foreground sm:col-span-1 md:text-base ${className}`}
     >
       {children}
     </Tabs.Trigger>

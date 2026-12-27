@@ -30,13 +30,11 @@ export type Messages = {
   tableNoMatch: string;
   dialogSource: string;
   selectOthersHint: string;
-  filterView: string;
   tabsLabel: string;
-  tabMods: string;
   filters: string;
   filterSort: string;
   viewTree: string;
-  viewList: string;
+  viewGrid: string;
   viewFeatures: string;
   viewPlayers: string;
   viewVersions: string;
@@ -130,14 +128,12 @@ export const ui: Record<Locale, Messages> = {
     tableNoMatch: "Ingen rækker matcher de valgte filtre.",
     dialogSource: "Kildekode",
     selectOthersHint: "Højreklik for at vælge alle andre",
-    filterView: "Visning",
     tabsLabel: "Sidens dele",
-    tabMods: "Mods",
     filters: "Filtre",
     filterSort: "Sortering",
     viewTree: "Stamtræ",
-    viewList: "Liste",
-    viewFeatures: "Funktionstabel",
+    viewGrid: "Gitter",
+    viewFeatures: "Chaos-funktioner",
     viewPlayers: "Ekstra spillere",
     viewVersions: "Spilversion",
     sortRank: "Mest brugbar",
@@ -254,14 +250,12 @@ export const ui: Record<Locale, Messages> = {
     tableNoMatch: "No rows match the selected filters.",
     dialogSource: "Source code",
     selectOthersHint: "Right-click to select all others",
-    filterView: "View",
     tabsLabel: "Page sections",
-    tabMods: "Mods",
     filters: "Filters",
     filterSort: "Sort",
     viewTree: "Family tree",
-    viewList: "List",
-    viewFeatures: "Feature table",
+    viewGrid: "Grid",
+    viewFeatures: "Chaos features",
     viewPlayers: "Extra players",
     viewVersions: "Game version",
     sortRank: "Most useful",
