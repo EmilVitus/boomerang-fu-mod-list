@@ -31,6 +31,9 @@ export type Messages = {
   dialogSource: string;
   selectOthersHint: string;
   filterView: string;
+  tabsLabel: string;
+  tabMods: string;
+  filtersApply: string;
   filterSort: string;
   viewTree: string;
   viewList: string;
@@ -128,6 +131,9 @@ export const ui: Record<Locale, Messages> = {
     dialogSource: "Kildekode",
     selectOthersHint: "Højreklik for at vælge alle andre",
     filterView: "Visning",
+    tabsLabel: "Sidens dele",
+    tabMods: "Mods",
+    filtersApply: "Filtrene, du har valgt under Mods, gælder også her.",
     filterSort: "Sortering",
     viewTree: "Stamtræ",
     viewList: "Liste",
@@ -249,6 +255,9 @@ export const ui: Record<Locale, Messages> = {
     dialogSource: "Source code",
     selectOthersHint: "Right-click to select all others",
     filterView: "View",
+    tabsLabel: "Page sections",
+    tabMods: "Mods",
+    filtersApply: "The filters you chose under Mods also apply here.",
     filterSort: "Sort",
     viewTree: "Family tree",
     viewList: "List",

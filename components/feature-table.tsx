@@ -63,19 +63,14 @@ export function FeatureTable({
   const { locale } = useLocale();
   const m = useUi();
   const copy = useMemo(
-    () => localize(locale, { chaosColumns, chaosFeatureGroups, featureCellLabel, playerRows }),
+    () => localize(locale, { chaosColumns, chaosFeatureGroups, featureCellLabel }),
     [locale],
   );
   const columns = copy.chaosColumns.filter((column) => !filtersActive || matchIds.has(column.id));
   const hasChaosMatch = columns.length > 0;
-  const hasPlayerMatch = copy.playerRows.some((row) => row.id !== null && matchIds.has(row.id));
-  const playerRowsShown = copy.playerRows.filter(
-    (row) => row.id === null || !filtersActive || matchIds.has(row.id),
-  );
 
   return (
-    <>
-    <section id="chaos-funktioner" className="mt-12 rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
+    <section className="rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
       <h2 className="font-heading text-2xl font-medium">{m.chaosTitle}</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{m.chaosIntro}</p>
       <p className="mt-2 text-sm font-medium">{m.versionNote}</p>
@@ -155,8 +150,24 @@ export function FeatureTable({
         </p>
       )}
     </section>
+  );
+}
 
-    <section id="ekstra-spillere" className="mt-6 rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
+export function PlayersTable({
+  onOpen,
+  matchIds,
+  filtersActive,
+}: { onOpen: (id: string) => void } & ModFilter) {
+  const { locale } = useLocale();
+  const m = useUi();
+  const copy = useMemo(() => localize(locale, { playerRows }), [locale]);
+  const hasPlayerMatch = copy.playerRows.some((row) => row.id !== null && matchIds.has(row.id));
+  const playerRowsShown = copy.playerRows.filter(
+    (row) => row.id === null || !filtersActive || matchIds.has(row.id),
+  );
+
+  return (
+    <section className="rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
       <h2 className="font-heading text-2xl font-medium">{m.playersTitle}</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{m.playersIntro}</p>
       <p className="mt-2 text-sm font-medium">{m.versionNote}</p>
@@ -226,7 +237,6 @@ export function FeatureTable({
         </p>
       )}
     </section>
-    </>
   );
 }
 
@@ -270,7 +280,7 @@ export function GameVersionTable({
   } ${formatDay(current.at, locale)}`;
 
   return (
-    <section id="spilversion" className="mt-12 rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
+    <section className="rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
       <h2 className="font-heading text-2xl font-medium">{m.versionsTitle}</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
         {m.versionsIntro(currentLabel)} {live.steam && live.github ? m.versionsLive : m.versionsStale}{" "}
