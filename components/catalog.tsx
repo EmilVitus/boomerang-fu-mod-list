@@ -1,10 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
-import { Search, ExternalLink } from "lucide-react";
+import { Search, ExternalLink, SlidersHorizontal } from "lucide-react";
 import { Tabs } from "radix-ui";
 
-import { FeatureTable, GameVersionTable, PlayersTable, wasOnLabel } from "@/components/feature-table";
+import {
+  FeatureTable,
+  GameVersionTable,
+  PlayersTable,
+  wasOnLabel,
+} from "@/components/feature-table";
 import type { LiveVersions } from "@/lib/live-versions";
 import { LanguageSwitch } from "@/components/language-switch";
 import { LineageTree } from "@/components/lineage-tree";
@@ -104,6 +109,7 @@ export function Catalog({
   const [view, setView] = useState<ViewId>("trae");
   const [openId, setOpenId] = useState<string | null>(null);
   const [tab, setTab] = useState<TabId>("mods");
+  const [filtersOpen, setFiltersOpen] = useState(false);
 
   useEffect(() => {
     const sync = () => setTab(tabFromHash(window.location.hash));
@@ -261,6 +267,13 @@ export function Catalog({
     selectedStatuses.length > 0 ||
     selectedSources.length > 0 ||
     versionActive;
+  const activeFilterCount =
+    (query.trim() ? 1 : 0) +
+    selectedCategories.length +
+    selectedStatuses.length +
+    selectedSources.length +
+    (versionActive ? 1 : 0);
+  const onModsTab = tab === "mods";
 
   function toggleCategory(id: CategoryId) {
     setSelectedCategories((current) =>
@@ -338,17 +351,35 @@ export function Catalog({
             <TabButton value="versions">{m.viewVersions}</TabButton>
           </Tabs.List>
 
-          {tab !== "mods" && filtersActive ? (
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-dashed bg-card/70 px-4 py-2 text-sm">
-              <p>{m.filtersApply}</p>
-              <Button variant="ghost" size="sm" onClick={resetFilters}>
-                {m.reset}
+          {!onModsTab ? (
+            <div className="mb-4 flex flex-wrap items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                aria-expanded={filtersOpen}
+                aria-controls="filters"
+                onClick={() => setFiltersOpen((open) => !open)}
+              >
+                <SlidersHorizontal data-icon="inline-start" />
+                {m.filters}
+                {activeFilterCount > 0 ? ` (${activeFilterCount})` : ""}
               </Button>
+              {filtersActive ? (
+                <Button variant="ghost" size="sm" onClick={resetFilters}>
+                  {m.reset}
+                </Button>
+              ) : null}
             </div>
           ) : null}
 
-          <TabPanel value="mods">
-            <section className="rounded-2xl border bg-card/90 p-4 shadow-sm sm:p-5">
+          <section
+            id="filters"
+            className={
+              "rounded-2xl border bg-card/90 p-4 shadow-sm sm:p-5 " +
+              (onModsTab ? "" : filtersOpen ? "mb-4" : "hidden")
+            }
+          >
             <div className="flex flex-col gap-4">
               <div className="relative">
                 <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
@@ -398,7 +429,9 @@ export function Catalog({
                     key={id}
                     pressed={selectedSources.includes(id)}
                     onClick={() => toggleSource(id)}
-                    onSelectOthers={() => setSelectedSources(SOURCE_IDS.filter((item) => item !== id))}
+                    onSelectOthers={() =>
+                      setSelectedSources(SOURCE_IDS.filter((item) => item !== id))
+                    }
                   >
                     {sourceNames[id]}
                   </FilterChip>
@@ -406,7 +439,7 @@ export function Catalog({
               </FilterRow>
               {versionSteps.length > 1 ? (
                 <FilterRow label={m.filterVersion}>
-                  <div className="flex w-full max-w-md flex-col gap-3 px-1 pt-2">
+                  <div className="flex w-full max-w-md flex-col gap-3 px-1 pt-2 sm:w-md">
                     <Slider
                       min={0}
                       max={lastStep}
@@ -414,136 +447,154 @@ export function Catalog({
                       minStepsBetweenThumbs={0}
                       value={[rangeLo, rangeHi]}
                       onValueChange={(value) =>
-                        setVersionRange([Math.min(value[0], value[1]), Math.max(value[0], value[1])])
+                        setVersionRange([
+                          Math.min(value[0], value[1]),
+                          Math.max(value[0], value[1]),
+                        ])
                       }
                       thumbLabels={[m.versionThumbOldest, m.versionThumbNewest]}
                     />
                     <p className="text-sm text-muted-foreground">
-                      {m.versionRangeLabel(versionSteps[rangeLo].label, versionSteps[rangeHi].label)}
+                      {m.versionRangeLabel(
+                        versionSteps[rangeLo].label,
+                        versionSteps[rangeHi].label,
+                      )}
                     </p>
                   </div>
                 </FilterRow>
               ) : null}
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex flex-col gap-3">
-                  <FilterRow label={m.filterView}>
-                    <FilterChip pressed={view === "trae"} onClick={() => setView("trae")}>
-                      {m.viewTree}
-                    </FilterChip>
-                    <FilterChip pressed={view === "liste"} onClick={() => setView("liste")}>
-                      {m.viewList}
-                    </FilterChip>
-                  </FilterRow>
-                  {view === "liste" ? (
-                    <FilterRow label={m.filterSort}>
-                      <FilterChip pressed={sort === "rank"} onClick={() => setSort("rank")}>
-                        {m.sortRank}
+              {onModsTab ? (
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex flex-col gap-3">
+                    <FilterRow label={m.filterView}>
+                      <FilterChip pressed={view === "trae"} onClick={() => setView("trae")}>
+                        {m.viewTree}
                       </FilterChip>
-                      <FilterChip pressed={sort === "newest"} onClick={() => setSort("newest")}>
-                        {m.sortNewest}
-                      </FilterChip>
-                      <FilterChip pressed={sort === "name"} onClick={() => setSort("name")}>
-                        {m.sortName}
+                      <FilterChip pressed={view === "liste"} onClick={() => setView("liste")}>
+                        {m.viewList}
                       </FilterChip>
                     </FilterRow>
-                  ) : null}
+                    {view === "liste" ? (
+                      <FilterRow label={m.filterSort}>
+                        <FilterChip pressed={sort === "rank"} onClick={() => setSort("rank")}>
+                          {m.sortRank}
+                        </FilterChip>
+                        <FilterChip pressed={sort === "newest"} onClick={() => setSort("newest")}>
+                          {m.sortNewest}
+                        </FilterChip>
+                        <FilterChip pressed={sort === "name"} onClick={() => setSort("name")}>
+                          {m.sortName}
+                        </FilterChip>
+                      </FilterRow>
+                    ) : null}
+                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    {m.count(visible.length, copy.mods.length, view === "trae")}
+                  </p>
                 </div>
-                <p className="text-sm text-muted-foreground">
-                  {m.count(visible.length, copy.mods.length, view === "trae")}
-                </p>
-              </div>
+              ) : null}
             </div>
-            </section>
+          </section>
 
+          <TabPanel value="mods">
             {visible.length === 0 ? (
-            <div className="mt-8 rounded-2xl border border-dashed bg-card/70 px-6 py-14 text-center">
-              <p className="font-heading text-2xl">{m.emptyTitle}</p>
-              <p className="mx-auto mt-2 max-w-md text-muted-foreground">{m.emptyBody}</p>
-              <Button className="mt-5" onClick={resetFilters}>
-                {m.reset}
-              </Button>
-            </div>
+              <div className="mt-8 rounded-2xl border border-dashed bg-card/70 px-6 py-14 text-center">
+                <p className="font-heading text-2xl">{m.emptyTitle}</p>
+                <p className="mx-auto mt-2 max-w-md text-muted-foreground">{m.emptyBody}</p>
+                <Button className="mt-5" onClick={resetFilters}>
+                  {m.reset}
+                </Button>
+              </div>
             ) : view === "trae" ? (
-            <LineageTree
-              mods={liveModList}
-              matchIds={matchIds}
-              filtersActive={filtersActive}
-              onOpen={setOpenId}
-            />
+              <LineageTree
+                mods={liveModList}
+                matchIds={matchIds}
+                filtersActive={filtersActive}
+                onOpen={setOpenId}
+              />
             ) : (
-            <ul className="mt-6 grid gap-4 md:grid-cols-2">
-              {visible.map((mod) => (
-                <li key={mod.id}>
-                  <article className="flex h-full flex-col rounded-2xl border bg-card p-5 shadow-sm">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <Badge className={statusTone[mod.status]}>{statusLabel(mod.status, locale)}</Badge>
-                      <Badge className={sourceTone[mod.source]}>{sourceNames[mod.source]}</Badge>
-                      <span className="text-sm text-muted-foreground">{mod.version}</span>
-                    </div>
-                    <h2 className="font-heading mt-3 text-2xl leading-snug font-medium">{mod.name}</h2>
-                    <p className="mt-1 text-sm text-muted-foreground">{mod.authors}</p>
-                    <UpdatedLine text={m.updatedOn(mod.updatedLabel)} />
-                    <p className="mt-3 flex-1 leading-relaxed text-foreground/85">{mod.summary}</p>
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {mod.categories.map((category) => (
-                        <Badge key={category} variant="outline">
-                          {copy.categories.find((item) => item.id === category)?.label ?? category}
+              <ul className="mt-6 grid gap-4 md:grid-cols-2">
+                {visible.map((mod) => (
+                  <li key={mod.id}>
+                    <article className="flex h-full flex-col rounded-2xl border bg-card p-5 shadow-sm">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Badge className={statusTone[mod.status]}>
+                          {statusLabel(mod.status, locale)}
                         </Badge>
-                      ))}
-                    </div>
-                    <div className="mt-5 flex flex-wrap gap-2">
-                      <Button onClick={() => setOpenId(mod.id)}>{m.readDetails}</Button>
-                      <Button variant="outline" asChild>
-                        <a href={mod.links[0]?.href} target="_blank" rel="noreferrer">
-                          {m.sourceLink}
-                          <ExternalLink data-icon="inline-end" />
-                        </a>
-                      </Button>
-                    </div>
-                  </article>
-                </li>
-              ))}
-            </ul>
-            )}
-
-            {filtersActive && visible.length > 0 ? (
-            <div className="mt-4 flex justify-end">
-              <Button variant="ghost" onClick={resetFilters}>
-                {m.reset}
-              </Button>
-            </div>
-            ) : null}
-
-            <section className="mt-12 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-            <div className="min-w-0 rounded-2xl border bg-card p-5 break-words sm:p-6">
-              <h2 className="font-heading text-2xl font-medium">{m.installTitle}</h2>
-              <ol className="mt-4 list-decimal space-y-3 pl-5 leading-relaxed">
-                <li>
-                  {m.installFolderBefore}{" "}
-                  <span className="font-medium">
-                    C:\Program Files (x86)\Steam\steamapps\common\Boomerang Fu
-                  </span>
-                  {m.installFolderAfter} <span className="font-medium">Boomerang Fu.exe</span>.
-                </li>
-                <li>
-                  {m.installBepinexBefore} <span className="font-medium">BepInEx\plugins</span>
-                  {m.installBepinexMiddle} {m.installBepinexAfter(copy.bepinex)}
-                </li>
-                <li>{emphasize(m.installOneDll, "BoomerangFoo.dll")}</li>
-                <li>{m.installAfterUpdate}</li>
-              </ol>
-            </div>
-            <div className="min-w-0 rounded-2xl border bg-card p-5 break-words sm:p-6">
-              <h2 className="font-heading text-2xl font-medium">{m.omittedTitle}</h2>
-              <ul className="mt-4 space-y-4">
-                {copy.omitted.map((item) => (
-                  <li key={item.title}>
-                    <p className="font-medium">{item.title}</p>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+                        <Badge className={sourceTone[mod.source]}>{sourceNames[mod.source]}</Badge>
+                        <span className="text-sm text-muted-foreground">{mod.version}</span>
+                      </div>
+                      <h2 className="font-heading mt-3 text-2xl leading-snug font-medium">
+                        {mod.name}
+                      </h2>
+                      <p className="mt-1 text-sm text-muted-foreground">{mod.authors}</p>
+                      <UpdatedLine text={m.updatedOn(mod.updatedLabel)} />
+                      <p className="mt-3 flex-1 leading-relaxed text-foreground/85">
+                        {mod.summary}
+                      </p>
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {mod.categories.map((category) => (
+                          <Badge key={category} variant="outline">
+                            {copy.categories.find((item) => item.id === category)?.label ??
+                              category}
+                          </Badge>
+                        ))}
+                      </div>
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        <Button onClick={() => setOpenId(mod.id)}>{m.readDetails}</Button>
+                        <Button variant="outline" asChild>
+                          <a href={mod.links[0]?.href} target="_blank" rel="noreferrer">
+                            {m.sourceLink}
+                            <ExternalLink data-icon="inline-end" />
+                          </a>
+                        </Button>
+                      </div>
+                    </article>
                   </li>
                 ))}
               </ul>
-            </div>
+            )}
+
+            {filtersActive && visible.length > 0 ? (
+              <div className="mt-4 flex justify-end">
+                <Button variant="ghost" onClick={resetFilters}>
+                  {m.reset}
+                </Button>
+              </div>
+            ) : null}
+
+            <section className="mt-12 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
+              <div className="min-w-0 rounded-2xl border bg-card p-5 break-words sm:p-6">
+                <h2 className="font-heading text-2xl font-medium">{m.installTitle}</h2>
+                <ol className="mt-4 list-decimal space-y-3 pl-5 leading-relaxed">
+                  <li>
+                    {m.installFolderBefore}{" "}
+                    <span className="font-medium">
+                      C:\Program Files (x86)\Steam\steamapps\common\Boomerang Fu
+                    </span>
+                    {m.installFolderAfter} <span className="font-medium">Boomerang Fu.exe</span>.
+                  </li>
+                  <li>
+                    {m.installBepinexBefore} <span className="font-medium">BepInEx\plugins</span>
+                    {m.installBepinexMiddle} {m.installBepinexAfter(copy.bepinex)}
+                  </li>
+                  <li>{emphasize(m.installOneDll, "BoomerangFoo.dll")}</li>
+                  <li>{m.installAfterUpdate}</li>
+                </ol>
+              </div>
+              <div className="min-w-0 rounded-2xl border bg-card p-5 break-words sm:p-6">
+                <h2 className="font-heading text-2xl font-medium">{m.omittedTitle}</h2>
+                <ul className="mt-4 space-y-4">
+                  {copy.omitted.map((item) => (
+                    <li key={item.title}>
+                      <p className="font-medium">{item.title}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                        {item.body}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </section>
           </TabPanel>
 
@@ -686,9 +737,7 @@ function ModDialog({
       <DialogHeader>
         <div className="flex flex-wrap items-center gap-2">
           <Badge className={statusTone[mod.status]}>{statusLabel(mod.status, locale)}</Badge>
-          <span className="text-sm text-muted-foreground">
-            {m.updatedOn(mod.updatedLabel)}
-          </span>
+          <span className="text-sm text-muted-foreground">{m.updatedOn(mod.updatedLabel)}</span>
         </div>
         <div className="flex items-center gap-2">
           <DialogTitle className="text-2xl">{mod.name}</DialogTitle>
@@ -768,8 +817,7 @@ function ModDialog({
       </Section>
       <Section title={m.dialogSource}>
         <p>
-          <span className="font-medium">{sourceNames[mod.source]}.</span>{" "}
-          {mod.sourceNote}
+          <span className="font-medium">{sourceNames[mod.source]}.</span> {mod.sourceNote}
         </p>
       </Section>
       {mod.downloads ? <p className="text-sm text-muted-foreground">{mod.downloads}</p> : null}

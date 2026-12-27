@@ -33,7 +33,7 @@ export type Messages = {
   filterView: string;
   tabsLabel: string;
   tabMods: string;
-  filtersApply: string;
+  filters: string;
   filterSort: string;
   viewTree: string;
   viewList: string;
@@ -133,7 +133,7 @@ export const ui: Record<Locale, Messages> = {
     filterView: "Visning",
     tabsLabel: "Sidens dele",
     tabMods: "Mods",
-    filtersApply: "Filtrene, du har valgt under Mods, gælder også her.",
+    filters: "Filtre",
     filterSort: "Sortering",
     viewTree: "Stamtræ",
     viewList: "Liste",
@@ -257,7 +257,7 @@ export const ui: Record<Locale, Messages> = {
     filterView: "View",
     tabsLabel: "Page sections",
     tabMods: "Mods",
-    filtersApply: "The filters you chose under Mods also apply here.",
+    filters: "Filters",
     filterSort: "Sort",
     viewTree: "Family tree",
     viewList: "List",
