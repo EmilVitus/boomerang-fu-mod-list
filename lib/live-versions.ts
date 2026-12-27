@@ -1,5 +1,6 @@
 import { namedPatches, recordedBuilds } from "@/data/steam-timeline";
 import { versionRows } from "@/data/game-versions";
+import { readGithub } from "@/lib/github-mods";
 import { buildTimeline, parseSteamVersions, versionAt, type DatedVersion, type TimelinePoint } from "@/lib/game-clock";
 
 const REVALIDATE_SECONDS = 3600;
@@ -30,9 +31,9 @@ function cell(point: TimelinePoint, at: string): LiveVersionCell {
   };
 }
 
-async function readJson(url: string, headers?: HeadersInit): Promise<unknown | null> {
+async function readJson(url: string): Promise<unknown | null> {
   try {
-    const response = await fetch(url, { headers, next: { revalidate: REVALIDATE_SECONDS } });
+    const response = await fetch(url, { next: { revalidate: REVALIDATE_SECONDS } });
     if (!response.ok) return null;
     return await response.json();
   } catch {
@@ -68,12 +69,7 @@ async function readSteamBuild(): Promise<SteamBuild | null> {
 }
 
 async function readPushedAt(repo: string): Promise<string | null> {
-  const headers: HeadersInit = {
-    Accept: "application/vnd.github+json",
-    "User-Agent": "boomerang-fu-mod-list",
-  };
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  const body = await readJson(`https://api.github.com/repos/${repo}`, headers);
+  const body = await readGithub(`/repos/${repo}`);
   const pushedAt = (body as { pushed_at?: unknown } | null)?.pushed_at;
   return typeof pushedAt === "string" ? pushedAt : null;
 }
