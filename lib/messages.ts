@@ -73,6 +73,7 @@ export type Messages = {
   playersTitle: string;
   playersIntro: string;
   playersCaption: string;
+  versionNote: string;
   playerHeaders: [string, string, string, string, string];
   versionsTitle: string;
   versionsIntro: (version: string) => string;
@@ -97,7 +98,7 @@ export const ui: Record<Locale, Messages> = {
   da: {
     metaTitle: "Boomerang Fu-mods til Windows",
     metaDescription:
-      "Katalog over offentlige Boomerang Fu-mods til Windows: Chaos Mod, stack-fork, otte spillere, Players8, online-spil, Team Mint, en speedrun-timer, Mod Manager, en arabisk oversættelse, mod-motoren Smile og hatte.",
+      "Alle offentlige Boomerang Fu-mods til Windows med downloadlinks, funktioner og spilversioner.",
     language: "Sprog",
     github: "Kataloget på GitHub",
     languageGroup: "Vælg sprog",
@@ -180,6 +181,8 @@ export const ui: Record<Locale, Messages> = {
       "Spillet har seks lokale mennesker. Farvede celler er det, modden lægger oveni. Chaos Mod giver op til 16 spillere, mennesker og bots, med egen controller til hvert menneske. Remix fylder de ekstra pladser med bots. 8 Player Mod og Players8 lægger to menneskepladser til og lader bot-loftet være. Stack-forken har begge dele i koden: otte controllere blev commit’et 9. september 2026, efter 0.5.6-zippen, som allerede nævner en lobby til 12. Fysiske controllere 7 og 8 er ikke testet i 8 Player Mod. Bot-kampe er. Boomerang Fu Online er én spiller pr. computer og højst fire over nettet. ZDStudios' online-mod er også én pr. computer med op til otte, og BoomerangFu-coop har seks pladser med flere spillere pr. computer. Prototypen fra juli lægger flere lokale spillere på samme maskine, men oplyser ikke antallet.",
     playersCaption:
       "Hvor mange lokale mennesker, bots og netværksspillere hver mod lægger til.",
+    versionNote:
+      "Tallet eller datoen under navnet er den udgave af modden, som oplysningerne kommer fra.",
     playerHeaders: ["Mod", "Mennesker ved skærmen", "Bots", "Samlet loft", "Over nettet"],
     versionsTitle: "Bekræftet spilversion",
     versionsIntro: (version) =>
@@ -216,7 +219,7 @@ export const ui: Record<Locale, Messages> = {
   en: {
     metaTitle: "Boomerang Fu mods for Windows",
     metaDescription:
-      "A catalog of public Boomerang Fu mods for Windows: Chaos Mod, the stack fork, eight players, Players8, online play, Team Mint, a speedrun timer, Mod Manager, an Arabic translation, a Halloween hide and seek mode, the Smile mod engine, and hats.",
+      "Every public Boomerang Fu mod for Windows, with download links, features and game versions.",
     language: "Language",
     github: "Catalog on GitHub",
     languageGroup: "Choose language",
@@ -298,6 +301,8 @@ export const ui: Record<Locale, Messages> = {
     playersIntro:
       "The game has six local humans. Coloured cells are what the mod adds. Chaos Mod allows up to 16 players, humans and bots, with a controller of their own for each human. Remix fills the extra slots with bots. 8 Player Mod and Players8 add two human slots and leave the bot cap alone. The stack fork has both in the code: eight controllers were committed on 9 September 2026, after the 0.5.6 zip, which already mentions a lobby for 12. Physical controllers 7 and 8 are not tested in 8 Player Mod. Bot matches are. Boomerang Fu Online is one player per computer and four at most over the network. ZDStudios' online mod is also one per computer with up to eight, and BoomerangFu-coop has six seats with several players per computer. The July prototype adds several local players on the same machine, but does not state how many.",
     playersCaption: "How many local humans, bots, and online players each mod adds.",
+    versionNote:
+      "The number or date under each name is the edition of the mod that the details come from.",
     playerHeaders: ["Mod", "Humans at the screen", "Bots", "Combined cap", "Over the network"],
     versionsTitle: "Confirmed game version",
     versionsIntro: (version) =>

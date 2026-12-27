@@ -78,6 +78,7 @@ export function FeatureTable({
     <section id="chaos-funktioner" className="mt-12 rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
       <h2 className="font-heading text-2xl font-medium">{m.chaosTitle}</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{m.chaosIntro}</p>
+      <p className="mt-2 text-sm font-medium">{m.versionNote}</p>
       {hasChaosMatch ? (
       <div className="mt-4 max-h-[70vh] overflow-auto rounded-xl border">
         <table className="w-full border-separate border-spacing-0 text-sm sm:min-w-[44rem] max-sm:text-[11px] max-sm:leading-tight">
@@ -158,6 +159,7 @@ export function FeatureTable({
     <section id="ekstra-spillere" className="mt-6 rounded-2xl border bg-card p-4 shadow-sm sm:p-6">
       <h2 className="font-heading text-2xl font-medium">{m.playersTitle}</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{m.playersIntro}</p>
+      <p className="mt-2 text-sm font-medium">{m.versionNote}</p>
       {hasPlayerMatch || !filtersActive ? (
       <div className="mt-4 overflow-auto rounded-xl border max-sm:max-h-[70vh]">
         <table className={`${stackedTable} sm:min-w-[44rem]`}>
