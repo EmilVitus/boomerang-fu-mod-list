@@ -57,13 +57,13 @@ export function LineageTree({
       id: "online",
       title: m.onlineFamily,
       summary: m.onlineFamilySummary,
-      rootIds: ["online-1", "online-github"],
+      rootIds: ["online-1", "online-github", "online-zd", "online-coop"],
     },
     {
       id: "solo",
       title: m.soloFamily,
       summary: m.soloFamilySummary,
-      rootIds: ["eight", "players8", "hideseek", "team-mint", "speedrun", "manager", "always-storm", "arabic", "halloween", "alldisguises", "hats"],
+      rootIds: ["eight", "players8", "hideseek", "team-mint", "speedrun", "manager", "always-storm", "arabic", "halloween", "alldisguises", "smile", "hats"],
     },
   ];
 

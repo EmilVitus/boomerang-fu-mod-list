@@ -8,8 +8,7 @@ export type LiveRelease = {
   tag: string;
   prerelease: boolean;
   publishedAt: string;
-  zips: LiveAsset[];
-  dlls: LiveAsset[];
+  assets: LiveAsset[];
 };
 
 export type LiveMod = {
@@ -17,6 +16,8 @@ export type LiveMod = {
   zipRelease: LiveRelease | null;
   /** Keep only assets whose name contains this, when one release ships several mods. */
   assetIncludes: string | null;
+  /** Install file type when a release has neither zip nor dll, e.g. ".exe" or ".smile". */
+  assetExtension: string | null;
   pushedAt: string | null;
   license: string | null;
   fetchedAt: string;
@@ -52,11 +53,13 @@ async function readGithub(path: string): Promise<unknown | null> {
   }
 }
 
-function assetsEnding(item: ApiRelease, extension: string): LiveAsset[] {
+export function assetsEnding(assets: LiveAsset[], extension: string): LiveAsset[] {
+  return assets.filter((asset) => asset.name.toLowerCase().endsWith(extension));
+}
+
+function parseAssets(item: ApiRelease): LiveAsset[] {
   return (item.assets ?? []).flatMap((asset) =>
-    typeof asset.name === "string" &&
-    asset.name.toLowerCase().endsWith(extension) &&
-    typeof asset.browser_download_url === "string"
+    typeof asset.name === "string" && typeof asset.browser_download_url === "string"
       ? [
           {
             name: asset.name,
@@ -74,8 +77,7 @@ function parseRelease(item: ApiRelease): LiveRelease | null {
     tag: item.tag_name,
     prerelease: item.prerelease === true,
     publishedAt: item.published_at,
-    zips: assetsEnding(item, ".zip"),
-    dlls: assetsEnding(item, ".dll"),
+    assets: parseAssets(item),
   };
 }
 
@@ -89,7 +91,7 @@ function parseReleases(body: unknown): Pick<LiveMod, "latest" | "zipRelease"> {
     });
   return {
     latest: published[0] ?? null,
-    zipRelease: published.find((release) => release.zips.length > 0) ?? null,
+    zipRelease: published.find((release) => assetsEnding(release.assets, ".zip").length > 0) ?? null,
   };
 }
 
@@ -117,6 +119,7 @@ export async function loadLiveMods(): Promise<LiveMods> {
             ...parseReleases(releases),
             ...parseRepo(info),
             assetIncludes: row.assetIncludes ?? null,
+            assetExtension: row.assetExtension ?? null,
             fetchedAt,
           };
           return [row.id, mod] as const;
