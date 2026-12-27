@@ -148,7 +148,7 @@ export const ui: Record<Locale, Messages> = {
     installFolderBefore: "Ejer du spillet på Steam, ligger det som regel i",
     installFolderAfter: ", ved siden af",
     installBepinexBefore:
-      "Stack-forken, de tre færdige online-mods og Players8 har BepInEx med i pakken, og SmileModManager lægger det ind for Smile. Chaos Mods Windows-script henter BepInEx, hvis det mangler; henter du kun dll-filen, skal det være der i forvejen. 8 Player Mod, online-prototyperne, Team Mint, Speedrun Timer, Mod Manager, HideSeekPlus, AllDisguises, den arabiske oversættelse og Halloween Hide & Seek kræver, at du installerer BepInEx 5 x64 selv og starter spillet én gang, før plugin-filen lægges i",
+      "Stack-forken, Slaughter House, de tre færdige online-mods og Players8 har BepInEx med i pakken, og SmileModManager lægger det ind for Smile. Chaos Mods Windows-script henter BepInEx, hvis det mangler; henter du kun dll-filen, skal det være der i forvejen. 8 Player Mod, online-prototyperne, Team Mint, Speedrun Timer, Mod Manager, HideSeekPlus, AllDisguises, den arabiske oversættelse, Halloween Hide & Seek, Always Storm og Hat Loader kræver, at du installerer BepInEx 5 x64 selv og starter spillet én gang, før plugin-filen lægges i",
     installBepinexMiddle: ". Seneste stabile udgave i 5.x-linjen er BepInEx",
     installBepinexAfter: (release) => release + ".",
     installOneDll:
@@ -267,7 +267,7 @@ export const ui: Record<Locale, Messages> = {
     installFolderBefore: "If you own the game on Steam, it is usually in",
     installFolderAfter: ", next to",
     installBepinexBefore:
-      "The stack fork, the three finished online mods, and Players8 include BepInEx in the download, and SmileModManager adds it for Smile. Chaos Mod's Windows script fetches BepInEx if it is missing; if you download only the dll, it has to be there already. 8 Player Mod, the online prototypes, Team Mint, Speedrun Timer, Mod Manager, HideSeekPlus, AllDisguises, the Arabic translation, and Halloween Hide & Seek need you to install BepInEx 5 x64 yourself and start the game once before the plugin file goes in",
+      "The stack fork, Slaughter House, the three finished online mods, and Players8 include BepInEx in the download, and SmileModManager adds it for Smile. Chaos Mod's Windows script fetches BepInEx if it is missing; if you download only the dll, it has to be there already. 8 Player Mod, the online prototypes, Team Mint, Speedrun Timer, Mod Manager, HideSeekPlus, AllDisguises, the Arabic translation, Halloween Hide & Seek, Always Storm, and Hat Loader need you to install BepInEx 5 x64 yourself and start the game once before the plugin file goes in",
     installBepinexMiddle: ". The latest stable release on the 5.x line is BepInEx",
     installBepinexAfter: (release) => release + ".",
     installOneDll:

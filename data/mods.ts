@@ -1802,13 +1802,6 @@ export const omitted = [
     ),
   },
   {
-    title: c("Repoet Boomerang Fu Trainer", "The Boomerang Fu Trainer repo"),
-    body: c(
-      "Et GitHub-repo med det navn er en generisk skabelon. Download-knappen peger på et andet projekt, og teksten lover sigte, våben og liv, som Boomerang Fu ikke har. Det er udeladt, og filen bør ikke hentes.",
-      "A GitHub repo with that name is a generic template. The download button points at a different project, and the text promises aim, weapons, and health, which Boomerang Fu does not have. It is left out, and the file should not be downloaded.",
-    ),
-  },
-  {
     title: c("Discord-eksperiment uden fil", "Discord experiment with no file"),
     body: c(
       "Brugeren SirusDoma skrev 17. juni 2026, at de også arbejdede på netværk med Unity NGO og havde lagt klip i den officielle Discord. Der er ingen offentlig release at linke til.",
