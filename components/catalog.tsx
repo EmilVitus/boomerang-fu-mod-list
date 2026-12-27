@@ -628,17 +628,23 @@ function ModDialog({
             {m.updatedOn(mod.updatedLabel)}
           </span>
         </div>
-        <DialogTitle className="text-2xl">{mod.name}</DialogTitle>
+        <div className="flex items-center gap-2">
+          <DialogTitle className="text-2xl">{mod.name}</DialogTitle>
+          {repoLink ? (
+            <Button variant="outline" size="icon-sm" asChild className="shrink-0">
+              <a
+                href={repoLink.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={repoLink.label}
+                title={repoLink.label}
+              >
+                <GithubMark />
+              </a>
+            </Button>
+          ) : null}
+        </div>
         <DialogDescription>{m.dialogVersion(mod.authors, mod.version)}</DialogDescription>
-        {repoLink ? (
-          <Button variant="outline" asChild className="self-start">
-            <a href={repoLink.href} target="_blank" rel="noreferrer">
-              <GithubMark />
-              {repoLink.label}
-              <ExternalLink data-icon="inline-end" />
-            </a>
-          </Button>
-        ) : null}
       </DialogHeader>
       {parent || family.children.length > 0 ? (
         <Section title={m.dialogLineage}>
@@ -706,7 +712,7 @@ function ModDialog({
       </Section>
       {mod.downloads ? <p className="text-sm text-muted-foreground">{mod.downloads}</p> : null}
       <div className="flex flex-wrap gap-2">
-        {mod.links.filter((link) => link !== repoLink).map((link) => (
+        {mod.links.map((link) => (
           <Button key={link.href} variant="outline" asChild>
             <a href={link.href} target="_blank" rel="noreferrer">
               {link.label}
