@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Search, ExternalLink, SlidersHorizontal } from "lucide-react";
 import { Tabs } from "radix-ui";
 
@@ -63,6 +63,12 @@ function tabFromHash(hash: string): TabId {
   return TAB_IDS.find((id) => TAB_HASH[id] === hash) ?? "tree";
 }
 
+type GroupId = "mods" | "compare";
+
+function groupOf(tab: TabId): GroupId {
+  return tab === "features" || tab === "players" ? "compare" : "mods";
+}
+
 function GithubMark() {
   return (
     <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 fill-current">
@@ -120,6 +126,17 @@ export function Catalog({
       window.removeEventListener("popstate", sync);
     };
   }, []);
+
+  const lastInGroup = useRef<Record<GroupId, TabId>>({ mods: "tree", compare: "features" });
+  const group = groupOf(tab);
+
+  useEffect(() => {
+    lastInGroup.current[groupOf(tab)] = tab;
+  }, [tab]);
+
+  function selectGroup(next: GroupId) {
+    if (next !== group) selectTab(lastInGroup.current[next]);
+  }
 
   function selectTab(value: string) {
     const next = value as TabId;
@@ -274,7 +291,7 @@ export function Catalog({
     selectedStatuses.length +
     selectedSources.length +
     (versionActive ? 1 : 0);
-  const onModsTab = tab === "tree" || tab === "grid";
+  const onModsTab = group === "mods";
 
   function toggleCategory(id: CategoryId) {
     setSelectedCategories((current) =>
@@ -352,25 +369,34 @@ export function Catalog({
 
       <main className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
         <Tabs.Root value={tab} onValueChange={selectTab}>
-          <Tabs.List
+          <div
+            role="group"
             aria-label={m.tabsLabel}
-            className="mb-4 grid grid-cols-6 gap-1 rounded-2xl border bg-card p-1 shadow-sm sm:grid-cols-5"
+            className="mb-2 grid grid-cols-2 gap-1 rounded-2xl border bg-card p-1 shadow-sm"
           >
-            <TabButton value="tree" className="col-span-3">
-              {m.viewTree}
-            </TabButton>
-            <TabButton value="grid" className="col-span-3">
-              {m.viewGrid}
-            </TabButton>
-            <TabButton value="features" className="col-span-2">
-              {m.viewFeatures}
-            </TabButton>
-            <TabButton value="players" className="col-span-2">
-              {m.viewPlayers}
-            </TabButton>
-            <TabButton value="versions" className="col-span-2">
-              {m.viewVersions}
-            </TabButton>
+            <GroupButton pressed={group === "mods"} onClick={() => selectGroup("mods")}>
+              {m.groupMods}
+            </GroupButton>
+            <GroupButton pressed={group === "compare"} onClick={() => selectGroup("compare")}>
+              {m.groupCompare}
+            </GroupButton>
+          </div>
+          <Tabs.List
+            aria-label={group === "mods" ? m.groupMods : m.groupCompare}
+            className="mb-4 flex flex-wrap justify-center gap-2"
+          >
+            {group === "mods" ? (
+              <>
+                <TabButton value="tree">{m.viewTree}</TabButton>
+                <TabButton value="grid">{m.viewGrid}</TabButton>
+                <TabButton value="versions">{m.viewVersions}</TabButton>
+              </>
+            ) : (
+              <>
+                <TabButton value="features">{m.viewFeatures}</TabButton>
+                <TabButton value="players">{m.viewPlayers}</TabButton>
+              </>
+            )}
           </Tabs.List>
 
           {!onModsTab ? (
@@ -569,6 +595,24 @@ export function Catalog({
             )}
           </TabPanel>
 
+          <TabPanel value="features">
+            <FeatureTable onOpen={setOpenId} matchIds={matchIds} filtersActive={filtersActive} />
+          </TabPanel>
+          <TabPanel value="players">
+            <PlayersTable onOpen={setOpenId} matchIds={matchIds} filtersActive={filtersActive} />
+          </TabPanel>
+          <TabPanel value="versions">
+            <div className="mt-6">
+              <GameVersionTable
+                onOpen={setOpenId}
+                live={liveVersions}
+                rows={liveVersionRows}
+                matchIds={matchIds}
+                filtersActive={filtersActive}
+              />
+            </div>
+          </TabPanel>
+
           {onModsTab ? (
             <>
               {filtersActive && visible.length > 0 ? (
@@ -614,22 +658,6 @@ export function Catalog({
               </section>
             </>
           ) : null}
-
-          <TabPanel value="features">
-            <FeatureTable onOpen={setOpenId} matchIds={matchIds} filtersActive={filtersActive} />
-          </TabPanel>
-          <TabPanel value="players">
-            <PlayersTable onOpen={setOpenId} matchIds={matchIds} filtersActive={filtersActive} />
-          </TabPanel>
-          <TabPanel value="versions">
-            <GameVersionTable
-              onOpen={setOpenId}
-              live={liveVersions}
-              rows={liveVersionRows}
-              matchIds={matchIds}
-              filtersActive={filtersActive}
-            />
-          </TabPanel>
         </Tabs.Root>
 
         <footer className="mt-10 text-sm leading-relaxed text-muted-foreground">
@@ -652,19 +680,32 @@ export function Catalog({
   );
 }
 
-function TabButton({
-  value,
-  className,
+function GroupButton({
+  pressed,
+  onClick,
   children,
 }: {
-  value: TabId;
-  className: string;
+  pressed: boolean;
+  onClick: () => void;
   children: ReactNode;
 }) {
   return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      onClick={onClick}
+      className="cursor-pointer rounded-xl px-3 py-2 font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+    >
+      {children}
+    </button>
+  );
+}
+
+function TabButton({ value, children }: { value: TabId; children: ReactNode }) {
+  return (
     <Tabs.Trigger
       value={value}
-      className={`cursor-pointer rounded-xl px-1 py-2 text-sm leading-tight font-medium text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none data-[state=active]:bg-primary data-[state=active]:text-primary-foreground sm:col-span-1 md:text-base ${className}`}
+      className="cursor-pointer rounded-lg border bg-card px-3 py-1.5 text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none data-[state=active]:border-primary data-[state=active]:bg-primary/15 data-[state=active]:text-primary"
     >
       {children}
     </Tabs.Trigger>
