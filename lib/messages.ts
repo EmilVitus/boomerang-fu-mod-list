@@ -31,6 +31,8 @@ export type Messages = {
   dialogSource: string;
   selectOthersHint: string;
   tabsLabel: string;
+  groupMods: string;
+  groupCompare: string;
   filters: string;
   filterSort: string;
   viewTree: string;
@@ -129,6 +131,8 @@ export const ui: Record<Locale, Messages> = {
     dialogSource: "Kildekode",
     selectOthersHint: "Højreklik for at vælge alle andre",
     tabsLabel: "Sidens dele",
+    groupMods: "Mods",
+    groupCompare: "Sammenlign",
     filters: "Filtre",
     filterSort: "Sortering",
     viewTree: "Stamtræ",
@@ -251,6 +255,8 @@ export const ui: Record<Locale, Messages> = {
     dialogSource: "Source code",
     selectOthersHint: "Right-click to select all others",
     tabsLabel: "Page sections",
+    groupMods: "Mods",
+    groupCompare: "Compare",
     filters: "Filters",
     filterSort: "Sort",
     viewTree: "Family tree",
