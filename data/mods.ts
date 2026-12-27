@@ -1341,7 +1341,7 @@ export const mods: ModEntry[] = [
     id: "halloween",
     name: same("Halloween Hide & Seek"),
     authors: same("IcecreamlolFu"),
-    version: c("Ikke angivet i filen", "Not stated in the file"),
+    version: c("Ukendt version", "Unknown version"),
     released: "2026-11-25",
     releasedLabel: c("25. november 2026", "25 November 2026"),
     updated: "2026-12-13",
@@ -1775,6 +1775,13 @@ export const omitted = [
     body: c(
       "IcecreamlolFu/Boomerang-Fu-Gun-mod fra 16. december 2026 er tomt. Repoet har ingen filer, ingen readme og ingen release, så det er ikke taget med.",
       "IcecreamlolFu/Boomerang-Fu-Gun-mod from 16 December 2026 is empty. The repo has no files, no readme, and no release, so it is not included.",
+    ),
+  },
+  {
+    title: same("First Person Perspective"),
+    body: c(
+      "IcecreamlolFu/Boomerang-Fu-First-Person-Perspective har to dll-filer, men ingen readme og ingen release. Den kommer med på listen, når der er en readme.",
+      "IcecreamlolFu/Boomerang-Fu-First-Person-Perspective has two dll files, but no readme and no release. It will be added to the list once there is a readme.",
     ),
   },
   {

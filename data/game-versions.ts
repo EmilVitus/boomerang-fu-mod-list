@@ -300,7 +300,7 @@ export const versionRows: VersionRow[] = [
     repo: "IcecreamlolFu/Boomerang-Fu-Halloween-mod",
     updatedAt: "2026-12-13T03:59:11Z",
     name: same("Halloween Hide & Seek"),
-    detail: c("Ikke angivet i filen", "Not stated in the file"),
+    detail: c("Ukendt version", "Unknown version"),
     confirmed: unknown,
     atCommit: same("1.4.2"),
     atCommitWhen: c("13. december 2026", "13 December 2026"),
