@@ -1,6 +1,6 @@
 import { c, type Copy } from "@/lib/copy";
 
-export const CHECKED_LABEL = c("18. december 2026", "18 December 2026");
+export const CHECKED_LABEL = c("27. december 2026", "27 December 2026");
 
 export const BEPINEX_RELEASE = c(
   "5.4.23.6, udgivet 24. oktober 2026",
@@ -66,6 +66,8 @@ export const lineage: LineageEntry[] = [
   { id: "online-1", basedOn: null, relation: null },
   { id: "online-2", basedOn: "online-1", relation: c("Næste prototype", "Next prototype") },
   { id: "online-github", basedOn: null, relation: null },
+  { id: "online-zd", basedOn: null, relation: null },
+  { id: "online-coop", basedOn: null, relation: null },
   { id: "eight", basedOn: null, relation: null },
   { id: "hats", basedOn: null, relation: null },
   { id: "speedrun", basedOn: null, relation: null },
@@ -77,6 +79,8 @@ export const lineage: LineageEntry[] = [
   { id: "arabic", basedOn: null, relation: null },
   { id: "halloween", basedOn: null, relation: null },
   { id: "alldisguises", basedOn: null, relation: null },
+  { id: "smile", basedOn: null, relation: null },
+  { id: "boomerogue", basedOn: "smile", relation: c("Lavet med Smile", "Made with Smile") },
 ];
 
 export type LineageView = {
@@ -185,8 +189,12 @@ export const mods: ModEntry[] = [
     ],
     install: [
       c(
-        "Den nyeste udgivelse har ingen zip. Hent BoomerangFoo.dll fra releasen.",
-        "The newest release has no zip. Download BoomerangFoo.dll from the release.",
+        "Nemmest på Windows: luk spillet, hent bfoo-windows-install-latest.bat fra den nyeste udgivelse og dobbeltklik på den. Den lægger BepInEx ind, hvis det mangler, installerer den nyeste BoomerangFoo.dll og sletter andre kopier af den. Advarer Windows, så vælg Flere oplysninger og Kør alligevel.",
+        "Easiest on Windows: close the game, download bfoo-windows-install-latest.bat from the newest release, and double-click it. It adds BepInEx if it is missing, installs the newest BoomerangFoo.dll, and removes other copies of it. If Windows warns you, choose More info, then Run anyway.",
+      ),
+      c(
+        "Vil du installere manuelt, så hent BoomerangFoo.dll fra releasen. Udgivelsen har ingen zip.",
+        "To install by hand, download BoomerangFoo.dll from the release. The release has no zip.",
       ),
       c(
         "Har du allerede Chaos Mod, så erstat BepInEx\\plugins\\BoomerangFoo\\BoomerangFoo.dll med den nye fil. Newtonsoft.Json.dll kan slettes. Udgivelsen siger, at mappen også er valgfri.",
@@ -202,14 +210,18 @@ export const mods: ModEntry[] = [
       ),
     ],
     conflicts: c(
-      "Den nyeste udgivelse er kun dll-filen. Kun én BoomerangFoo.dll kan ligge i plugin-mappen. Den kan ikke køre samtidig med stack-forken, Remix, Slaughter House eller 8 Player Mod, fordi de retter de samme metoder.",
-      "The newest release is only the dll. Only one BoomerangFoo.dll can sit in the plugin folder. It cannot run at the same time as the stack fork, Remix, Slaughter House, or 8 Player Mod, because they patch the same methods.",
+      "Kun én BoomerangFoo.dll kan ligge i plugin-mappen. Den kan ikke køre samtidig med stack-forken, Remix, Slaughter House eller 8 Player Mod, fordi de retter de samme metoder.",
+      "Only one BoomerangFoo.dll can sit in the plugin folder. It cannot run at the same time as the stack fork, Remix, Slaughter House, or 8 Player Mod, because they patch the same methods.",
     ),
     links: [
       { label: same("GitHub"), href: "https://github.com/Jeffjewett27/BoomerangFoo" },
       {
         label: same("Download BoomerangFoo.dll"),
         href: "https://github.com/Jeffjewett27/BoomerangFoo/releases/download/v0.6.1/BoomerangFoo.dll",
+      },
+      {
+        label: c("Windows-installationsscript", "Windows install script"),
+        href: "https://github.com/Jeffjewett27/BoomerangFoo/releases/latest/download/bfoo-windows-install-latest.bat",
       },
       { label: same("Releases"), href: "https://github.com/Jeffjewett27/BoomerangFoo/releases" },
     ],
@@ -535,13 +547,13 @@ export const mods: ModEntry[] = [
     version: c("Kildekode", "Source"),
     released: "2026-11-13",
     releasedLabel: c("13. november 2026", "13 November 2026"),
-    updated: "2026-11-13",
-    updatedLabel: c("13. november 2026", "13 November 2026"),
+    updated: "2026-12-18",
+    updatedLabel: c("18. december 2026", "18 December 2026"),
     status: "kildekode",
     categories: ["powerups", "indstillinger", "spiltilstand", "spillere"],
     summary: c(
-      "Chaos Mod med egne powerup-regler, Russian Roulette og rettelser, så kampe med syv eller flere figurer kan starte og nå afslutningsskærmen. Sidste commit er 13. november 2026. Der er stadig ingen færdig zip.",
-      "Chaos Mod with its own powerup rules, Russian Roulette, and fixes so matches with seven or more figures can start and reach the results screen. The latest commit is 13 November 2026. There is still no finished zip.",
+      "Chaos Mod med egne powerup-regler, Russian Roulette og rettelser, så kampe med syv eller flere figurer kan starte og nå afslutningsskærmen. Der er ingen færdig zip.",
+      "Chaos Mod with its own powerup rules, Russian Roulette, and fixes so matches with seven or more figures can start and reach the results screen. There is no finished zip.",
     ),
     features: [
       c(
@@ -571,6 +583,10 @@ export const mods: ModEntry[] = [
       c(
         "Smid den nyeste powerup med Q eller d-pad ned. De øvrige gives igen, og et skjold beholder de hit, det har tilbage.",
         "Discard the newest powerup with Q or d-pad down. The others are given back, and a shield keeps the hits it has left.",
+      ),
+      c(
+        "Lås sine powerups med E eller d-pad højre. Så bliver nye liggende på banen, ingen kan skubbe en ud, og hver runde starter med det låste sæt. LOCKED vises i hjørnet.",
+        "Lock your powerups with E or d-pad right. New ones stay on the map, nothing can push one out, and each round starts with the locked set. LOCKED shows in the corner.",
       ),
       c(
         "Syv eller flere figurer: livbarer og præmiekort bliver oprettet forbi de seks, så runden kan starte og afslutningsskærmen ikke låser. Bots flyttes væk fra menneskers spawn.",
@@ -1434,6 +1450,258 @@ export const mods: ModEntry[] = [
       },
     ],
     rank: 20,
+  },
+  {
+    id: "online-zd",
+    name: same("Boomerang Fu Online (ZDStudios)"),
+    authors: same("ZDStudios"),
+    version: same("0.4.0"),
+    released: "2026-12-21",
+    releasedLabel: c("21. december 2026", "21 December 2026"),
+    updated: "2026-12-21",
+    updatedLabel: c("21. december 2026", "21 December 2026"),
+    status: "udgivet",
+    categories: ["online", "spillere"],
+    summary: c(
+      "Online-multiplayer bygget ind i spillets egne menuer under Start, Online Multiplayer. Quick Play giver en kode uden server, eller man kan køre sin egen relay-server med lobbyer. Op til 8 i alt med én spiller pr. computer.",
+      "Online multiplayer built into the game's own menus under Start, Online Multiplayer. Quick Play gives a code with no server, or you can host your own relay server with lobbies. Up to 8 in total, one player per computer.",
+    ),
+    features: [
+      c(
+        "Quick Play: værten får en kode med PIN, som vennerne indsætter. Modden henter Cloudflares program cloudflared, ca. 55 MB, første gang. Alt lukker, når værten går.",
+        "Quick Play: the host gets a code with a PIN that friends paste in. The mod downloads Cloudflare's cloudflared helper, about 55 MB, the first time. Everything closes when the host leaves.",
+      ),
+      c(
+        "Egen dedikeret server i Go eller Docker med offentlige og private lobbyer, som man joiner med en kode på fire bogstaver.",
+        "Your own dedicated server in Go or Docker with public and private lobbies, joined with a four-letter code.",
+      ),
+      c(
+        "Spillets egen figurskærm med hatte, kostumer og DLC-figurer. Værten vælger bane med forhåndsvisning og kan tilføje bots.",
+        "The game's own character screen with hats, costumes, and DLC characters. The host picks the map with a preview and can add bots.",
+      ),
+      c(
+        "Kun Death Match, alene eller i hold. Powerups er slået fra, og Golden Boomerang og Hide and Seek virker ikke endnu.",
+        "Death Match only, solo or teams. Powerups are off, and Golden Boomerang and Hide and Seek do not work yet.",
+      ),
+    ],
+    install: [
+      c(
+        "Hent zippen fra den nyeste udgivelse, pak den ud og dobbeltklik på BoomerangFuOnline-Setup.exe. Den finder spillet og har BepInEx med.",
+        "Download the zip from the newest release, extract it, and double-click BoomerangFuOnline-Setup.exe. It finds the game and includes BepInEx.",
+      ),
+      c(
+        "Start spillet og vælg Start, Online Multiplayer. Brug Quick Play eller Dedicated server.",
+        "Start the game and choose Start, Online Multiplayer. Use Quick Play or Dedicated server.",
+      ),
+      c(
+        "Kør setup igen og tryk Uninstall for at fjerne det hele.",
+        "Run the setup again and press Uninstall to remove everything.",
+      ),
+    ],
+    conflicts: c(
+      "Kør kun én online-mod ad gangen. Den lægger ikke BoomerangFoo.dll ind, og den er ikke testet sammen med Chaos-familien. Spiltrafikken er ikke krypteret.",
+      "Run only one online mod at a time. It does not install BoomerangFoo.dll, and it has not been tested with the Chaos family. Game traffic is not encrypted.",
+    ),
+    links: [
+      { label: same("GitHub"), href: "https://github.com/ZDStudios/boomerang-fu-online" },
+      {
+        label: same("Download BoomerangFuOnline-v0.4.0.zip"),
+        href: "https://github.com/ZDStudios/boomerang-fu-online/releases/download/v0.4.0/BoomerangFuOnline-v0.4.0.zip",
+      },
+    ],
+    source: "available",
+    sourceNote: c(
+      "Kildekoden ligger offentligt på GitHub, men repoet har ingen licens. Den er derfor source available, ikke open source: man kan se koden, men ikke bruge den frit.",
+      "The source is public on GitHub, but the repo has no license. It is therefore source available, not open source: you can read the code, but not reuse it freely.",
+    ),
+    rank: 21,
+  },
+  {
+    id: "online-coop",
+    name: same("BoomerangFu-coop"),
+    authors: same("Kagarinokirie1"),
+    version: same("5.2.0"),
+    released: "2026-12-21",
+    releasedLabel: c("21. december 2026", "21 December 2026"),
+    updated: "2026-12-21",
+    updatedLabel: c("21. december 2026", "21 December 2026"),
+    status: "udgivet",
+    categories: ["online", "spillere"],
+    summary: c(
+      "Online-mod med et F1-panel, hvor værten opretter rummet, sætter reglerne og styrer kampen. Op til 6 pladser med mennesker og CPU-spillere, og hver computer kan have flere lokale spillere. Panelet og readme'en er på kinesisk.",
+      "An online mod with an F1 panel where the host creates the room, sets the rules, and runs the match. Up to 6 seats for humans and CPU players, and each computer can have several local players. The panel and readme are in Chinese.",
+    ),
+    features: [
+      c(
+        "Free-for-all, hold, gemmeleg og Golden Boomerang. Værten tilføjer CPU-spillere med let, middel eller svær.",
+        "Free-for-all, teams, hide and seek, and Golden Boomerang. The host adds CPU players on easy, medium, or hard.",
+      ),
+      c(
+        "Forbindelse via lokalnet, direkte IP på UDP-port 27111, en tunnel som SakuraFrp eller Steam P2P mellem venner, også blandet.",
+        "Connect over LAN, direct IP on UDP port 27111, a tunnel such as SakuraFrp, or Steam P2P between friends, also mixed.",
+      ),
+      c(
+        "Kun baner, som alle i rummet ejer, kan spilles. DLC-hatte vises kun, hvis alle har pakken.",
+        "Only maps that everyone in the room owns can be played. DLC hats show only when everyone has the pack.",
+      ),
+    ],
+    install: [
+      c(
+        "Første gang: hent Full-zippen fra den nyeste udgivelse og pak den ud i spilmappen. Den har BepInEx 5 med.",
+        "First time: download the Full zip from the newest release and extract it into the game folder. It includes BepInEx 5.",
+      ),
+      c(
+        "Har du allerede BepInEx 5, så hent Update-zippen og læg dens BepInEx-mappe oven i spilmappen.",
+        "If you already have BepInEx 5, download the Update zip and merge its BepInEx folder into the game folder.",
+      ),
+      c(
+        "Start spillet og tryk F1 i hovedmenuen. Alle i rummet skal bruge samme version.",
+        "Start the game and press F1 on the main menu. Everyone in the room needs the same version.",
+      ),
+    ],
+    conflicts: c(
+      "Filen hedder BoomerangFuOnline.dll og ikke BoomerangFoo.dll. Kør kun én online-mod ad gangen. UDP-indgangen tjekker ikke Steam-venner, så del ikke din IP offentligt.",
+      "The file is BoomerangFuOnline.dll, not BoomerangFoo.dll. Run only one online mod at a time. The UDP entry does not check Steam friends, so do not share your IP publicly.",
+    ),
+    links: [
+      { label: same("GitHub"), href: "https://github.com/Kagarinokirie1/BoomerangFu-coop" },
+      {
+        label: same("Download BoomerangFuOnline-5.2.0-Full.zip"),
+        href: "https://github.com/Kagarinokirie1/BoomerangFu-coop/releases/download/v5.2.0/BoomerangFuOnline-5.2.0-Full.zip",
+      },
+      {
+        label: same("Download BoomerangFuOnline-5.2.0-Update.zip"),
+        href: "https://github.com/Kagarinokirie1/BoomerangFu-coop/releases/download/v5.2.0/BoomerangFuOnline-5.2.0-Update.zip",
+      },
+    ],
+    source: "available",
+    sourceNote: c(
+      "Kildekoden ligger offentligt på GitHub, men repoet har ingen licens. Den er derfor source available, ikke open source: man kan se koden, men ikke bruge den frit.",
+      "The source is public on GitHub, but the repo has no license. It is therefore source available, not open source: you can read the code, but not reuse it freely.",
+    ),
+    rank: 22,
+  },
+  {
+    id: "smile",
+    name: same("Smile"),
+    authors: same("FreshMag"),
+    version: same("1.4.0"),
+    released: "2026-12-22",
+    releasedLabel: c("22. december 2026", "22 December 2026"),
+    updated: "2026-12-22",
+    updatedLabel: c("22. december 2026", "22 December 2026"),
+    status: "udgivet",
+    categories: ["vaerktoej"],
+    summary: c(
+      "En mod-motor, der lægger et Mods-punkt i hovedmenuen, og programmet SmileModManager, som installerer den og styrer mods i .smile-filer. Spillets originale filer ændres ikke.",
+      "A mod engine that adds a Mods item to the main menu, plus SmileModManager, which installs it and manages mods in .smile files. The game's original files are not changed.",
+    ),
+    features: [
+      c(
+        "Træk .smile-filer ind i SmileModManager, slå dem til og fra og bestem rækkefølgen. I spillet har hver mod sine egne indstillinger og taster.",
+        "Drag .smile files into SmileModManager, turn them on and off, and set the load order. In the game, each mod has its own settings and keys.",
+      ),
+      c(
+        "Medfølgende mods: Sprint, Unlock Everything og Examples til mod-udviklere.",
+        "Included mods: Sprint, Unlock Everything, and Examples for mod makers.",
+      ),
+      c(
+        "Kan opdatere sig selv fra GitHub og tjekker filerne mod deres hash. Remove Smile fjerner det hele igen.",
+        "Can update itself from GitHub and checks files against their hash. Remove Smile takes it all out again.",
+      ),
+    ],
+    install: [
+      c(
+        "Hent SmileModManager.exe fra den nyeste udgivelse, luk spillet og åbn programmet. Tryk Install Smile.",
+        "Download SmileModManager.exe from the newest release, close the game, and open the program. Press Install Smile.",
+      ),
+      c(
+        "Programmet er ikke signeret. Advarer Windows, så vælg Flere oplysninger og Kør alligevel, eller sammenlign filens hash med SHA256SUMS.txt først.",
+        "The program is not signed. If Windows warns you, choose More info, then Run anyway, or compare the file's hash with SHA256SUMS.txt first.",
+      ),
+      c(
+        "Hent de .smile-mods, du vil have, træk dem ind i vinduet og tryk Play.",
+        "Download the .smile mods you want, drag them into the window, and press Play.",
+      ),
+    ],
+    conflicts: c(
+      "Smile bruger BepInEx og lægger sine mods i mappen Mods. Readme'en nævner ikke, om den kan køre sammen med andre BepInEx-mods. Mods er programmer, så importér kun dem, du stoler på.",
+      "Smile uses BepInEx and keeps its mods in a Mods folder. The readme does not say whether it runs alongside other BepInEx mods. Mods are programs, so import only ones you trust.",
+    ),
+    links: [
+      { label: same("GitHub"), href: "https://github.com/FreshMag/Smile" },
+      {
+        label: same("Download SmileModManager.exe"),
+        href: "https://github.com/FreshMag/Smile/releases/download/v1.4.0/SmileModManager.exe",
+      },
+    ],
+    source: "open",
+    sourceNote: c(
+      "Kildekoden ligger på GitHub under Apache 2.0-licens.",
+      "The source is on GitHub under the Apache 2.0 license.",
+    ),
+    rank: 23,
+  },
+  {
+    id: "boomerogue",
+    name: same("Boomerogue"),
+    authors: same("FreshMag"),
+    version: same("2.1.1"),
+    released: "2026-12-20",
+    releasedLabel: c("20. december 2026", "20 December 2026"),
+    updated: "2026-12-20",
+    updatedLabel: c("20. december 2026", "20 December 2026"),
+    status: "udgivet",
+    categories: ["spiltilstand"],
+    summary: c(
+      "En samarbejds-roguelike for 1 til 4 spillere, lavet til Smile. Skimmel har taget køkkenet, og man kæmper sig gennem rum efter rum med monstre, vælger vejen videre og køber hos købmanden.",
+      "A co-op roguelike for 1 to 4 players, made for Smile. Mold has taken over the kitchen, and you fight through room after room of monsters, choose where to go next, and shop with the Merchant.",
+    ),
+    features: [
+      c(
+        "Hub med opgraderinger, rum med monstre, fælder og kister, og en Mold King før hver anden købmand.",
+        "A hub with upgrades, rooms with monsters, loot, and chests, and a Mold King before every second Merchant.",
+      ),
+      c(
+        "Syv besværgelser i fem niveauer, to ad gangen, og talenter fra Mold King.",
+        "Seven spells with five levels, two at a time, and talents from the Mold King.",
+      ),
+      c(
+        "Tre gemte spil med fremgang pr. figur, tre sværhedsgrader og engelsk eller italiensk tekst. Bots er ikke med.",
+        "Three saves with progress per character, three difficulties, and English or Italian text. Bots stay out.",
+      ),
+    ],
+    install: [
+      c(
+        "Kræver Boomerang Fu 1.4.2 på Windows og Smile 1.3.0 eller nyere. Se Smile på listen.",
+        "Requires Boomerang Fu 1.4.2 on Windows and Smile 1.3.0 or later. See Smile in the list.",
+      ),
+      c(
+        "Hent .smile-filen fra den nyeste udgivelse, træk den ind i SmileModManager og slå modden til.",
+        "Download the .smile file from the newest release, drag it into SmileModManager, and turn the mod on.",
+      ),
+      c(
+        "Vælg Boomerogue i hovedmenuen.",
+        "Choose Boomerogue in the main menu.",
+      ),
+    ],
+    conflicts: c(
+      "Når Boomerogue er slået til, kaster RB og LB besværgelser i stedet for at dashe. Den kræver Smile.",
+      "While Boomerogue is on, RB and LB cast spells instead of dashing. It requires Smile.",
+    ),
+    links: [
+      { label: same("GitHub"), href: "https://github.com/FreshMag/Boomerogue" },
+      {
+        label: same("Download Boomerogue-2.1.1.smile"),
+        href: "https://github.com/FreshMag/Boomerogue/releases/download/v2.1.1/Boomerogue-2.1.1.smile",
+      },
+    ],
+    source: "open",
+    sourceNote: c(
+      "Kildekoden ligger på GitHub under Apache 2.0-licens.",
+      "The source is on GitHub under the Apache 2.0 license.",
+    ),
+    rank: 24,
   },
   {
     id: "original",

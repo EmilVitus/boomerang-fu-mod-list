@@ -15,6 +15,8 @@ export type VersionRow = {
   updatedAt: string;
   /** When one release ships several files, keep the asset whose name contains this. */
   assetIncludes?: string;
+  /** Install file type when the release has neither zip nor dll. */
+  assetExtension?: string;
 };
 
 const same = (text: string) => c(text, text);
@@ -114,12 +116,12 @@ export const versionRows: VersionRow[] = [
   {
     id: "remix",
     repo: "alialyami90/BoomerangFooRemix",
-    updatedAt: "2026-11-13T12:00:00Z",
+    updatedAt: "2026-12-18T22:53:30Z",
     name: same("Remix"),
-    detail: c("13. november 2026", "13 November 2026"),
+    detail: c("18. december 2026", "18 December 2026"),
     confirmed: unknown,
-    atCommit: same("1.4.0"),
-    atCommitWhen: c("13. november 2026", "13 November 2026"),
+    atCommit: same("1.4.2"),
+    atCommitWhen: c("18. december 2026", "18 December 2026"),
     note: c(
       "Samme grundlag som Chaos Mod. Ikke prøvet som færdig pakke.",
       "The same basis as Chaos Mod. Not tried as a finished package.",
@@ -323,5 +325,68 @@ export const versionRows: VersionRow[] = [
       "The readme names no game version.",
     ),
     known: false,
+  },
+  {
+    id: "online-zd",
+    repo: "ZDStudios/boomerang-fu-online",
+    updatedAt: "2026-12-21T07:23:48Z",
+    name: same("Boomerang Fu Online (ZDStudios)"),
+    detail: same("0.4.0"),
+    confirmed: unknown,
+    atCommit: same("1.4.2"),
+    atCommitWhen: c("21. december 2026", "21 December 2026"),
+    note: c(
+      "Readme’en nævner ingen spilversion.",
+      "The readme names no game version.",
+    ),
+    known: false,
+  },
+  {
+    id: "online-coop",
+    repo: "Kagarinokirie1/BoomerangFu-coop",
+    updatedAt: "2026-12-21T05:18:52Z",
+    name: same("BoomerangFu-coop"),
+    detail: same("5.2.0"),
+    confirmed: unknown,
+    atCommit: same("1.4.2"),
+    atCommitWhen: c("21. december 2026", "21 December 2026"),
+    note: c(
+      "Readme’en nævner ingen spilversion.",
+      "The readme names no game version.",
+    ),
+    known: false,
+  },
+  {
+    id: "smile",
+    repo: "FreshMag/Smile",
+    assetIncludes: "SmileModManager",
+    assetExtension: ".exe",
+    updatedAt: "2026-12-22T13:12:56Z",
+    name: same("Smile"),
+    detail: same("1.4.0"),
+    confirmed: same("1.4.2"),
+    atCommit: same("1.4.2"),
+    atCommitWhen: c("22. december 2026", "22 December 2026"),
+    note: c(
+      "Readme’en siger, at Smile er lavet til Steam-udgaven 1.4.2.",
+      "The readme says Smile is made for Steam version 1.4.2.",
+    ),
+    known: true,
+  },
+  {
+    id: "boomerogue",
+    repo: "FreshMag/Boomerogue",
+    assetExtension: ".smile",
+    updatedAt: "2026-12-20T15:04:18Z",
+    name: same("Boomerogue"),
+    detail: same("2.1.1"),
+    confirmed: same("1.4.2"),
+    atCommit: same("1.4.2"),
+    atCommitWhen: c("20. december 2026", "20 December 2026"),
+    note: c(
+      "Readme’en kræver Boomerang Fu 1.4.2.",
+      "The readme requires Boomerang Fu 1.4.2.",
+    ),
+    known: true,
   },
 ];

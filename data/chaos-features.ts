@@ -83,6 +83,7 @@ export const chaosFeatureGroups: FeatureGroup[] = [
       row(same("Max Books"), ["nej", "nej", "ja", "nej", "nej"]),
       row(c("Powerups i hjørnerne", "Powerups in the corners"), ["nej", "nej", "nej", "ja", "nej"]),
       row(c("Kampstatistik", "Match stats"), ["nej", "nej", "nej", "ja", "nej"]),
+      row(c("Lås sine powerups", "Lock your powerups"), ["nej", "nej", "nej", "ja", "nej"]),
     ],
   },
   {

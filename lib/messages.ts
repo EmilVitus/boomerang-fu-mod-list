@@ -97,7 +97,7 @@ export const ui: Record<Locale, Messages> = {
   da: {
     metaTitle: "Boomerang Fu-mods til Windows",
     metaDescription:
-      "Katalog over offentlige Boomerang Fu-mods til Windows: Chaos Mod, stack-fork, otte spillere, Players8, online-spil, Team Mint, en speedrun-timer, Mod Manager, en arabisk oversættelse og hatte.",
+      "Katalog over offentlige Boomerang Fu-mods til Windows: Chaos Mod, stack-fork, otte spillere, Players8, online-spil, Team Mint, en speedrun-timer, Mod Manager, en arabisk oversættelse, mod-motoren Smile og hatte.",
     language: "Sprog",
     github: "Kataloget på GitHub",
     languageGroup: "Vælg sprog",
@@ -109,7 +109,7 @@ export const ui: Record<Locale, Messages> = {
     checked: (date) => `Sidst manuelt opdateret ${date}`,
     title: "Alle offentlige Boomerang Fu-mods til Windows",
     intro:
-      "Tyve mods og forks, som kan hentes eller læses uden at være med i en lukket gruppe. Stamtræet viser, hvilken der er bygget oven på hvilken. En tabel viser, hvilken spilversion hver mod er bekræftet på.",
+      "Fireogtyve mods og forks, som kan hentes eller læses uden at være med i en lukket gruppe. Stamtræet viser, hvilken der er bygget oven på hvilken. En tabel viser, hvilken spilversion hver mod er bekræftet på.",
     statMods: "Mods i listen",
     statZip: "Med en zip",
     statSource: "Kun kilde eller Discord",
@@ -140,7 +140,7 @@ export const ui: Record<Locale, Messages> = {
       `${shown} af ${total} ${inTree ? "i træet" : "vist"}`,
     emptyTitle: "Ingen mods matcher",
     emptyBody:
-      "Søgningen og filtrene rammer ingen af de tyve poster. Ryd dem, og hele listen kommer tilbage.",
+      "Søgningen og filtrene rammer ingen af de fireogtyve poster. Ryd dem, og hele listen kommer tilbage.",
     reset: "Nulstil filtre",
     readDetails: "Læs detaljer",
     sourceLink: "Kilde",
@@ -148,7 +148,7 @@ export const ui: Record<Locale, Messages> = {
     installFolderBefore: "Ejer du spillet på Steam, ligger det som regel i",
     installFolderAfter: ", ved siden af",
     installBepinexBefore:
-      "Stack-forken, Boomerang Fu Online og Players8 har BepInEx med i zippen. Chaos Mod er kun en dll, så BepInEx skal være der i forvejen. 8 Player Mod, online-prototyperne, Team Mint, Speedrun Timer, Mod Manager, HideSeekPlus, AllDisguises, den arabiske oversættelse og Halloween Hide & Seek kræver, at du installerer BepInEx 5 x64 selv og starter spillet én gang, før plugin-filen lægges i",
+      "Stack-forken, de tre færdige online-mods og Players8 har BepInEx med i pakken, og SmileModManager lægger det ind for Smile. Chaos Mods Windows-script henter BepInEx, hvis det mangler; henter du kun dll-filen, skal det være der i forvejen. 8 Player Mod, online-prototyperne, Team Mint, Speedrun Timer, Mod Manager, HideSeekPlus, AllDisguises, den arabiske oversættelse og Halloween Hide & Seek kræver, at du installerer BepInEx 5 x64 selv og starter spillet én gang, før plugin-filen lægges i",
     installBepinexMiddle: ". Seneste stabile udgave i 5.x-linjen er BepInEx",
     installBepinexAfter: (release) => release + ".",
     installOneDll:
@@ -157,7 +157,7 @@ export const ui: Record<Locale, Messages> = {
       "Efter 1.4.1 skal du regne med, at menuen kan crashe eller at modden slet ikke loader. Fjern dll’en for at komme tilbage til det rene spil.",
     omittedTitle: "Ikke med i listen",
     footer: (date) =>
-      `Kilder: GitHub-repos og releases for Jeffjewett27/BoomerangFoo, huseinnabil1997/BoomerangFoo-ChaosMod, Shyngyskhan-333/boomerang-fu-8-player-mod, alialyami90/BoomerangFooRemix, william-spongberg/BoomerangFooMod, exp111/BoomerangFuStuff, fraustiz/boomerang-fu-online, Vulcan5757/B-Fu-Speedrunning-Mod, Vulcan5757/B-Fu-Mod-Manager, Nordic-maker/Boomerang-Fu-Team-Mint, Nordic-maker/Boomerang-Fu-Always-Storm, blbl25522-design/BoomerangFu-Mods og blbl25522-design/BoomerangFu-Arabic, plus opslag i r/BoomerangFu. Download-tal er GitHubs tæller på den nævnte fil, læst ${date}. Modsene er uofficielle og har ingen tilknytning til Cranky Watermelon.`,
+      `Kilder: GitHub-repos og releases for Jeffjewett27/BoomerangFoo, huseinnabil1997/BoomerangFoo-ChaosMod, Shyngyskhan-333/boomerang-fu-8-player-mod, alialyami90/BoomerangFooRemix, william-spongberg/BoomerangFooMod, exp111/BoomerangFuStuff, fraustiz/boomerang-fu-online, Vulcan5757/B-Fu-Speedrunning-Mod, Vulcan5757/B-Fu-Mod-Manager, Nordic-maker/Boomerang-Fu-Team-Mint, Nordic-maker/Boomerang-Fu-Always-Storm, blbl25522-design/BoomerangFu-Mods, IcecreamlolFu/Boomerang-Fu-Halloween-mod, acaburaz/boomerang-mods, ZDStudios/boomerang-fu-online, Kagarinokirie1/BoomerangFu-coop, FreshMag/Smile og FreshMag/Boomerogue, plus opslag i r/BoomerangFu. Download-tal er GitHubs tæller på den nævnte fil, læst ${date}. Modsene er uofficielle og har ingen tilknytning til Cranky Watermelon.`,
     dialogVersion: (authors, version) => `${authors}. Version ${version}.`,
     dialogLineage: "Stamtræ",
     dialogBuiltOn: "Bygget oven på",
@@ -177,7 +177,7 @@ export const ui: Record<Locale, Messages> = {
     featureColumn: "Funktion",
     playersTitle: "Ekstra spillere",
     playersIntro:
-      "Spillet har seks lokale mennesker. Farvede celler er det, modden lægger oveni. Chaos Mod 0.6.0 giver op til 16 spillere, mennesker og bots, med egen controller til hvert menneske. Remix fylder de ekstra pladser med bots. 8 Player Mod og Players8 lægger to menneskepladser til og lader bot-loftet være. Stack-forken har begge dele i koden: otte controllere blev commit’et 9. september 2026, efter 0.5.6-zippen, som allerede nævner en lobby til 12. Fysiske controllere 7 og 8 er ikke testet i 8 Player Mod. Bot-kampe er. Boomerang Fu Online er én spiller pr. computer og højst fire over nettet. Prototypen fra juli lægger flere lokale spillere på samme maskine, men oplyser ikke antallet.",
+      "Spillet har seks lokale mennesker. Farvede celler er det, modden lægger oveni. Chaos Mod giver op til 16 spillere, mennesker og bots, med egen controller til hvert menneske. Remix fylder de ekstra pladser med bots. 8 Player Mod og Players8 lægger to menneskepladser til og lader bot-loftet være. Stack-forken har begge dele i koden: otte controllere blev commit’et 9. september 2026, efter 0.5.6-zippen, som allerede nævner en lobby til 12. Fysiske controllere 7 og 8 er ikke testet i 8 Player Mod. Bot-kampe er. Boomerang Fu Online er én spiller pr. computer og højst fire over nettet. ZDStudios' online-mod er også én pr. computer med op til otte, og BoomerangFu-coop har seks pladser med flere spillere pr. computer. Prototypen fra juli lægger flere lokale spillere på samme maskine, men oplyser ikke antallet.",
     playersCaption:
       "Hvor mange lokale mennesker, bots og netværksspillere hver mod lægger til.",
     playerHeaders: ["Mod", "Mennesker ved skærmen", "Bots", "Samlet loft", "Over nettet"],
@@ -208,15 +208,15 @@ export const ui: Record<Locale, Messages> = {
       "Discord-modden blev til Jeff Jewetts BepInEx-udgave, og fire projekter er forket derfra. De lægger alle BoomerangFoo.dll ind, så de erstatter hinanden. Kortet for Chaos Mod viser udgivelse 0.6.1. Slaughter House er forket fra 0.4.1, før de senere tilføjelser.",
     onlineFamily: "Online",
     onlineFamilySummary:
-      "Samme forfatter lagde først et proof of concept op og byggede derefter den anden prototype oven på det. Boomerang Fu Online er et andet projekt, med egen kode og en zip fra 7. november 2026.",
+      "Samme forfatter lagde først et proof of concept op og byggede derefter den anden prototype oven på det. Boomerang Fu Online, ZDStudios' online-mod og BoomerangFu-coop er tre andre projekter med hver sin kode.",
     soloFamily: "Egen kodebase",
     soloFamilySummary:
-      "8 Player Mod, Team Mint, Speedrun Timer, Mod Manager, Always Storm, Halloween Hide & Seek og Hat Loader har hver deres repo. Players8, HideSeekPlus, AllDisguises og den arabiske oversættelse ligger i samme repo, og Speedrun Timer og Mod Manager er to plugins af samme forfatter. Ingen af dem bygger på Chaos-familien eller erstatter BoomerangFoo.dll.",
+      "8 Player Mod, Team Mint, Speedrun Timer, Mod Manager, Always Storm, Halloween Hide & Seek, Smile og Hat Loader har hver deres repo. Boomerogue er lavet til Smile. Players8, HideSeekPlus, AllDisguises og den arabiske oversættelse ligger i samme repo, og Speedrun Timer og Mod Manager er to plugins af samme forfatter. Ingen af dem bygger på Chaos-familien eller erstatter BoomerangFoo.dll.",
   },
   en: {
     metaTitle: "Boomerang Fu mods for Windows",
     metaDescription:
-      "A catalog of public Boomerang Fu mods for Windows: Chaos Mod, the stack fork, eight players, Players8, online play, Team Mint, a speedrun timer, Mod Manager, an Arabic translation, a Halloween hide and seek mode, and hats.",
+      "A catalog of public Boomerang Fu mods for Windows: Chaos Mod, the stack fork, eight players, Players8, online play, Team Mint, a speedrun timer, Mod Manager, an Arabic translation, a Halloween hide and seek mode, the Smile mod engine, and hats.",
     language: "Language",
     github: "Catalog on GitHub",
     languageGroup: "Choose language",
@@ -228,7 +228,7 @@ export const ui: Record<Locale, Messages> = {
     checked: (date) => `Last manually updated ${date}`,
     title: "Every public Boomerang Fu mod for Windows",
     intro:
-      "Twenty mods and forks you can download or read without joining a closed group. The family tree shows which one is built on which. A table lists the game version each mod is confirmed on.",
+      "Twenty-four mods and forks you can download or read without joining a closed group. The family tree shows which one is built on which. A table lists the game version each mod is confirmed on.",
     statMods: "Mods in the list",
     statZip: "With a zip",
     statSource: "Source or Discord only",
@@ -259,7 +259,7 @@ export const ui: Record<Locale, Messages> = {
       `${shown} of ${total} ${inTree ? "in the tree" : "shown"}`,
     emptyTitle: "No mods match",
     emptyBody:
-      "The search and filters miss all twenty entries. Clear them and the full list comes back.",
+      "The search and filters miss all twenty-four entries. Clear them and the full list comes back.",
     reset: "Reset filters",
     readDetails: "Read details",
     sourceLink: "Source",
@@ -267,7 +267,7 @@ export const ui: Record<Locale, Messages> = {
     installFolderBefore: "If you own the game on Steam, it is usually in",
     installFolderAfter: ", next to",
     installBepinexBefore:
-      "The stack fork, Boomerang Fu Online, and Players8 include BepInEx in the zip. Chaos Mod is only a dll, so BepInEx has to be there already. 8 Player Mod, the online prototypes, Team Mint, Speedrun Timer, Mod Manager, HideSeekPlus, AllDisguises, the Arabic translation, and Halloween Hide & Seek need you to install BepInEx 5 x64 yourself and start the game once before the plugin file goes in",
+      "The stack fork, the three finished online mods, and Players8 include BepInEx in the download, and SmileModManager adds it for Smile. Chaos Mod's Windows script fetches BepInEx if it is missing; if you download only the dll, it has to be there already. 8 Player Mod, the online prototypes, Team Mint, Speedrun Timer, Mod Manager, HideSeekPlus, AllDisguises, the Arabic translation, and Halloween Hide & Seek need you to install BepInEx 5 x64 yourself and start the game once before the plugin file goes in",
     installBepinexMiddle: ". The latest stable release on the 5.x line is BepInEx",
     installBepinexAfter: (release) => release + ".",
     installOneDll:
@@ -276,7 +276,7 @@ export const ui: Record<Locale, Messages> = {
       "After 1.4.1, expect the menu to crash or the mod not to load at all. Remove the dll to get back to the unmodified game.",
     omittedTitle: "Left out of the list",
     footer: (date) =>
-      `Sources: GitHub repos and releases for Jeffjewett27/BoomerangFoo, huseinnabil1997/BoomerangFoo-ChaosMod, Shyngyskhan-333/boomerang-fu-8-player-mod, alialyami90/BoomerangFooRemix, william-spongberg/BoomerangFooMod, exp111/BoomerangFuStuff, fraustiz/boomerang-fu-online, Vulcan5757/B-Fu-Speedrunning-Mod, Vulcan5757/B-Fu-Mod-Manager, Nordic-maker/Boomerang-Fu-Team-Mint, Nordic-maker/Boomerang-Fu-Always-Storm, blbl25522-design/BoomerangFu-Mods, and blbl25522-design/BoomerangFu-Arabic, plus posts on r/BoomerangFu. Download counts are GitHub's counter for the named file, read on ${date}. The mods are unofficial and are not affiliated with Cranky Watermelon.`,
+      `Sources: GitHub repos and releases for Jeffjewett27/BoomerangFoo, huseinnabil1997/BoomerangFoo-ChaosMod, Shyngyskhan-333/boomerang-fu-8-player-mod, alialyami90/BoomerangFooRemix, william-spongberg/BoomerangFooMod, exp111/BoomerangFuStuff, fraustiz/boomerang-fu-online, Vulcan5757/B-Fu-Speedrunning-Mod, Vulcan5757/B-Fu-Mod-Manager, Nordic-maker/Boomerang-Fu-Team-Mint, Nordic-maker/Boomerang-Fu-Always-Storm, blbl25522-design/BoomerangFu-Mods, IcecreamlolFu/Boomerang-Fu-Halloween-mod, acaburaz/boomerang-mods, ZDStudios/boomerang-fu-online, Kagarinokirie1/BoomerangFu-coop, FreshMag/Smile, and FreshMag/Boomerogue, plus posts on r/BoomerangFu. Download counts are GitHub's counter for the named file, read on ${date}. The mods are unofficial and are not affiliated with Cranky Watermelon.`,
     dialogVersion: (authors, version) => `${authors}. Version ${version}.`,
     dialogLineage: "Family tree",
     dialogBuiltOn: "Built on top of",
@@ -296,7 +296,7 @@ export const ui: Record<Locale, Messages> = {
     featureColumn: "Feature",
     playersTitle: "Extra players",
     playersIntro:
-      "The game has six local humans. Coloured cells are what the mod adds. Chaos Mod 0.6.0 allows up to 16 players, humans and bots, with a controller of their own for each human. Remix fills the extra slots with bots. 8 Player Mod and Players8 add two human slots and leave the bot cap alone. The stack fork has both in the code: eight controllers were committed on 9 September 2026, after the 0.5.6 zip, which already mentions a lobby for 12. Physical controllers 7 and 8 are not tested in 8 Player Mod. Bot matches are. Boomerang Fu Online is one player per computer and four at most over the network. The July prototype adds several local players on the same machine, but does not state how many.",
+      "The game has six local humans. Coloured cells are what the mod adds. Chaos Mod allows up to 16 players, humans and bots, with a controller of their own for each human. Remix fills the extra slots with bots. 8 Player Mod and Players8 add two human slots and leave the bot cap alone. The stack fork has both in the code: eight controllers were committed on 9 September 2026, after the 0.5.6 zip, which already mentions a lobby for 12. Physical controllers 7 and 8 are not tested in 8 Player Mod. Bot matches are. Boomerang Fu Online is one player per computer and four at most over the network. ZDStudios' online mod is also one per computer with up to eight, and BoomerangFu-coop has six seats with several players per computer. The July prototype adds several local players on the same machine, but does not state how many.",
     playersCaption: "How many local humans, bots, and online players each mod adds.",
     playerHeaders: ["Mod", "Humans at the screen", "Bots", "Combined cap", "Over the network"],
     versionsTitle: "Confirmed game version",
@@ -325,9 +325,9 @@ export const ui: Record<Locale, Messages> = {
       "The Discord mod became Jeff Jewett's BepInEx edition, and four projects are forked from that. They all install BoomerangFoo.dll, so they replace each other. The Chaos Mod card shows release 0.6.1. Slaughter House is forked from 0.4.1, before the later additions.",
     onlineFamily: "Online",
     onlineFamilySummary:
-      "The same author posted a proof of concept first, then built the second prototype on top of it. Boomerang Fu Online is a separate project, with its own code and a zip from 7 November 2026.",
+      "The same author posted a proof of concept first, then built the second prototype on top of it. Boomerang Fu Online, ZDStudios' online mod, and BoomerangFu-coop are three other projects, each with its own code.",
     soloFamily: "Own codebase",
     soloFamilySummary:
-      "8 Player Mod, Team Mint, Speedrun Timer, Mod Manager, Always Storm, Halloween Hide & Seek, and Hat Loader each have their own repo. Players8, HideSeekPlus, AllDisguises, and the Arabic translation share a repo, and Speedrun Timer and Mod Manager are two plugins by the same author. None of them builds on the Chaos family or replaces BoomerangFoo.dll.",
+      "8 Player Mod, Team Mint, Speedrun Timer, Mod Manager, Always Storm, Halloween Hide & Seek, Smile, and Hat Loader each have their own repo. Boomerogue is made for Smile. Players8, HideSeekPlus, AllDisguises, and the Arabic translation share a repo, and Speedrun Timer and Mod Manager are two plugins by the same author. None of them builds on the Chaos family or replaces BoomerangFoo.dll.",
   },
 };

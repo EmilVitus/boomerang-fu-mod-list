@@ -1,6 +1,6 @@
 import type { ModEntry } from "@/data/mods";
 import { c, type Copy } from "@/lib/copy";
-import type { LiveAsset, LiveMod, LiveMods, LiveRelease } from "@/lib/github-mods";
+import { assetsEnding, type LiveAsset, type LiveMod, type LiveMods, type LiveRelease } from "@/lib/github-mods";
 
 const GITHUB_DOWNLOAD = /github\.com\/[^/]+\/[^/]+\/releases\/download\//;
 const VERSION_TAG = /^v?\d+(\.\d+)+$/i;
@@ -24,7 +24,7 @@ function matching(assets: LiveAsset[], includes: string | null): LiveAsset[] {
 
 /** A shared release tag (e.g. v1.2.0 for several mods) names the bundle, so the zip name of this mod wins. */
 function versionCopy(release: LiveRelease, includes: string | null): Copy | null {
-  const zip = matching(release.zips, includes)[0];
+  const zip = matching(assetsEnding(release.assets, ".zip"), includes)[0];
   const fromZip = zip?.name.match(/(\d+(?:\.\d+)+)\.zip$/i)?.[1];
   const number = fromZip ?? (VERSION_TAG.test(release.tag) ? release.tag.replace(/^v/i, "") : null);
   if (!number) return null;
@@ -33,16 +33,12 @@ function versionCopy(release: LiveRelease, includes: string | null): Copy | null
 
 /** Newest release wins. A dll on that release is the install file when it has no zip. */
 function installFiles(info: LiveMod): LiveAsset[] {
-  const latest = info.latest;
-  if (latest && latest.zips.length > 0) {
-    const zips = matching(latest.zips, info.assetIncludes);
-    if (zips.length > 0) return zips;
+  const extensions = info.assetExtension ? [info.assetExtension] : [".zip", ".dll"];
+  for (const extension of extensions) {
+    const files = info.latest ? matching(assetsEnding(info.latest.assets, extension), info.assetIncludes) : [];
+    if (files.length > 0) return files;
   }
-  if (latest && latest.dlls.length > 0) {
-    const dlls = matching(latest.dlls, info.assetIncludes);
-    if (dlls.length > 0) return dlls;
-  }
-  return info.zipRelease ? matching(info.zipRelease.zips, info.assetIncludes) : [];
+  return info.zipRelease ? matching(assetsEnding(info.zipRelease.assets, ".zip"), info.assetIncludes) : [];
 }
 
 function downloadsCopy(count: number, name: string, fetchedAt: string): Copy {
