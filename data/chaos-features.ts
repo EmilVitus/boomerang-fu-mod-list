@@ -4,7 +4,7 @@ export const chaosColumns = [
   { id: "slaughter", label: "Slaughter", detail: c("0.4.1", "0.4.1") },
   { id: "chaos", label: "Chaos", detail: c("0.6.1", "0.6.1") },
   { id: "stack", label: "Stack", detail: c("0.5.6", "0.5.6") },
-  { id: "remix", label: "Remix", detail: c("kilde", "source") },
+  { id: "remix", label: "Remix", detail: c("18. dec.", "18 Dec") },
   { id: "gravity", label: "Boomerang Mods", detail: c("13. nov.", "13 Nov") },
 ] as const;
 
