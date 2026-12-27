@@ -282,8 +282,8 @@ export const mods: ModEntry[] = [
         "Requires Boomerang Fu on Steam for Windows.",
       ),
       c(
-        "Hent BoomerangFoo-0.5.6.zip og pak den ud ved siden af Boomerang Fu.exe.",
-        "Download BoomerangFoo-0.5.6.zip and extract it next to Boomerang Fu.exe.",
+        "Hent zippen fra den nyeste udgivelse, og pak den ud ved siden af Boomerang Fu.exe.",
+        "Download the zip from the newest release and extract it next to Boomerang Fu.exe.",
       ),
       c(
         "Start spillet. Mod skal stå i versionslinjen i hovedmenuen.",
@@ -358,8 +358,8 @@ export const mods: ModEntry[] = [
         "Install BepInEx 5.4.23.x x64 in the game folder and start the game once.",
       ),
       c(
-        "Hent BoomerangFu8P-3.0.0.zip. Kør install.ps1, eller læg BepInEx\\plugins\\BoomerangFu8P.dll i spillets plugins-mappe.",
-        "Download BoomerangFu8P-3.0.0.zip. Run install.ps1, or put BepInEx\\plugins\\BoomerangFu8P.dll in the game's plugins folder.",
+        "Hent zippen fra den nyeste udgivelse. Kør install.ps1, eller læg BepInEx\\plugins\\BoomerangFu8P.dll i spillets plugins-mappe.",
+        "Download the zip from the newest release. Run install.ps1, or put BepInEx\\plugins\\BoomerangFu8P.dll in the game's plugins folder.",
       ),
       c(
         "Slå XInput fra i spillets indstillinger. XInput stopper ved fire Xbox-controllere. Uden den bruger Rewired Raw Input.",
@@ -496,14 +496,14 @@ export const mods: ModEntry[] = [
         "Free slots can be bots. Escape twice leaves the session. The game does not pause when the window loses focus.",
       ),
       c(
-        "2.4 synkroniserer bevægelige vægge, gulve og døre, og de andre kan se rikochetter, når nogen griber en boomerang, parader, afvæbninger, dash og skærmrystelser. 2.4.1 lægger hovedmenuens billede bag online-skærmen.",
-        "2.4 synchronises moving walls, floors, and doors, and the others can see ricochets, catches, parries, disarms, dashes, and screen shake. 2.4.1 puts the main menu illustration behind the online screen.",
+        "Synkroniserer bevægelige vægge, gulve og døre, og de andre kan se rikochetter, når nogen griber en boomerang, parader, afvæbninger, dash og skærmrystelser. Hovedmenuens billede ligger bag online-skærmen.",
+        "Synchronises moving walls, floors, and doors, and the others can see ricochets, catches, parries, disarms, dashes, and screen shake. The main menu illustration sits behind the online screen.",
       ),
     ],
     install: [
       c(
-        "Hent BoomerangFuOnline-v2.4.1.zip. Den indeholder BepInEx 5.4.22, modden og Spacewar-patcheren.",
-        "Download BoomerangFuOnline-v2.4.1.zip. It contains BepInEx 5.4.22, the mod, and the Spacewar patcher.",
+        "Hent zippen fra den nyeste udgivelse. Den indeholder BepInEx 5, modden og Spacewar-patcheren.",
+        "Download the zip from the newest release. It contains BepInEx 5, the mod, and the Spacewar patcher.",
       ),
       c(
         "Pak hele indholdet ud ved siden af Boomerang Fu.exe, så winhttp.dll og mappen BepInEx ligger der. Overskriv filerne, hvis en ældre udgave allerede ligger der.",
@@ -514,8 +514,8 @@ export const mods: ModEntry[] = [
         "Start the game from Steam. The online item is called EN LIGNE and sits under Jouer on the main menu.",
       ),
       c(
-        "Alle skal bruge 2.4. 2.4.1 kan spille med 2.4.0, men ikke med ældre versioner.",
-        "Everyone needs 2.4. 2.4.1 can play with 2.4.0, but not with older versions.",
+        "Alle skal bruge den nyeste udgave.",
+        "Everyone needs the newest release.",
       ),
     ],
     conflicts: c(
@@ -739,8 +739,8 @@ export const mods: ModEntry[] = [
     ],
     install: [
       c(
-        "Hent BoomerangFoo_v0.4.1.zip og pak den ud ved siden af Boomerang Fu.exe, samme måde som Chaos Mod.",
-        "Download BoomerangFoo_v0.4.1.zip and extract it next to Boomerang Fu.exe, the same way as Chaos Mod.",
+        "Hent zippen fra udgivelsen, og pak den ud ved siden af Boomerang Fu.exe, samme måde som Chaos Mod.",
+        "Download the zip from the release and extract it next to Boomerang Fu.exe, the same way as Chaos Mod.",
       ),
       c(
         "Eller læg den vedlagte BoomerangFoo.dll i BepInEx\\plugins\\BoomerangFoo, hvis BepInEx allerede er installeret.",
@@ -937,12 +937,12 @@ export const mods: ModEntry[] = [
         "Install BepInEx if it is not already in the game folder, and start the game once.",
       ),
       c(
-        "Hent Team.Mint.Public.v1.3.46.zip og pak den ud. Kopiér mappen Team Mint fra Plugins ind i BepInEx\\plugins, så stien bliver BepInEx\\plugins\\Team Mint\\.",
-        "Download Team.Mint.Public.v1.3.46.zip and extract it. Copy the Team Mint folder from Plugins into BepInEx\\plugins, so the path becomes BepInEx\\plugins\\Team Mint\\.",
+        "Hent zippen fra den nyeste udgivelse, og pak den ud. Kopiér mappen Team Mint fra Plugins ind i BepInEx\\plugins, så stien bliver BepInEx\\plugins\\Team Mint\\.",
+        "Download the zip from the newest release and extract it. Copy the Team Mint folder from Plugins into BepInEx\\plugins, so the path becomes BepInEx\\plugins\\Team Mint\\.",
       ),
       c(
-        "Mappen skal indeholde BoomerangFuThirdTeam v3.0.0 Release.dll, TeamMintBanner.png, MintTriangleFlag.png, info.json og preview.png. Fjern en ældre Team Mint- eller Third Team-dll først.",
-        "The folder must contain BoomerangFuThirdTeam v3.0.0 Release.dll, TeamMintBanner.png, MintTriangleFlag.png, info.json, and preview.png. Remove an older Team Mint or Third Team dll first.",
+        "Mappen skal indeholde BoomerangFuThirdTeam-dll’en, TeamMintBanner.png, MintTriangleFlag.png, info.json og preview.png. Fjern en ældre Team Mint- eller Third Team-dll først.",
+        "The folder must contain the BoomerangFuThirdTeam dll, TeamMintBanner.png, MintTriangleFlag.png, info.json, and preview.png. Remove an older Team Mint or Third Team dll first.",
       ),
     ],
     conflicts: c(
@@ -984,8 +984,8 @@ export const mods: ModEntry[] = [
         "Each mod has to sit in its own folder with an info.json. A preview has to use the name info.json points at.",
       ),
       c(
-        "Readme’en nævner en senere online-katalog og opdateringstjek. Det er ikke med i 1.0.0.",
-        "The readme mentions a later online catalog and update check. That is not in 1.0.0.",
+        "Readme’en nævner en senere online-katalog og opdateringstjek. Det er ikke med endnu.",
+        "The readme mentions a later online catalog and update check. That is not in it yet.",
       ),
     ],
     install: [
@@ -994,8 +994,8 @@ export const mods: ModEntry[] = [
         "Install BepInEx if it is not already in the game folder, and start the game once.",
       ),
       c(
-        "Tagget v1.0.0 har ingen zip. Hent mappen fra repoet med B-Fu Mod Manager.dll, info.json og preview.png, og læg den i BepInEx\\plugins.",
-        "The v1.0.0 tag has no zip. Download the folder from the repo with B-Fu Mod Manager.dll, info.json, and preview.png, and place it in BepInEx\\plugins.",
+        "Hent mappen fra repoet med B-Fu Mod Manager.dll, info.json og preview.png, og læg den i BepInEx\\plugins.",
+        "Download the folder from the repo with B-Fu Mod Manager.dll, info.json, and preview.png, and place it in BepInEx\\plugins.",
       ),
     ],
     conflicts: c(
@@ -1005,8 +1005,8 @@ export const mods: ModEntry[] = [
     links: [
       { label: same("GitHub"), href: "https://github.com/Vulcan5757/B-Fu-Mod-Manager" },
       {
-        label: c("Tag v1.0.0", "Tag v1.0.0"),
-        href: "https://github.com/Vulcan5757/B-Fu-Mod-Manager/releases/tag/v1.0.0",
+        label: c("Nyeste udgivelse", "Newest release"),
+        href: "https://github.com/Vulcan5757/B-Fu-Mod-Manager/releases/latest",
       },
     ],
     source: "closed",
@@ -1055,8 +1055,8 @@ export const mods: ModEntry[] = [
         "Install BepInEx if it is not already in the game folder.",
       ),
       c(
-        "Tagget v1.1.0 har ingen zip. Hent mappen fra repoet med Speedrunning Mod.dll, info.json og preview.png, og læg den i BepInEx\\plugins.",
-        "The v1.1.0 tag has no zip. Download the folder from the repo with Speedrunning Mod.dll, info.json, and preview.png, and place it in BepInEx\\plugins.",
+        "Hent mappen fra repoet med Speedrunning Mod.dll, info.json og preview.png, og læg den i BepInEx\\plugins.",
+        "Download the folder from the repo with Speedrunning Mod.dll, info.json, and preview.png, and place it in BepInEx\\plugins.",
       ),
       c(
         "info.json og preview.png er til Mod Manager. Omdøb dll’en til .disabled for at deaktivere den.",
@@ -1070,8 +1070,8 @@ export const mods: ModEntry[] = [
     links: [
       { label: same("GitHub"), href: "https://github.com/Vulcan5757/B-Fu-Speedrunning-Mod" },
       {
-        label: c("Tag v1.1.0", "Tag v1.1.0"),
-        href: "https://github.com/Vulcan5757/B-Fu-Speedrunning-Mod/releases/tag/v1.1.0",
+        label: c("Nyeste udgivelse", "Newest release"),
+        href: "https://github.com/Vulcan5757/B-Fu-Speedrunning-Mod/releases/latest",
       },
       {
         label: c("Speedrun.com", "Speedrun.com"),
@@ -1120,8 +1120,8 @@ export const mods: ModEntry[] = [
         "Install BepInEx 5 and start the game once.",
       ),
       c(
-        "Hent B-Fu-Always-Storm-v1.0.0.zip til hovedudgaven, eller B-Fu-Rain-Only-v1.0.0.zip til Rain Only, under Assets på releasesiden.",
-        "Download B-Fu-Always-Storm-v1.0.0.zip for the main version, or B-Fu-Rain-Only-v1.0.0.zip for Rain Only, from Assets on the release page.",
+        "Hent Always Storm-zippen til hovedudgaven, eller Rain Only-zippen til Rain Only, under Assets på den nyeste udgivelse.",
+        "Download the Always Storm zip for the main version, or the Rain Only zip for Rain Only, from Assets on the newest release.",
       ),
       c(
         "Læg den ene DLL fra zippen i Boomerang Fu\\BepInEx\\plugins: B-FuAlwaysStorm.dll eller B-FuAlwaysRainONLY.dll.",
@@ -1181,8 +1181,8 @@ export const mods: ModEntry[] = [
     ],
     install: [
       c(
-        "Hent Players8_MOD_v1.1.0.zip fra releasen.",
-        "Download Players8_MOD_v1.1.0.zip from the release.",
+        "Hent Players8-zippen fra den nyeste udgivelse.",
+        "Download the Players8 zip from the newest release.",
       ),
       c(
         "Pak hele indholdet ud i spilmappen, så BepInEx ligger ved siden af Boomerang Fu.exe.",
@@ -1250,8 +1250,8 @@ export const mods: ModEntry[] = [
         "Requires BepInEx 5. Players8 includes it, otherwise install that first.",
       ),
       c(
-        "Hent HideSeekPlus_v1.3.1.zip. Den ligger i samme release som Players8, tagget v1.2.0.",
-        "Download HideSeekPlus_v1.3.1.zip. It is in the same release as Players8, tagged v1.2.0.",
+        "Hent HideSeekPlus-zippen fra den nyeste udgivelse. Den ligger samme sted som Players8.",
+        "Download the HideSeekPlus zip from the newest release. It is in the same place as Players8.",
       ),
       c(
         "Pak den ud i spilmappen, oven i den mappe Players8 allerede ligger i.",
@@ -1311,8 +1311,8 @@ export const mods: ModEntry[] = [
         "Requires BepInEx 5. Players8 includes it, otherwise download BepInEx 5.4 x64 and extract it into the game folder.",
       ),
       c(
-        "Hent ArabicBF_v1.0.0.zip og pak den ud i spilmappen.",
-        "Download ArabicBF_v1.0.0.zip and extract it into the game folder.",
+        "Hent ArabicBF-zippen fra den nyeste udgivelse, og pak den ud i spilmappen.",
+        "Download the ArabicBF zip from the newest release and extract it into the game folder.",
       ),
       c(
         "Start spillet og vælg Options, Language, العربية.",
@@ -1434,8 +1434,8 @@ export const mods: ModEntry[] = [
         "Requires BepInEx 5. Players8 includes it, otherwise install that first.",
       ),
       c(
-        "Hent AllDisguises_v1.0.0.zip og pak den ud i spilmappen. Filen ligger i BepInEx\\plugins\\AllDisguises\\AllDisguises.dll.",
-        "Download AllDisguises_v1.0.0.zip and extract it into the game folder. The file goes in BepInEx\\plugins\\AllDisguises\\AllDisguises.dll.",
+        "Hent AllDisguises-zippen fra den nyeste udgivelse, og pak den ud i spilmappen. Filen ligger i BepInEx\\plugins\\AllDisguises\\AllDisguises.dll.",
+        "Download the AllDisguises zip from the newest release and extract it into the game folder. The file goes in BepInEx\\plugins\\AllDisguises\\AllDisguises.dll.",
       ),
     ],
     conflicts: c(
