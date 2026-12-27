@@ -158,7 +158,7 @@ export const ui: Record<Locale, Messages> = {
     omittedTitle: "Ikke med i listen",
     footer: (date) =>
       `Kilder: GitHub-repos og releases for Jeffjewett27/BoomerangFoo, huseinnabil1997/BoomerangFoo-ChaosMod, Shyngyskhan-333/boomerang-fu-8-player-mod, alialyami90/BoomerangFooRemix, william-spongberg/BoomerangFooMod, exp111/BoomerangFuStuff, fraustiz/boomerang-fu-online, Vulcan5757/B-Fu-Speedrunning-Mod, Vulcan5757/B-Fu-Mod-Manager, Nordic-maker/Boomerang-Fu-Team-Mint, Nordic-maker/Boomerang-Fu-Always-Storm, blbl25522-design/BoomerangFu-Mods, IcecreamlolFu/Boomerang-Fu-Halloween-mod, acaburaz/boomerang-mods, ZDStudios/boomerang-fu-online, Kagarinokirie1/BoomerangFu-coop, FreshMag/Smile og FreshMag/Boomerogue, plus opslag i r/BoomerangFu. Download-tal er GitHubs tæller på den nævnte fil, læst ${date}. Modsene er uofficielle og har ingen tilknytning til Cranky Watermelon.`,
-    dialogVersion: (authors, version) => `${authors}. Version ${version}.`,
+    dialogVersion: (authors, version) => `${authors}. ${/^\d/.test(version) ? "Version " : ""}${version}.`,
     dialogLineage: "Stamtræ",
     dialogBuiltOn: "Bygget oven på",
     dialogRoot: "Udgangspunktet i sin gren.",
@@ -277,7 +277,7 @@ export const ui: Record<Locale, Messages> = {
     omittedTitle: "Left out of the list",
     footer: (date) =>
       `Sources: GitHub repos and releases for Jeffjewett27/BoomerangFoo, huseinnabil1997/BoomerangFoo-ChaosMod, Shyngyskhan-333/boomerang-fu-8-player-mod, alialyami90/BoomerangFooRemix, william-spongberg/BoomerangFooMod, exp111/BoomerangFuStuff, fraustiz/boomerang-fu-online, Vulcan5757/B-Fu-Speedrunning-Mod, Vulcan5757/B-Fu-Mod-Manager, Nordic-maker/Boomerang-Fu-Team-Mint, Nordic-maker/Boomerang-Fu-Always-Storm, blbl25522-design/BoomerangFu-Mods, IcecreamlolFu/Boomerang-Fu-Halloween-mod, acaburaz/boomerang-mods, ZDStudios/boomerang-fu-online, Kagarinokirie1/BoomerangFu-coop, FreshMag/Smile, and FreshMag/Boomerogue, plus posts on r/BoomerangFu. Download counts are GitHub's counter for the named file, read on ${date}. The mods are unofficial and are not affiliated with Cranky Watermelon.`,
-    dialogVersion: (authors, version) => `${authors}. Version ${version}.`,
+    dialogVersion: (authors, version) => `${authors}. ${/^\d/.test(version) ? "Version " : ""}${version}.`,
     dialogLineage: "Family tree",
     dialogBuiltOn: "Built on top of",
     dialogRoot: "The starting point of its branch.",

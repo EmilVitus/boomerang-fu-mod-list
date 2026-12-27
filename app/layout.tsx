@@ -19,9 +19,14 @@ const fraunces = Fraunces({
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await getRequestLocale();
+  const title = ui[locale].metaTitle;
+  const description = ui[locale].metaDescription;
   return {
-    title: ui[locale].metaTitle,
-    description: ui[locale].metaDescription,
+    metadataBase: new URL("https://boomerang-fu-mod-list.vercel.app"),
+    title,
+    description,
+    openGraph: { type: "website", url: "/", siteName: title, title, description },
+    twitter: { card: "summary_large_image" },
   };
 }
 

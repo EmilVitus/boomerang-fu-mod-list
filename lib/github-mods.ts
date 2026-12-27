@@ -35,17 +35,21 @@ type ApiRelease = {
 };
 type ApiRepo = { pushed_at?: unknown; license?: { spdx_id?: unknown } | null };
 
-async function readGithub(path: string): Promise<unknown | null> {
-  const headers: HeadersInit = {
+export async function readGithub(path: string): Promise<unknown | null> {
+  const headers: Record<string, string> = {
     Accept: "application/vnd.github+json",
     "User-Agent": "boomerang-fu-mod-list",
   };
-  if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
-  try {
-    const response = await fetch(`https://api.github.com${path}`, {
-      headers,
+  const token = process.env.GITHUB_TOKEN;
+  const request = (authorization?: string) =>
+    fetch(`https://api.github.com${path}`, {
+      headers: authorization ? { ...headers, Authorization: authorization } : headers,
       next: { revalidate: GITHUB_REVALIDATE_SECONDS },
     });
+  try {
+    let response = await request(token ? `Bearer ${token}` : undefined);
+    // An expired or revoked token must not be worse than having none.
+    if (response.status === 401 && token) response = await request();
     if (!response.ok) return null;
     return await response.json();
   } catch {

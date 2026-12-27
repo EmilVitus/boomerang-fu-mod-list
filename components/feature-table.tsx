@@ -26,6 +26,14 @@ const cellClass: Record<FeatureCell, string> = {
 
 const raisedClass = "bg-primary/15 font-medium text-primary";
 
+/* Below `sm` each row becomes a card, with the column name taken from `data-label`. */
+const stackedTable = "w-full border-separate border-spacing-0 text-sm max-sm:block";
+const stackedRow = "max-sm:grid max-sm:grid-cols-2 max-sm:border-b max-sm:pb-2 max-sm:last:border-b-0";
+const stackedName =
+  "border-t bg-card px-3 py-2 text-left font-normal max-sm:col-span-2 max-sm:border-t-0 sm:sticky sm:left-0 sm:z-10";
+const stackedCell =
+  "px-3 py-2 align-middle sm:border-t max-sm:py-1 max-sm:before:block max-sm:before:text-xs max-sm:before:font-normal max-sm:before:text-muted-foreground max-sm:before:not-italic max-sm:before:content-[attr(data-label)]";
+
 type VersionSort = "standard" | "oldest" | "newest";
 
 export type ModFilter = {
@@ -72,13 +80,13 @@ export function FeatureTable({
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{m.chaosIntro}</p>
       {hasChaosMatch ? (
       <div className="mt-4 max-h-[70vh] overflow-auto rounded-xl border">
-        <table className="w-full min-w-[44rem] border-separate border-spacing-0 text-sm">
+        <table className="w-full border-separate border-spacing-0 text-sm sm:min-w-[44rem] max-sm:text-[11px] max-sm:leading-tight">
           <caption className="sr-only">{m.chaosCaption}</caption>
           <thead>
             <tr>
               <th
                 scope="col"
-                className="sticky top-0 left-0 z-30 bg-card px-3 py-3 text-left font-medium"
+                className="sticky top-0 left-0 z-30 bg-card px-3 py-3 text-left font-medium max-sm:px-1.5"
               >
                 {m.featureColumn}
               </th>
@@ -86,15 +94,15 @@ export function FeatureTable({
                 <th
                   key={column.id}
                   scope="col"
-                  className="sticky top-0 z-20 bg-card px-2 py-3 text-center font-medium"
+                  className="sticky top-0 z-20 bg-card px-2 py-3 text-center font-medium max-sm:px-px max-sm:align-bottom"
                 >
                   <button
                     type="button"
                     onClick={() => onOpen(column.id)}
-                    className="rounded-md px-1 py-0.5 hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                    className="rounded-md px-1 py-0.5 hover:text-primary focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none max-sm:px-0 max-sm:text-[10px]"
                   >
                     <span className="block">{column.label}</span>
-                    <span className="block text-xs font-normal text-muted-foreground">
+                    <span className="block text-xs font-normal text-muted-foreground max-sm:text-[10px]">
                       {column.detail}
                     </span>
                   </button>
@@ -118,7 +126,7 @@ export function FeatureTable({
                   <tr key={feature.name} className="border-t">
                     <th
                       scope="row"
-                      className="sticky left-0 z-10 border-t bg-card px-3 py-2 text-left font-normal"
+                      className="sticky left-0 z-10 border-t bg-card px-3 py-2 text-left font-normal max-sm:px-1.5"
                     >
                       {feature.name}
                     </th>
@@ -127,7 +135,7 @@ export function FeatureTable({
                       return (
                         <td
                           key={column.id}
-                          className={`border-t px-2 py-2 text-center ${cellClass[cell]}`}
+                          className={`border-t px-2 py-2 text-center max-sm:px-0.5 ${cellClass[cell]}`}
                         >
                           {copy.featureCellLabel[cell]}
                         </td>
@@ -151,10 +159,10 @@ export function FeatureTable({
       <h2 className="font-heading text-2xl font-medium">{m.playersTitle}</h2>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{m.playersIntro}</p>
       {hasPlayerMatch || !filtersActive ? (
-      <div className="mt-4 overflow-auto rounded-xl border">
-        <table className="w-full min-w-[44rem] border-separate border-spacing-0 text-sm">
+      <div className="mt-4 overflow-auto rounded-xl border max-sm:max-h-[70vh]">
+        <table className={`${stackedTable} sm:min-w-[44rem]`}>
           <caption className="sr-only">{m.playersCaption}</caption>
-          <thead>
+          <thead className="max-sm:hidden">
             <tr>
               {m.playerHeaders.map(
                 (label, index) => (
@@ -172,12 +180,12 @@ export function FeatureTable({
               )}
             </tr>
           </thead>
-          <tbody>
+          <tbody className="max-sm:block">
             {playerRowsShown.map((row) => (
-              <tr key={row.name}>
+              <tr key={row.name} className={stackedRow}>
                 <th
                   scope="row"
-                  className="sticky left-0 z-10 border-t bg-card px-3 py-2 text-left font-normal"
+                  className={stackedName}
                 >
                   {row.id ? (
                     <button
@@ -195,14 +203,14 @@ export function FeatureTable({
                     </>
                   )}
                 </th>
-                <td className={`border-t px-3 py-2 ${row.extraHumans ? raisedClass : ""}`}>
+                <td data-label={m.playerHeaders[1]} className={`${stackedCell} ${row.extraHumans ? raisedClass : ""}`}>
                   {row.humans}
                 </td>
-                <td className={`border-t px-3 py-2 ${row.extraBots ? raisedClass : ""}`}>
+                <td data-label={m.playerHeaders[2]} className={`${stackedCell} ${row.extraBots ? raisedClass : ""}`}>
                   {row.bots}
                 </td>
-                <td className="border-t px-3 py-2">{row.cap}</td>
-                <td className={`border-t px-3 py-2 ${row.extraOnline ? raisedClass : ""}`}>
+                <td data-label={m.playerHeaders[3]} className={stackedCell}>{row.cap}</td>
+                <td data-label={m.playerHeaders[4]} className={`${stackedCell} ${row.extraOnline ? raisedClass : ""}`}>
                   {row.online}
                 </td>
               </tr>
@@ -293,10 +301,10 @@ export function GameVersionTable({
         </div>
       </div>
       {rows.length > 0 ? (
-      <div className="mt-4 overflow-auto rounded-xl border">
-        <table className="w-full min-w-[56rem] border-separate border-spacing-0 text-sm">
+      <div className="mt-4 overflow-auto rounded-xl border max-sm:max-h-[70vh]">
+        <table className={`${stackedTable} sm:min-w-[56rem]`}>
           <caption className="sr-only">{m.versionsCaption}</caption>
-          <thead>
+          <thead className="max-sm:hidden">
             <tr>
               {m.versionHeaders.map((label, index) => (
                 <th
@@ -312,12 +320,12 @@ export function GameVersionTable({
               ))}
             </tr>
           </thead>
-          <tbody>
+          <tbody className="max-sm:block">
             {rows.map((row) => (
-              <tr key={row.id}>
+              <tr key={row.id} className={stackedRow}>
                 <th
                   scope="row"
-                  className="sticky left-0 z-10 border-t bg-card px-3 py-2 text-left font-normal"
+                  className={stackedName}
                 >
                   <button
                     type="button"
@@ -329,17 +337,21 @@ export function GameVersionTable({
                   </button>
                 </th>
                 <td
-                  className={
-                    "border-t px-3 py-2 " + (row.known ? "font-medium" : "text-muted-foreground italic")
-                  }
+                  data-label={m.versionHeaders[1]}
+                  className={`${stackedCell} ${row.known ? "font-medium" : "text-muted-foreground italic"}`}
                 >
                   {row.confirmed}
                 </td>
-                <td className="border-t px-3 py-2">
+                <td data-label={m.versionHeaders[2]} className={stackedCell}>
                   <span className="block font-medium">{row.atCommit}</span>
                   <span className="block text-xs text-muted-foreground">{row.atCommitWhen}</span>
                 </td>
-                <td className="border-t px-3 py-2 text-muted-foreground">{row.note}</td>
+                <td
+                  data-label={m.versionHeaders[3]}
+                  className={`${stackedCell} text-muted-foreground max-sm:col-span-2`}
+                >
+                  {row.note}
+                </td>
               </tr>
             ))}
           </tbody>

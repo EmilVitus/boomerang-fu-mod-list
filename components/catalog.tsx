@@ -504,7 +504,7 @@ export function Catalog({
         />
 
         <section className="mt-12 grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="rounded-2xl border bg-card p-5 sm:p-6">
+          <div className="min-w-0 rounded-2xl border bg-card p-5 break-words sm:p-6">
             <h2 className="font-heading text-2xl font-medium">{m.installTitle}</h2>
             <ol className="mt-4 list-decimal space-y-3 pl-5 leading-relaxed">
               <li>
@@ -522,7 +522,7 @@ export function Catalog({
               <li>{m.installAfterUpdate}</li>
             </ol>
           </div>
-          <div className="rounded-2xl border bg-card p-5 sm:p-6">
+          <div className="min-w-0 rounded-2xl border bg-card p-5 break-words sm:p-6">
             <h2 className="font-heading text-2xl font-medium">{m.omittedTitle}</h2>
             <ul className="mt-4 space-y-4">
               {copy.omitted.map((item) => (
