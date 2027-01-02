@@ -55,6 +55,10 @@ export function applyLiveMods(mods: ModEntry[], live: LiveMods): ModEntry[] {
     const next: ModEntry = {
       ...mod,
       source: info.license ? "open" : mod.source,
+      repo: info.repo,
+      stars: info.stars,
+      downloadTotal: info.downloadTotal,
+      githubDescription: info.description ?? undefined,
     };
 
     const latest = info.latest;

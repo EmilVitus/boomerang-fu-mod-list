@@ -127,4 +127,12 @@
   html {
     @apply font-sans;
   }
+  ::selection {
+    @apply bg-primary text-primary-foreground;
+  }
+  input,
+  select {
+    accent-color: var(--primary);
+    caret-color: var(--primary);
+  }
 }

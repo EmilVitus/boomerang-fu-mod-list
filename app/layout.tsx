@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 
+import { SiteShell } from "@/components/site-shell";
 import { LocaleProvider } from "@/lib/locale";
 import { ui } from "@/lib/messages";
 import { getRequestLocale } from "@/lib/request-locale";
@@ -37,10 +38,10 @@ export default async function RootLayout({
 }>) {
   const { locale, preference } = await getRequestLocale();
   return (
-    <html lang={locale}>
-      <body className={`${sourceSans.variable} ${fraunces.variable} antialiased`}>
+    <html lang={locale} className={`${sourceSans.variable} ${fraunces.variable}`}>
+      <body className="antialiased">
         <LocaleProvider initialLocale={locale} initialPreference={preference}>
-          {children}
+          <SiteShell>{children}</SiteShell>
         </LocaleProvider>
         <Analytics />
       </body>
