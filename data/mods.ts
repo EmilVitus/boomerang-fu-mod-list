@@ -81,6 +81,10 @@ export const lineage: LineageEntry[] = [
   { id: "alldisguises", basedOn: null, relation: null },
   { id: "smile", basedOn: null, relation: null },
   { id: "boomerogue", basedOn: "smile", relation: c("Lavet med Smile", "Made with Smile") },
+  { id: "lucky-book", basedOn: "smile", relation: c("Lavet med Smile", "Made with Smile") },
+  { id: "wardrobe", basedOn: "smile", relation: c("Lavet med Smile", "Made with Smile") },
+  { id: "hideseek-additions", basedOn: "smile", relation: c("Lavet med Smile", "Made with Smile") },
+  { id: "ps-buttons", basedOn: "smile", relation: c("Lavet med Smile", "Made with Smile") },
 ];
 
 export type LineageView = {
@@ -129,6 +133,10 @@ export type ModEntry = {
   conflicts: Copy;
   links: ModLink[];
   downloads?: Copy;
+  downloadTotal?: number;
+  stars?: number;
+  repo?: string;
+  githubDescription?: string;
   rank: number;
 };
 
@@ -1702,6 +1710,129 @@ export const mods: ModEntry[] = [
       "The source is on GitHub under the Apache 2.0 license.",
     ),
     rank: 24,
+  },
+  {
+    id: "lucky-book",
+    name: same("Lucky Book"),
+    authors: same("JonesJugHead"),
+    version: same("1.0.0"),
+    released: "2027-01-02",
+    releasedLabel: c("2. januar 2027", "2 January 2027"),
+    updated: "2027-01-02",
+    updatedLabel: c("2. januar 2027", "2 January 2027"),
+    status: "udgivet",
+    categories: ["powerups"],
+    summary: c("Gule bøger med spørgsmålstegn dukker op på banen. Går man ind i en, kaster den en af 15 tilfældige besværgelser, gode eller dårlige.", "Yellow question mark books appear on the map. Walk into one and it casts one of 15 random spells, good or bad."),
+    features: [
+      c("To spillere bytter plads, meteorregn, tyk tåge, istid, omvendt styring og en bog, der genopliver alle.", "Two players swap places, meteor showers, thick fog, an ice age, reversed controls, and a book that brings everyone back."),
+      c("Vælg i kampindstillingerne, hvilke bøger der må dukke op: ingen, alle eller din egen liste.", "Choose which books can appear in the match settings: none, all, or your own list."),
+      c("Bøgerne dukker ikke op i gemmeleg.", "Books don't appear in hide and seek."),
+    ],
+    install: [
+      c("Installér Smile 1.1.0 eller nyere. Se Smile på listen.", "Install Smile 1.1.0 or later. See Smile in the list."),
+      c("Hent .smile-filen, og træk den ind i SmileModManager.", "Download the .smile file and drag it into SmileModManager."),
+    ],
+    compatibility: c("Lavet til Boomerang Fu 1.4.2.", "Made for Boomerang Fu 1.4.2."),
+    conflicts: c("Kræver Smile. Readme'en nævner ingen konflikter med andre mods.", "Requires Smile. The readme names no conflicts with other mods."),
+    links: [
+      { label: same("GitHub"), href: "https://github.com/JonesJugHead/boomerang-fu-lucky-book" },
+      { label: same("Download LuckyBook-1.0.0.smile"), href: "https://github.com/JonesJugHead/boomerang-fu-lucky-book/releases/download/v1.0.0/LuckyBook-1.0.0.smile" },
+    ],
+    source: "open",
+    sourceNote: c("Kildekoden ligger på GitHub under MIT-licens.", "The source is on GitHub under the MIT license."),
+    rank: 25,
+  },
+  {
+    id: "wardrobe",
+    name: same("Wardrobe"),
+    authors: same("JonesJugHead"),
+    version: same("1.2.2"),
+    released: "2027-01-02",
+    releasedLabel: c("2. januar 2027", "2 January 2027"),
+    updated: "2027-01-02",
+    updatedLabel: c("2. januar 2027", "2 January 2027"),
+    status: "udgivet",
+    categories: ["kosmetik"],
+    summary: c("Gør det lettere at vælge figur og hat. Alle 24 udseender har deres egen plads, og hattene vises i et gitter i 3D.", "Makes picking a character and a hat easier. All 24 looks have their own slot, and hats are shown in a 3D grid."),
+    features: [
+      c("Hvert udseende har sin egen plads, så én spiller kan tage brødet, mens en anden tager burgeren.", "Every look has its own slot, so one player can take the bread while another takes the burger."),
+      c("LT/RT åbner et gitter med de hatte, figuren har låst op. Hver spiller har sit eget gitter.", "LT/RT opens a grid of the hats the character has unlocked. Each player has their own grid."),
+      c("Pladsen viser, hvor mange hatte figuren har. Hver del kan slås fra.", "The slot shows how many hats the character has. Each feature can be turned off."),
+    ],
+    install: [
+      c("Installér Smile 1.1.0 eller nyere. Se Smile på listen.", "Install Smile 1.1.0 or later. See Smile in the list."),
+      c("Hent .smile-filen, og træk den ind i SmileModManager.", "Download the .smile file and drag it into SmileModManager."),
+    ],
+    compatibility: c("Lavet til Boomerang Fu 1.4.2.", "Made for Boomerang Fu 1.4.2."),
+    conflicts: c("Kræver Smile. Readme'en nævner ingen konflikter med andre mods.", "Requires Smile. The readme names no conflicts with other mods."),
+    links: [
+      { label: same("GitHub"), href: "https://github.com/JonesJugHead/boomerang-fu-wardrobe" },
+      { label: same("Download Wardrobe-1.2.2.smile"), href: "https://github.com/JonesJugHead/boomerang-fu-wardrobe/releases/download/v1.2.2/Wardrobe-1.2.2.smile" },
+    ],
+    source: "open",
+    sourceNote: c("Kildekoden ligger på GitHub under MIT-licens.", "The source is on GitHub under the MIT license."),
+    rank: 26,
+  },
+  {
+    id: "hideseek-additions",
+    name: same("Hide and Seek Additions"),
+    authors: same("JonesJugHead"),
+    version: same("1.0.0"),
+    released: "2027-01-02",
+    releasedLabel: c("2. januar 2027", "2 January 2027"),
+    updated: "2027-01-02",
+    updatedLabel: c("2. januar 2027", "2 January 2027"),
+    status: "udgivet",
+    categories: ["spiltilstand"],
+    summary: c("To ekstra valg til gemmeleg: gå rundt uden at miste forklædningen, og rigtige ting, der flytter sig af sig selv.", "Two extra options for hide and seek: walk without losing your disguise, and real props that move by themselves."),
+    features: [
+      c("Walking props: man forbliver forklædt, mens man går. Et dash afslører stadig.", "Walking props: you stay disguised while walking. Dashing still breaks the disguise."),
+      c("Restless props: cirka hvert femte sekund glider eller drejer en rigtig ting.", "Restless props: about every 5 seconds, a real prop slides or turns."),
+      c("Begge slås til og fra i kampindstillingerne.", "Both are turned on and off in the match settings."),
+    ],
+    install: [
+      c("Installér Smile 1.1.0 eller nyere. Se Smile på listen.", "Install Smile 1.1.0 or later. See Smile in the list."),
+      c("Hent .smile-filen, og træk den ind i SmileModManager.", "Download the .smile file and drag it into SmileModManager."),
+    ],
+    compatibility: c("Lavet til Boomerang Fu 1.4.2.", "Made for Boomerang Fu 1.4.2."),
+    conflicts: c("Kræver Smile. Readme'en nævner ingen konflikter med andre mods.", "Requires Smile. The readme names no conflicts with other mods."),
+    links: [
+      { label: same("GitHub"), href: "https://github.com/JonesJugHead/boomerang-fu-hide-and-seek-additions" },
+      { label: same("Download HideAndSeekAdditions-1.0.0.smile"), href: "https://github.com/JonesJugHead/boomerang-fu-hide-and-seek-additions/releases/download/v1.0.0/HideAndSeekAdditions-1.0.0.smile" },
+    ],
+    source: "open",
+    sourceNote: c("Kildekoden ligger på GitHub under MIT-licens.", "The source is on GitHub under the MIT license."),
+    rank: 27,
+  },
+  {
+    id: "ps-buttons",
+    name: same("PlayStation Buttons"),
+    authors: same("JonesJugHead"),
+    version: same("1.0.0"),
+    released: "2027-01-02",
+    releasedLabel: c("2. januar 2027", "2 January 2027"),
+    updated: "2027-01-02",
+    updatedLabel: c("2. januar 2027", "2 January 2027"),
+    status: "udgivet",
+    categories: ["kosmetik"],
+    summary: c("Viser PlayStation-knapper, når Steam præsenterer controlleren som en Xbox-controller.", "Shows PlayStation button icons when Steam presents your controller as an Xbox one."),
+    features: [
+      c("Kun ikonerne skiftes, aldrig styringen.", "Only the icons change, never the controls."),
+      c("Spillet kan ikke kende en rigtig Xbox-controller fra en emuleret, så alle Xbox-ikoner skiftes.", "The game can't tell a real Xbox controller from an emulated one, so every Xbox icon is replaced."),
+    ],
+    install: [
+      c("Installér Smile 1.1.0 eller nyere. Se Smile på listen.", "Install Smile 1.1.0 or later. See Smile in the list."),
+      c("Hent .smile-filen, og træk den ind i SmileModManager.", "Download the .smile file and drag it into SmileModManager."),
+    ],
+    compatibility: c("Lavet til Boomerang Fu 1.4.2.", "Made for Boomerang Fu 1.4.2."),
+    conflicts: c("Kræver Smile. Readme'en nævner ingen konflikter med andre mods.", "Requires Smile. The readme names no conflicts with other mods."),
+    links: [
+      { label: same("GitHub"), href: "https://github.com/JonesJugHead/boomerang-fu-playstation-buttons" },
+      { label: same("Download PSButtons-1.0.0.smile"), href: "https://github.com/JonesJugHead/boomerang-fu-playstation-buttons/releases/download/v1.0.0/PSButtons-1.0.0.smile" },
+    ],
+    source: "open",
+    sourceNote: c("Kildekoden ligger på GitHub under MIT-licens.", "The source is on GitHub under the MIT license."),
+    rank: 28,
   },
   {
     id: "original",

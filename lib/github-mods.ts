@@ -20,6 +20,10 @@ export type LiveMod = {
   assetExtension: string | null;
   pushedAt: string | null;
   license: string | null;
+  repo: string;
+  description: string | null;
+  stars: number;
+  downloadTotal: number;
   fetchedAt: string;
 };
 
@@ -33,7 +37,7 @@ type ApiRelease = {
   published_at?: unknown;
   assets?: ApiAsset[];
 };
-type ApiRepo = { pushed_at?: unknown; license?: { spdx_id?: unknown } | null };
+type ApiRepo = { pushed_at?: unknown; description?: unknown; stargazers_count?: unknown; license?: { spdx_id?: unknown } | null };
 
 export async function readGithub(path: string): Promise<unknown | null> {
   const headers: Record<string, string> = {
@@ -85,8 +89,21 @@ function parseRelease(item: ApiRelease): LiveRelease | null {
   };
 }
 
-function parseReleases(body: unknown): Pick<LiveMod, "latest" | "zipRelease"> {
-  if (!Array.isArray(body)) return { latest: null, zipRelease: null };
+type AssetRule = Pick<LiveMod, "assetIncludes" | "assetExtension">;
+
+function countDownloads(releases: LiveRelease[], { assetIncludes, assetExtension }: AssetRule): number {
+  const extensions = assetExtension ? [assetExtension] : [".zip", ".dll"];
+  return releases
+    .flatMap((release) => extensions.flatMap((extension) => assetsEnding(release.assets, extension)))
+    .filter((asset) => !assetIncludes || asset.name.includes(assetIncludes))
+    .reduce((sum, asset) => sum + asset.downloads, 0);
+}
+
+function parseReleases(
+  body: unknown,
+  rule: AssetRule,
+): Pick<LiveMod, "latest" | "zipRelease" | "downloadTotal"> {
+  if (!Array.isArray(body)) return { latest: null, zipRelease: null, downloadTotal: 0 };
   const published = (body as ApiRelease[])
     .filter((item) => item.draft !== true)
     .flatMap((item) => {
@@ -96,15 +113,18 @@ function parseReleases(body: unknown): Pick<LiveMod, "latest" | "zipRelease"> {
   return {
     latest: published[0] ?? null,
     zipRelease: published.find((release) => assetsEnding(release.assets, ".zip").length > 0) ?? null,
+    downloadTotal: countDownloads(published, rule),
   };
 }
 
-function parseRepo(body: unknown): Pick<LiveMod, "pushedAt" | "license"> {
+function parseRepo(body: unknown): Pick<LiveMod, "pushedAt" | "license" | "description" | "stars"> {
   const repo = body as ApiRepo | null;
   const pushedAt = typeof repo?.pushed_at === "string" ? repo.pushed_at : null;
   const spdx = repo?.license?.spdx_id;
   const license = typeof spdx === "string" && spdx !== "NOASSERTION" && spdx !== "OTHER" ? spdx : null;
-  return { pushedAt, license };
+  const description = typeof repo?.description === "string" && repo.description.trim() ? repo.description.trim() : null;
+  const stars = typeof repo?.stargazers_count === "number" ? repo.stargazers_count : 0;
+  return { pushedAt, license, description, stars };
 }
 
 export async function loadLiveMods(): Promise<LiveMods> {
@@ -116,14 +136,18 @@ export async function loadLiveMods(): Promise<LiveMods> {
       return [
         (async () => {
           const [releases, info] = await Promise.all([
-            readGithub(`/repos/${repo}/releases?per_page=10`),
+            readGithub(`/repos/${repo}/releases?per_page=100`),
             readGithub(`/repos/${repo}`),
           ]);
-          const mod: LiveMod = {
-            ...parseReleases(releases),
-            ...parseRepo(info),
+          const rule = {
             assetIncludes: row.assetIncludes ?? null,
             assetExtension: row.assetExtension ?? null,
+          };
+          const mod: LiveMod = {
+            ...parseReleases(releases, rule),
+            ...parseRepo(info),
+            ...rule,
+            repo,
             fetchedAt,
           };
           return [row.id, mod] as const;

@@ -5,19 +5,58 @@ export type Messages = {
   metaDescription: string;
   language: string;
   github: string;
-  languageGroup: string;
   choiceBrowser: string;
   choiceDanish: string;
   choiceEnglish: string;
-  browserDanish: string;
-  browserEnglish: string;
   checked: (date: string) => string;
-  title: string;
-  intro: string;
-  statMods: string;
-  statReady: string;
-  statSource: string;
-  statOnline: string;
+  navMods: string;
+  navCompare: string;
+  navInstall: string;
+  navLabel: string;
+  siteName: string;
+  submitMod: string;
+  submitHint: string;
+  issueTitle: string;
+  issueBody: string;
+  footerShort: string;
+  listTitle: string;
+  listIntro: string;
+  allTypes: string;
+  filterLoader: string;
+  anyLoader: string;
+  loaderHelp: string;
+  moreFilters: string;
+  sortDownloads: string;
+  sortUpdated: string;
+  download: string;
+  downloadFile: string;
+  viewSource: string;
+  viewRelease: string;
+  viewPost: string;
+  by: string;
+  factVersion: string;
+  factUpdated: string;
+  factDownloads: string;
+  factStars: string;
+  factLoader: string;
+  factConfirmed: string;
+  factStatus: string;
+  backToMods: string;
+  onGithub: string;
+  allLinks: string;
+  noImage: string;
+  moreLike: string;
+  compareTitle: string;
+  compareIntro: string;
+  installIntro: string;
+  smileWay: string;
+  smileWay1: string;
+  smileWay2: string;
+  smileWay3: string;
+  bepinexWay: string;
+  openSmile: string;
+  showImage: string;
+  resultCount: (shown: number, total: number) => string;
   searchPlaceholder: string;
   searchLabel: string;
   filterType: string;
@@ -34,19 +73,14 @@ export type Messages = {
   filters: string;
   filterSort: string;
   viewTree: string;
-  viewGrid: string;
   viewFeatures: string;
   viewPlayers: string;
   viewVersions: string;
   sortRank: string;
-  sortNewest: string;
   sortName: string;
-  count: (shown: number, total: number, inTree: boolean) => string;
   emptyTitle: string;
   emptyBody: string;
   reset: string;
-  readDetails: string;
-  sourceLink: string;
   installTitle: string;
   installFolderBefore: string;
   installFolderAfter: string;
@@ -57,7 +91,6 @@ export type Messages = {
   installAfterUpdate: string;
   omittedTitle: string;
   footer: (date: string) => string;
-  dialogVersion: (authors: string, version: string) => string;
   dialogLineage: string;
   dialogBuiltOn: string;
   dialogRoot: string;
@@ -97,25 +130,64 @@ export type Messages = {
 
 export const ui: Record<Locale, Messages> = {
   da: {
+    navMods: "Mods",
+    navCompare: "Sammenlign",
+    navInstall: "Installation",
+    navLabel: "Hovedmenu",
+    siteName: "Boomerang Fu Mods",
+    submitMod: "Foreslå en mod",
+    submitHint: "Åbner en udfyldt skabelon på GitHub",
+    issueTitle: "Forslag til mod: ",
+    issueBody:
+      "**Moddens navn**\n\n\n**Link** (GitHub, Reddit eller download-side)\n\n\n**Forfatter**\n\n\n**Hvad gør den?**\n\n\n**Kræver** (BepInEx, Smile eller andet)\n\n\n**Spilversion, den er prøvet på**\n\n\n**Billeder** (træk dem herind)\n",
+    footerShort: "Uofficiel liste uden tilknytning til Cranky Watermelon. Billeder og beskrivelser hører til de enkelte mods og hentes fra deres GitHub-sider.",
+    listTitle: "Mods til Boomerang Fu",
+    listIntro: "Alle offentlige mods til pc-udgaven på Steam. Vælg en for at se billeder, installation og kompatibilitet.",
+    allTypes: "Alle mods",
+    filterLoader: "Kræver",
+    anyLoader: "Alle",
+    loaderHelp: "Smile-mods trækkes ind i SmileModManager. BepInEx-mods lægges i plugins-mappen.",
+    moreFilters: "Flere filtre",
+    sortDownloads: "Mest hentet",
+    sortUpdated: "Senest opdateret",
+    download: "Hent",
+    downloadFile: "Hent filen",
+    viewSource: "Se kilden",
+    viewRelease: "Se udgivelsen",
+    viewPost: "Se opslaget",
+    by: "af",
+    factVersion: "Version",
+    factUpdated: "Opdateret",
+    factDownloads: "Downloads",
+    factStars: "Stjerner på GitHub",
+    factLoader: "Kræver",
+    factConfirmed: "Bekræftet på spilversion",
+    factStatus: "Status",
+    backToMods: "Alle mods",
+    onGithub: "Beskrivelse på GitHub",
+    allLinks: "Links",
+    noImage: "Ingen billeder fra forfatteren endnu.",
+    moreLike: "Lignende mods",
+    compareTitle: "Sammenlign mods",
+    compareIntro: "Hvem bygger på hvem, og hvad hver mod kan.",
+    installIntro: "Der er to måder, alt efter hvad modden kræver. Det står på hver mods side.",
+    smileWay: "Mods til Smile",
+    smileWay1: "Hent SmileModManager, luk spillet, og tryk Install Smile.",
+    smileWay2: "Hent moddens .smile-fil, og træk den ind i vinduet.",
+    smileWay3: "Slå modden til, og tryk Play.",
+    bepinexWay: "Mods til BepInEx",
+    openSmile: "Se Smile",
+    showImage: "Vis billede",
+    resultCount: (shown, total) => (shown === total ? `${total} mods` : `${shown} af ${total} mods`),
     metaTitle: "Boomerang Fu-mods til Windows",
     metaDescription:
       "Alle offentlige Boomerang Fu-mods til Windows med downloadlinks, funktioner og spilversioner.",
     language: "Sprog",
     github: "Kataloget på GitHub",
-    languageGroup: "Vælg sprog",
     choiceBrowser: "Browser",
     choiceDanish: "Dansk",
     choiceEnglish: "Engelsk",
-    browserDanish: "Browseren er sat til dansk.",
-    browserEnglish: "Browseren er ikke dansk, så siden vises på engelsk.",
     checked: (date) => `Sidst manuelt opdateret ${date}`,
-    title: "Alle offentlige Boomerang Fu-mods til Windows",
-    intro:
-      "Fireogtyve mods og forks, som kan hentes eller læses uden at være med i en lukket gruppe. Stamtræet viser, hvilken der er bygget oven på hvilken. En tabel viser, hvilken spilversion hver mod er bekræftet på.",
-    statMods: "Mods i listen",
-    statReady: "Klar til download",
-    statSource: "Kun kilde eller Discord",
-    statOnline: "Med online-funktion",
     searchPlaceholder: "Søg efter navn, forfatter eller powerup",
     searchLabel: "Søg i mods",
     filterType: "Type",
@@ -132,21 +204,15 @@ export const ui: Record<Locale, Messages> = {
     filters: "Filtre",
     filterSort: "Sortering",
     viewTree: "Stamtræ",
-    viewGrid: "Gitter",
     viewFeatures: "Chaos-funktioner",
     viewPlayers: "Ekstra spillere",
     viewVersions: "Spilversion",
     sortRank: "Mest brugbar",
-    sortNewest: "Nyeste",
     sortName: "Navn",
-    count: (shown, total, inTree) =>
-      `${shown} af ${total} ${inTree ? "i træet" : "vist"}`,
     emptyTitle: "Ingen mods matcher",
     emptyBody:
-      "Søgningen og filtrene rammer ingen af de fireogtyve poster. Ryd dem, og hele listen kommer tilbage.",
+      "Prøv et andet ord, eller nulstil filtrene for at få hele listen tilbage.",
     reset: "Nulstil filtre",
-    readDetails: "Læs detaljer",
-    sourceLink: "Kilde",
     installTitle: "Sådan lægges en mod i",
     installFolderBefore: "Ejer du spillet på Steam, ligger det som regel i",
     installFolderAfter: ", ved siden af",
@@ -160,8 +226,7 @@ export const ui: Record<Locale, Messages> = {
       "Efter en opdatering af spillet kan en mod få menuen til at crashe eller slet ikke loade. Fjern modden for at komme tilbage til det rene spil.",
     omittedTitle: "Ikke med i listen",
     footer: (date) =>
-      `Kilder: GitHub-repos og releases for Jeffjewett27/BoomerangFoo, huseinnabil1997/BoomerangFoo-ChaosMod, Shyngyskhan-333/boomerang-fu-8-player-mod, alialyami90/BoomerangFooRemix, william-spongberg/BoomerangFooMod, exp111/BoomerangFuStuff, fraustiz/boomerang-fu-online, Vulcan5757/B-Fu-Speedrunning-Mod, Vulcan5757/B-Fu-Mod-Manager, Nordic-maker/Boomerang-Fu-Team-Mint, Nordic-maker/Boomerang-Fu-Always-Storm, blbl25522-design/BoomerangFu-Mods, IcecreamlolFu/Boomerang-Fu-Halloween-mod, acaburaz/boomerang-mods, ZDStudios/boomerang-fu-online, Kagarinokirie1/BoomerangFu-coop, FreshMag/Smile og FreshMag/Boomerogue, plus opslag i r/BoomerangFu. Download-tal er GitHubs tæller på den nævnte fil, læst ${date}. Modsene er uofficielle og har ingen tilknytning til Cranky Watermelon.`,
-    dialogVersion: (authors, version) => `${authors}. ${/^\d/.test(version) ? "Version " : ""}${version}.`,
+      `Kilder: GitHub-repos og releases for Jeffjewett27/BoomerangFoo, huseinnabil1997/BoomerangFoo-ChaosMod, Shyngyskhan-333/boomerang-fu-8-player-mod, alialyami90/BoomerangFooRemix, william-spongberg/BoomerangFooMod, exp111/BoomerangFuStuff, fraustiz/boomerang-fu-online, Vulcan5757/B-Fu-Speedrunning-Mod, Vulcan5757/B-Fu-Mod-Manager, Nordic-maker/Boomerang-Fu-Team-Mint, Nordic-maker/Boomerang-Fu-Always-Storm, blbl25522-design/BoomerangFu-Mods, IcecreamlolFu/Boomerang-Fu-Halloween-mod, acaburaz/boomerang-mods, ZDStudios/boomerang-fu-online, Kagarinokirie1/BoomerangFu-coop, FreshMag/Smile, FreshMag/Boomerogue og JonesJugHeads fire mods, plus opslag i r/BoomerangFu. Download-tal er GitHubs tæller på den nævnte fil, læst ${date}. Modsene er uofficielle og har ingen tilknytning til Cranky Watermelon.`,
     dialogLineage: "Stamtræ",
     dialogBuiltOn: "Bygget oven på",
     dialogRoot: "Udgangspunktet i sin gren.",
@@ -216,28 +281,67 @@ export const ui: Record<Locale, Messages> = {
       "Samme forfatter lagde først et proof of concept op og byggede derefter den anden prototype oven på det. Boomerang Fu Online, ZDStudios' online-mod og BoomerangFu-coop er tre andre projekter med hver sin kode.",
     soloFamily: "Egen kodebase",
     soloFamilySummary:
-      "8 Player Mod, Team Mint, Speedrun Timer, Mod Manager, Always Storm, Halloween Hide & Seek, Smile og Hat Loader har hver deres repo. Boomerogue er lavet til Smile. Players8, HideSeekPlus, AllDisguises og den arabiske oversættelse ligger i samme repo, og Speedrun Timer og Mod Manager er to plugins af samme forfatter. Ingen af dem bygger på Chaos-familien eller erstatter BoomerangFoo.dll.",
+      "8 Player Mod, Team Mint, Speedrun Timer, Mod Manager, Always Storm, Halloween Hide & Seek, Smile og Hat Loader har hver deres repo. Boomerogue og JonesJugHeads fire mods er lavet til Smile. Players8, HideSeekPlus, AllDisguises og den arabiske oversættelse ligger i samme repo, og Speedrun Timer og Mod Manager er to plugins af samme forfatter. Ingen af dem bygger på Chaos-familien eller erstatter BoomerangFoo.dll.",
   },
   en: {
+    navMods: "Mods",
+    navCompare: "Compare",
+    navInstall: "Install guide",
+    navLabel: "Main menu",
+    siteName: "Boomerang Fu Mods",
+    submitMod: "Submit a mod",
+    submitHint: "Opens a pre-filled issue on GitHub",
+    issueTitle: "Mod submission: ",
+    issueBody:
+      "**Mod name**\n\n\n**Link** (GitHub, Reddit or download page)\n\n\n**Author**\n\n\n**What does it do?**\n\n\n**Runs on** (BepInEx, Smile or something else)\n\n\n**Game version it was tested on**\n\n\n**Pictures** (drag them here)\n",
+    footerShort: "Unofficial list, not affiliated with Cranky Watermelon. Pictures and descriptions belong to each mod and come from its GitHub page.",
+    listTitle: "Mods for Boomerang Fu",
+    listIntro: "Every public mod for the PC version on Steam. Pick one to see pictures, install steps and compatibility.",
+    allTypes: "All mods",
+    filterLoader: "Runs on",
+    anyLoader: "Any",
+    loaderHelp: "Smile mods are dragged into SmileModManager. BepInEx mods go into the plugins folder.",
+    moreFilters: "More filters",
+    sortDownloads: "Most downloaded",
+    sortUpdated: "Recently updated",
+    download: "Download",
+    downloadFile: "Download file",
+    viewSource: "View source",
+    viewRelease: "View release",
+    viewPost: "View post",
+    by: "by",
+    factVersion: "Version",
+    factUpdated: "Updated",
+    factDownloads: "Downloads",
+    factStars: "GitHub stars",
+    factLoader: "Runs on",
+    factConfirmed: "Confirmed on game version",
+    factStatus: "Status",
+    backToMods: "All mods",
+    onGithub: "Description on GitHub",
+    allLinks: "Links",
+    noImage: "No pictures from the author yet.",
+    moreLike: "Similar mods",
+    compareTitle: "Compare mods",
+    compareIntro: "Which mod is built on which, and what each one can do.",
+    installIntro: "There are two ways, depending on what the mod runs on. Each mod's page tells you which.",
+    smileWay: "Smile mods",
+    smileWay1: "Download SmileModManager, close the game, and press Install Smile.",
+    smileWay2: "Download the mod's .smile file and drag it into the window.",
+    smileWay3: "Turn the mod on and press Play.",
+    bepinexWay: "BepInEx mods",
+    openSmile: "See Smile",
+    showImage: "Show picture",
+    resultCount: (shown, total) => (shown === total ? `${total} mods` : `${shown} of ${total} mods`),
     metaTitle: "Boomerang Fu mods for Windows",
     metaDescription:
       "Every public Boomerang Fu mod for Windows, with download links, features and game versions.",
     language: "Language",
     github: "Catalog on GitHub",
-    languageGroup: "Choose language",
     choiceBrowser: "Browser",
     choiceDanish: "Dansk",
     choiceEnglish: "English",
-    browserDanish: "The browser is set to Danish.",
-    browserEnglish: "The browser is not Danish, so this page is in English.",
     checked: (date) => `Last manually updated ${date}`,
-    title: "Every public Boomerang Fu mod for Windows",
-    intro:
-      "Twenty-four mods and forks you can download or read without joining a closed group. The family tree shows which one is built on which. A table lists the game version each mod is confirmed on.",
-    statMods: "Mods in the list",
-    statReady: "Ready to download",
-    statSource: "Source or Discord only",
-    statOnline: "With online play",
     searchPlaceholder: "Search by name, author, or powerup",
     searchLabel: "Search mods",
     filterType: "Type",
@@ -254,21 +358,15 @@ export const ui: Record<Locale, Messages> = {
     filters: "Filters",
     filterSort: "Sort",
     viewTree: "Family tree",
-    viewGrid: "Grid",
     viewFeatures: "Chaos features",
     viewPlayers: "Extra players",
     viewVersions: "Game version",
     sortRank: "Most useful",
-    sortNewest: "Newest",
     sortName: "Name",
-    count: (shown, total, inTree) =>
-      `${shown} of ${total} ${inTree ? "in the tree" : "shown"}`,
     emptyTitle: "No mods match",
     emptyBody:
-      "The search and filters miss all twenty-four entries. Clear them and the full list comes back.",
+      "Try another word, or reset the filters to get the full list back.",
     reset: "Reset filters",
-    readDetails: "Read details",
-    sourceLink: "Source",
     installTitle: "How to install a mod",
     installFolderBefore: "If you own the game on Steam, it is usually in",
     installFolderAfter: ", next to",
@@ -282,8 +380,7 @@ export const ui: Record<Locale, Messages> = {
       "After a game update, a mod can make the menu crash or not load at all. Remove the mod to get back to the unmodified game.",
     omittedTitle: "Left out of the list",
     footer: (date) =>
-      `Sources: GitHub repos and releases for Jeffjewett27/BoomerangFoo, huseinnabil1997/BoomerangFoo-ChaosMod, Shyngyskhan-333/boomerang-fu-8-player-mod, alialyami90/BoomerangFooRemix, william-spongberg/BoomerangFooMod, exp111/BoomerangFuStuff, fraustiz/boomerang-fu-online, Vulcan5757/B-Fu-Speedrunning-Mod, Vulcan5757/B-Fu-Mod-Manager, Nordic-maker/Boomerang-Fu-Team-Mint, Nordic-maker/Boomerang-Fu-Always-Storm, blbl25522-design/BoomerangFu-Mods, IcecreamlolFu/Boomerang-Fu-Halloween-mod, acaburaz/boomerang-mods, ZDStudios/boomerang-fu-online, Kagarinokirie1/BoomerangFu-coop, FreshMag/Smile, and FreshMag/Boomerogue, plus posts on r/BoomerangFu. Download counts are GitHub's counter for the named file, read on ${date}. The mods are unofficial and are not affiliated with Cranky Watermelon.`,
-    dialogVersion: (authors, version) => `${authors}. ${/^\d/.test(version) ? "Version " : ""}${version}.`,
+      `Sources: GitHub repos and releases for Jeffjewett27/BoomerangFoo, huseinnabil1997/BoomerangFoo-ChaosMod, Shyngyskhan-333/boomerang-fu-8-player-mod, alialyami90/BoomerangFooRemix, william-spongberg/BoomerangFooMod, exp111/BoomerangFuStuff, fraustiz/boomerang-fu-online, Vulcan5757/B-Fu-Speedrunning-Mod, Vulcan5757/B-Fu-Mod-Manager, Nordic-maker/Boomerang-Fu-Team-Mint, Nordic-maker/Boomerang-Fu-Always-Storm, blbl25522-design/BoomerangFu-Mods, IcecreamlolFu/Boomerang-Fu-Halloween-mod, acaburaz/boomerang-mods, ZDStudios/boomerang-fu-online, Kagarinokirie1/BoomerangFu-coop, FreshMag/Smile, FreshMag/Boomerogue, and JonesJugHead's four mods, plus posts on r/BoomerangFu. Download counts are GitHub's counter for the named file, read on ${date}. The mods are unofficial and are not affiliated with Cranky Watermelon.`,
     dialogLineage: "Family tree",
     dialogBuiltOn: "Built on top of",
     dialogRoot: "The starting point of its branch.",
@@ -336,6 +433,6 @@ export const ui: Record<Locale, Messages> = {
       "The same author posted a proof of concept first, then built the second prototype on top of it. Boomerang Fu Online, ZDStudios' online mod, and BoomerangFu-coop are three other projects, each with its own code.",
     soloFamily: "Own codebase",
     soloFamilySummary:
-      "8 Player Mod, Team Mint, Speedrun Timer, Mod Manager, Always Storm, Halloween Hide & Seek, Smile, and Hat Loader each have their own repo. Boomerogue is made for Smile. Players8, HideSeekPlus, AllDisguises, and the Arabic translation share a repo, and Speedrun Timer and Mod Manager are two plugins by the same author. None of them builds on the Chaos family or replaces BoomerangFoo.dll.",
+      "8 Player Mod, Team Mint, Speedrun Timer, Mod Manager, Always Storm, Halloween Hide & Seek, Smile, and Hat Loader each have their own repo. Boomerogue and JonesJugHead's four mods are made for Smile. Players8, HideSeekPlus, AllDisguises, and the Arabic translation share a repo, and Speedrun Timer and Mod Manager are two plugins by the same author. None of them builds on the Chaos family or replaces BoomerangFoo.dll.",
   },
 };

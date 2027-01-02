@@ -32,7 +32,6 @@ export function LocaleProvider({
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = ui[locale].metaTitle;
   }, [locale]);
 
   function setPreference(next: Preference) {
